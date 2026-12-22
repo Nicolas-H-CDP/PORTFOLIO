@@ -1,6 +1,7 @@
-# herssens.eu — Portfolio v2 (Ready to Push)
+# herssens.eu — Portfolio v3 (Ready to Push)
 
-## Nouveautés de cette version
-- **Header `NH`** qui s'adapte visuellement entre la **Vue Executive** (badge dégradé navy/teal) et la **Vue Sketchnote** (tampon feutre vert lime incliné).
-- **Mode sombre/jour simplifié** : **Vue Executive = Sombre**, **Vue Sketchnote = Clair** (plus de bouton redondant).
-- **Navigation au pouce en bas sur mobile** (`Accueil`, `Défi`, `Plateformes`, `Contact` + bascule rapide `Sketch / Exec`).
+## Nouveautés
+- **Logo `NH` intégré** dans le header en **Vue Executive** (`assets/images/logo-nh.png`).
+- **Tampon `NH` vert lime** conservé en **Vue Sketchnote**.
+- **Illustrations SVG « Neuland Brut » centrées sur toutes les 10 tuiles** (4 KPI + 3 étapes du défi selon l'onglet actif + 3 plateformes).
+- **Navigation au pouce en bas sur mobile** maintenue.

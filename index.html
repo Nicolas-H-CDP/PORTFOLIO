@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
   <title>Nicolas Herssens — Product &amp; Project Leader</title>
+  <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. De la stratégie à la livraison concrète." />
+
+  <!-- Open Graph / LinkedIn / Messaging Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://herssens.eu/" />
+  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader" />
+  <meta property="og:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Découvrez mes 3 plateformes phares en Vue Executive ou en Vue Sketchnote." />
+  <meta property="og:image" content="https://herssens.eu/assets/images/logo-nh.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader" />
+  <meta name="twitter:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Vue Executive vs Vue Sketchnote." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -21,18 +34,21 @@
       --text: #eef3f9;
       --muted: #9eb0c9;
       --border: rgba(255,255,255,0.1);
+      color-scheme: dark;
     }
 
-    /* Sketchnote = Light Neuland Brut by default */
+    /* Sketchnote = Always Light Neuland Brut (desktop & mobile) */
     html[data-view="sketchnote"] {
       --bg: #ffffff;
       --bg-card: #ffffff;
       --text: #1A1A1A;
       --muted: #3f4650;
       --border: #1A1A1A;
+      color-scheme: light;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -40,16 +56,25 @@
       line-height: 1.6;
       transition: background .25s ease, color .25s ease;
     }
+    html[data-view="sketchnote"] body {
+      background: #ffffff !important;
+      color: #1A1A1A !important;
+    }
 
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Two-tier Header */
+    /* Two-tier Sticky Header (kept on both desktop & mobile) */
     header {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
       border-bottom: 1px solid var(--border);
+    }
+    html[data-view="sketchnote"] header {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 3px solid var(--ink);
     }
     .header-top {
       display: flex; align-items: center; justify-content: space-between;
@@ -60,7 +85,7 @@
       font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
     }
     .logo-wrap {
-      width: 44px; height: 44px; border-radius: 50%;
+      width: 42px; height: 42px; border-radius: 50%;
       overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
       background: #ffffff; border: 2px solid var(--teal);
       box-shadow: 0 4px 12px rgba(50,188,199,0.28);
@@ -69,7 +94,7 @@
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .nh-badge {
       display: none; align-items: center; justify-content: center;
-      width: 44px; height: 44px; border-radius: 8px;
+      width: 42px; height: 42px; border-radius: 8px;
       background: var(--lime); color: var(--ink);
       border: 2.5px solid var(--ink);
       font-family: 'Patrick Hand', cursive; font-size: 1.35rem; font-weight: 800;
@@ -92,46 +117,57 @@
       padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
     }
     .btn-pill:hover { border-color: var(--teal); }
-    html[data-view="sketchnote"] .btn-pill { border: 2px solid var(--ink); }
+    html[data-view="sketchnote"] .btn-pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); }
 
+    /* Dedicated View Switcher Bar (sticky on mobile & desktop) */
     .header-sub {
       border-top: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: 8px 16px;
       display: flex; justify-content: center;
-      background: color-mix(in srgb, var(--bg-card) 55%, transparent);
+      background: color-mix(in srgb, var(--bg-card) 65%, transparent);
+    }
+    html[data-view="sketchnote"] .header-sub {
+      background: #f8faf8;
+      border-top: 2px dashed var(--gray-stroke);
     }
     .view-switcher {
       display: inline-flex; padding: 4px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--bg);
-      gap: 4px;
+      gap: 4px; max-width: 100%;
+    }
+    html[data-view="sketchnote"] .view-switcher {
+      border: 2px solid var(--ink);
+      background: #ffffff;
     }
     .view-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       border: none; background: transparent; color: var(--muted);
-      padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
-      cursor: pointer; transition: all .2s;
+      padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; transition: all .2s; white-space: nowrap;
     }
+    .view-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .view-btn.active { background: var(--navy); color: #fff; }
     html[data-view="sketchnote"] .view-btn.active {
       background: var(--lime); color: var(--ink); border: 2px solid var(--ink);
     }
 
     /* Hero */
-    .hero { padding: 52px 0 32px; text-align: center; }
+    .hero { padding: 48px 0 28px; text-align: center; }
     .hero-badge {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
       background: rgba(50,188,199,0.14); color: var(--teal);
       font-weight: 600; font-size: 0.82rem; margin-bottom: 16px;
     }
-    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3.2rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
     .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .cta-primary {
       background: var(--teal); color: #062229; font-weight: 700;
-      padding: 12px 22px; border-radius: 10px;
+      padding: 12px 22px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px;
     }
     .cta-secondary {
       border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
-      font-weight: 600; padding: 12px 22px; border-radius: 10px;
+      font-weight: 600; padding: 12px 22px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px;
     }
 
     /* Neuland Brut Typography & Accents */
@@ -145,7 +181,7 @@
       display: inline-block;
       background: var(--lime);
       border: 3px solid var(--ink);
-      padding: 10px 26px;
+      padding: 10px 24px;
       box-shadow: 6px 6px 0 var(--gray-stroke);
       transform: rotate(-1deg);
     }
@@ -176,12 +212,13 @@
       border-radius: 10px;
       box-shadow: 6px 6px 0 var(--gray-stroke);
       text-align: center;
+      background: #ffffff;
     }
     html[data-view="sketchnote"] .kpi-val { color: var(--ink); }
     .svg-illu { display: none; margin: 0 auto 12px; width: 72px; height: 72px; }
     html[data-view="sketchnote"] .svg-illu { display: block; }
 
-    section { padding: 36px 0; scroll-margin-top: 120px; }
+    section { padding: 36px 0; scroll-margin-top: 132px; }
     .sec-title { font-size: 1.75rem; margin-bottom: 8px; }
     .sec-sub { color: var(--muted); margin-bottom: 24px; }
 
@@ -192,7 +229,7 @@
       background: var(--bg-card); color: var(--text); font-weight: 600; cursor: pointer;
     }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--teal); }
-    html[data-view="sketchnote"] .tab-btn { border: 2.5px solid var(--ink); }
+    html[data-view="sketchnote"] .tab-btn { border: 2.5px solid var(--ink); background: #fff; color: var(--ink); }
     html[data-view="sketchnote"] .tab-btn.active { background: var(--lime); color: var(--ink); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
@@ -226,10 +263,22 @@
       background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
       border-radius: 16px; max-width: 600px; width: 100%; padding: 28px; position: relative;
     }
-    html[data-view="sketchnote"] .modal { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--gray-stroke); }
+    html[data-view="sketchnote"] .modal { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--gray-stroke); background: #ffffff; color: #1A1A1A; }
     .modal-close {
       position: absolute; top: 14px; right: 16px; background: transparent; border: none;
       color: var(--text); font-size: 1.5rem; cursor: pointer;
+    }
+    .modal-actions {
+      margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .modal-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--teal); color: #062229; font-weight: 700;
+      padding: 10px 18px; border-radius: 8px; font-size: 0.9rem;
+    }
+    html[data-view="sketchnote"] .modal-btn {
+      background: var(--orange); color: var(--ink); border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
     }
 
     footer {
@@ -240,35 +289,50 @@
     .footer-links a { color: var(--teal); font-weight: 600; }
     html[data-view="sketchnote"] .footer-links a { color: var(--ink); text-decoration: underline; }
 
-    /* Mobile Thumb Bottom Navigation */
+    /* Mobile Thumb Bottom Navigation — 4 Sections + Active Scroll Indicator */
     .bottom-nav {
       display: none;
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
       background: color-mix(in srgb, var(--bg-card) 96%, transparent);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-      justify-content: space-around; align-items: center;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
     }
     html[data-view="sketchnote"] .bottom-nav {
       border-top: 3px solid var(--ink);
       background: #ffffff;
     }
-    .bottom-nav a, .bottom-nav button {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 0.72rem; font-weight: 600; color: var(--muted);
-      background: transparent; border: none; cursor: pointer; padding: 4px 10px;
+    .bottom-nav a {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.74rem; font-weight: 600; color: var(--muted);
+      padding: 6px 6px; border-radius: 10px; transition: all .2s ease;
     }
     .bottom-nav svg { width: 20px; height: 20px; }
-    .bottom-nav a:hover, .bottom-nav button:hover { color: var(--teal); }
-    html[data-view="sketchnote"] .bottom-nav a,
-    html[data-view="sketchnote"] .bottom-nav button { color: var(--ink); }
+    .bottom-nav a.active {
+      color: var(--teal);
+      background: rgba(50,188,199,0.12);
+    }
+    html[data-view="sketchnote"] .bottom-nav a { color: var(--ink); }
+    html[data-view="sketchnote"] .bottom-nav a.active {
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      font-weight: 800;
+    }
 
     @media (max-width: 768px) {
       nav.desktop-nav { display: none; }
-      .bottom-nav { display: flex; }
-      body { padding-bottom: 76px; }
-      .header-sub { display: none; }
+      .bottom-nav { display: grid; }
+      body { padding-bottom: 82px; }
+      /* Compact sticky header on mobile */
+      .header-top { padding: 8px 14px; }
+      .logo-wrap, .nh-badge { width: 36px; height: 36px; }
+      .brand { font-size: 0.96rem; gap: 8px; }
+      .header-sub { padding: 6px 12px; }
+      .view-btn { padding: 6px 12px; font-size: 0.78rem; }
+      section { scroll-margin-top: 108px; }
     }
   </style>
 </head>
@@ -293,20 +357,26 @@
     </div>
     <div class="header-sub">
       <div class="view-switcher">
-        <button class="view-btn active" data-set-view="executive" data-i18n="viewExec">Vue Executive</button>
-        <button class="view-btn" data-set-view="sketchnote" data-i18n="viewSketch">Vue Sketchnote</button>
+        <button class="view-btn active" data-set-view="executive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span data-i18n="viewExec">Vue Executive</span>
+        </button>
+        <button class="view-btn" data-set-view="sketchnote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          <span data-i18n="viewSketch">Vue Sketchnote</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="container" id="top">
-    <section class="hero">
+    <section class="hero" data-section="top">
       <div class="hero-badge" data-i18n="heroBadge">Product &amp; Project Leader • IIoT / SaaS / EdTech</div>
       <h1 data-i18n="heroTitle">De la stratégie à la livraison concrète.</h1>
       <p data-i18n="heroDesc">11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. J'aide les équipes à transformer des enjeux complexes en plateformes livrées et adoptées.</p>
       <div class="cta-row">
         <a href="#projets" class="cta-primary" data-i18n="ctaProjects">Voir mes 3 plateformes</a>
-        <a href="#contact" class="cta-secondary" data-i18n="ctaContact">Me contacter</a>
+        <a href="assets/cv/CV-Nicolas-Herssens-FR.pdf" target="_blank" class="cta-secondary js-cv-link" data-i18n="ctaCv">Télécharger mon CV (FR)</a>
       </div>
     </section>
 
@@ -349,7 +419,7 @@
       </div>
     </section>
 
-    <section id="defi">
+    <section id="defi" data-section="defi">
       <h2 class="sec-title" data-i18n="defiTitle">Quel est votre défi ?</h2>
       <p class="sec-sub" data-i18n="defiSub">Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.</p>
       <div class="tabs">
@@ -360,7 +430,7 @@
       <div class="grid-3" id="defiSteps"></div>
     </section>
 
-    <section id="projets">
+    <section id="projets" data-section="projets">
       <h2 class="sec-title" data-i18n="projTitle">3 Plateformes phares</h2>
       <p class="sec-sub" data-i18n="projSub">Cliquez sur une carte pour ouvrir l'étude de cas détaillée.</p>
       <div class="grid-3">
@@ -399,48 +469,45 @@
     </section>
   </main>
 
-  <footer id="contact">
+  <footer id="contact" data-section="contact">
     <div class="container">
       <div class="footer-links">
         <a href="mailto:contact@herssens.eu">Email</a>
         <a href="https://www.linkedin.com/in/nicolas-herssens/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://nicolas-h-cdp.github.io/RCDPLLV/" target="_blank" rel="noopener">COMPASS CDP</a>
-        <a href="assets/cv/CV-Nicolas-Herssens-FR.pdf" target="_blank">CV (PDF)</a>
+        <a href="assets/cv/CV-Nicolas-Herssens-FR.pdf" target="_blank" class="js-cv-link" data-i18n="footerCv">CV (FR)</a>
       </div>
       <p>© 2026 Nicolas Herssens — Le Rœulx, Belgique</p>
     </div>
   </footer>
 
-  <!-- Mobile Bottom Thumb Navigation -->
+  <!-- Mobile Bottom Thumb Navigation (4 sections + active scroll highlight) -->
   <nav class="bottom-nav" aria-label="Navigation mobile">
-    <a href="#top">
+    <a href="#top" data-nav="top" class="active">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
       <span data-i18n="mHome">Accueil</span>
     </a>
-    <a href="#defi">
+    <a href="#defi" data-nav="defi">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
       <span data-i18n="navDefi">Défi</span>
     </a>
-    <a href="#projets">
+    <a href="#projets" data-nav="projets">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
       <span data-i18n="navProj">Plateformes</span>
     </a>
-    <a href="#contact">
+    <a href="#contact" data-nav="contact">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
       <span data-i18n="navContact">Contact</span>
     </a>
-    <button id="mobileViewToggle" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-      <span id="mobileViewLabel">Sketch</span>
-    </button>
   </nav>
 
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <button class="modal-close" id="modalClose">&times;</button>
       <h2 id="modalTitle" style="margin-bottom:10px;"></h2>
-      <p id="modalBody" style="color:var(--muted); margin-bottom:18px;"></p>
+      <p id="modalBody" style="color:var(--muted); margin-bottom:14px;"></p>
       <div id="modalMeta" style="font-size:0.9rem; font-weight:600; color:var(--teal);"></div>
+      <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
 
@@ -470,7 +537,8 @@
         heroBadge: "Product & Project Leader • IIoT / SaaS / EdTech",
         heroTitle: "De la stratégie à la livraison concrète.",
         heroDesc: "11+ ans en Product Management B2B SaaS & IIoT, complétés par une formation intensive de Chef de projet. J'aide les équipes à transformer des enjeux complexes en plateformes livrées et adoptées.",
-        ctaProjects: "Voir mes 3 plateformes", ctaContact: "Me contacter",
+        ctaProjects: "Voir mes 3 plateformes", ctaCv: "Télécharger mon CV (FR)", footerCv: "CV (FR)",
+        cvFile: "assets/cv/CV-Nicolas-Herssens-FR.pdf",
         kpi1: "en Tech, IIoT & SaaS", kpi2Val: "3 plateformes", kpi2: "conçues et livrées",
         kpi3: "utilisateurs dans 156 pays", kpi4: "Accélération du Time-to-Market",
         defiTitle: "Quel est votre défi ?", defiSub: "Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.",
@@ -497,9 +565,22 @@
           ]
         },
         modals: {
-          compass: { t: "COMPASS CDP — Plateforme de révision", b: "Conception, structuration et déploiement autonome d'une application web statique (GitHub Pages) pour ma promotion Chef de projet : modules interactifs, quiz, flashcards, lexique contextuel et sketchnotes WebP.", m: "Livrable : site live + workflow IA industrialisé" },
-          elearning: { t: "Plateforme e-Learning globale", b: "Pilotage et mise à l'échelle d'une plateforme de formation mondiale toujours active, avec plus de 11 000 utilisateurs formés dans 156 pays.", m: "Impact : adoption mondiale & baisse des coûts de formation" },
-          saas: { t: "Nouveau SaaS Ewon", b: "Stratégie de pivot d'une gamme industrielle legacy vers une plateforme cloud SaaS moderne avec approche API-first et accélération du time-to-market.", m: "Rôle : Product Strategy, MVP & alignement équipes" }
+          compass: {
+            t: "COMPASS CDP — Plateforme de révision",
+            b: "Conception, structuration et déploiement autonome d'une application web statique (GitHub Pages) pour ma promotion Chef de projet : modules interactifs, quiz, flashcards, lexique contextuel et sketchnotes WebP.",
+            m: "Livrable : site live + workflow IA industrialisé",
+            cta: { label: "Voir la plateforme live ↗", href: "https://nicolas-h-cdp.github.io/RCDPLLV/" }
+          },
+          elearning: {
+            t: "Plateforme e-Learning globale",
+            b: "Pilotage et mise à l'échelle d'une plateforme de formation mondiale toujours active, avec plus de 11 000 utilisateurs formés dans 156 pays.",
+            m: "Impact : adoption mondiale & baisse des coûts de formation"
+          },
+          saas: {
+            t: "Nouveau SaaS Ewon",
+            b: "Stratégie de pivot d'une gamme industrielle legacy vers une plateforme cloud SaaS moderne avec approche API-first et accélération du time-to-market.",
+            m: "Rôle : Product Strategy, MVP & alignement équipes"
+          }
         }
       },
       en: {
@@ -508,7 +589,8 @@
         heroBadge: "Product & Project Leader • IIoT / SaaS / EdTech",
         heroTitle: "From strategy to tangible delivery.",
         heroDesc: "11+ years in B2B SaaS & IIoT Product Management, paired with intensive Project Management training. I turn complex challenges into shipped, adopted platforms.",
-        ctaProjects: "Explore 3 platforms", ctaContact: "Get in touch",
+        ctaProjects: "Explore 3 platforms", ctaCv: "Download Resume (EN)", footerCv: "Resume (EN)",
+        cvFile: "assets/cv/CV-Nicolas-Herssens-EN.pdf",
         kpi1: "in Tech, IIoT & SaaS", kpi2Val: "3 platforms", kpi2: "designed & shipped",
         kpi3: "users across 156 countries", kpi4: "Accelerated Time-to-Market",
         defiTitle: "What is your challenge?", defiSub: "Select a scenario to inspect my concrete 3-step approach.",
@@ -535,14 +617,30 @@
           ]
         },
         modals: {
-          compass: { t: "COMPASS CDP — Revision Platform", b: "End-to-end design and deployment of a static web app (GitHub Pages) for my Project Management cohort: interactive modules, quizzes, flashcards, contextual lexicon and WebP sketchnotes.", m: "Outcome: live platform + AI-assisted workflow" },
-          elearning: { t: "Global e-Learning Platform", b: "Ownership and global scaling of a live training platform serving 11,000+ users across 156 countries.", m: "Impact: worldwide adoption & lower training cost" },
-          saas: { t: "New Ewon SaaS Platform", b: "Led the pivot from a legacy industrial product to a modern API-first SaaS cloud platform with accelerated time-to-market.", m: "Role: Product Strategy, MVP & cross-functional alignment" }
+          compass: {
+            t: "COMPASS CDP — Revision Platform",
+            b: "End-to-end design and deployment of a static web app (GitHub Pages) for my Project Management cohort: interactive modules, quizzes, flashcards, contextual lexicon and WebP sketchnotes.",
+            m: "Outcome: live platform + AI-assisted workflow",
+            cta: { label: "Open live platform ↗", href: "https://nicolas-h-cdp.github.io/RCDPLLV/" }
+          },
+          elearning: {
+            t: "Global e-Learning Platform",
+            b: "Ownership and global scaling of a live training platform serving 11,000+ users across 156 countries.",
+            m: "Impact: worldwide adoption & lower training cost"
+          },
+          saas: {
+            t: "New Ewon SaaS Platform",
+            b: "Led the pivot from a legacy industrial product to a modern API-first SaaS cloud platform with accelerated time-to-market.",
+            m: "Role: Product Strategy, MVP & cross-functional alignment"
+          }
         }
       }
     };
 
-    let lang = "fr", tab = "mvp";
+    // Persist preferences in localStorage
+    let lang = localStorage.getItem("nh_lang") || "fr";
+    let view = localStorage.getItem("nh_view") || "executive";
+    let tab = "mvp";
 
     function renderSteps() {
       const container = document.getElementById("defiSteps");
@@ -557,35 +655,35 @@
     }
 
     function applyLang() {
+      document.documentElement.lang = lang;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
         if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      document.querySelectorAll(".js-cv-link").forEach(a => {
+        a.setAttribute("href", i18n[lang].cvFile);
       });
       renderSteps();
     }
 
     function setView(mode) {
+      view = mode;
+      localStorage.setItem("nh_view", mode);
       document.documentElement.setAttribute("data-view", mode);
       document.querySelectorAll("[data-set-view]").forEach(b => {
         b.classList.toggle("active", b.dataset.setView === mode);
       });
-      document.getElementById("mobileViewLabel").textContent = mode === "executive" ? "Sketch" : "Exec";
     }
 
     document.getElementById("langToggle").onclick = () => {
       lang = lang === "fr" ? "en" : "fr";
-      document.documentElement.lang = lang;
+      localStorage.setItem("nh_lang", lang);
       applyLang();
     };
 
     document.querySelectorAll("[data-set-view]").forEach(btn => {
       btn.onclick = () => setView(btn.dataset.setView);
     });
-
-    document.getElementById("mobileViewToggle").onclick = () => {
-      const cur = document.documentElement.getAttribute("data-view");
-      setView(cur === "executive" ? "sketchnote" : "executive");
-    };
 
     document.querySelectorAll("[data-tab]").forEach(btn => {
       btn.onclick = () => {
@@ -603,12 +701,35 @@
         document.getElementById("modalTitle").textContent = m.t;
         document.getElementById("modalBody").textContent = m.b;
         document.getElementById("modalMeta").textContent = m.m;
+        const actions = document.getElementById("modalActions");
+        actions.innerHTML = m.cta
+          ? `<a class="modal-btn" href="${m.cta.href}" target="_blank" rel="noopener">${m.cta.label}</a>`
+          : "";
         backdrop.classList.add("open");
       };
     });
     document.getElementById("modalClose").onclick = () => backdrop.classList.remove("open");
     backdrop.onclick = (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); };
 
+    // Active section scroll indicator for mobile bottom nav
+    const navLinks = document.querySelectorAll(".bottom-nav a[data-nav]");
+    const sections = document.querySelectorAll("[data-section]");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("data-section");
+            navLinks.forEach(link => {
+              link.classList.toggle("active", link.getAttribute("data-nav") === id);
+            });
+          }
+        });
+      }, { rootMargin: "-30% 0px -55% 0px", threshold: 0 });
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    // Initialize saved preferences
+    setView(view);
     applyLang();
   </script>
 </body>

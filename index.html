@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-view="executive">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolas Herssens — Product &amp; Project Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #204273;
+      --teal: #32bcc7;
+      --lime: #8CE01A;
+      --orange: #FF9F1C;
+      --ink: #1A1A1A;
+      --gray-stroke: #C4C9D0;
+      --bg: #0b1220;
+      --bg-card: #121c30;
+      --text: #eef3f9;
+      --muted: #9eb0c9;
+      --border: rgba(255,255,255,0.1);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15,23,42,0.12);
+    }
+
+    html[data-view="sketchnote"] {
+      --bg: #ffffff;
+      --bg-card: #ffffff;
+      --text: #1A1A1A;
+      --muted: #3f4650;
+      --border: #1A1A1A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Two-tier Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; max-width: 1120px; margin: 0 auto; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand span { color: var(--teal); }
+    nav { display: flex; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+    nav a:hover { color: var(--teal); }
+    .controls { display: flex; gap: 8px; }
+    .btn-pill {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.8rem;
+    }
+    .btn-pill:hover { border-color: var(--teal); }
+
+    .header-sub {
+      border-top: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex; justify-content: center;
+      background: color-mix(in srgb, var(--bg-card) 60%, transparent);
+    }
+    .view-switcher {
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg);
+      gap: 4px;
+    }
+    .view-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; transition: all .2s;
+    }
+    .view-btn.active {
+      background: var(--navy); color: #fff;
+    }
+    html[data-view="sketchnote"] .view-btn.active {
+      background: var(--lime); color: var(--ink); border: 2px solid var(--ink);
+    }
+
+    /* Hero */
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .hero-badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(50,188,199,0.14); color: var(--teal);
+      font-weight: 600; font-size: 0.82rem; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta-primary {
+      background: var(--teal); color: #062229; font-weight: 700;
+      padding: 12px 22px; border-radius: 10px;
+    }
+    .cta-secondary {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+      font-weight: 600; padding: 12px 22px; border-radius: 10px;
+    }
+
+    /* Neuland Brut Overrides */
+    html[data-view="sketchnote"] h1,
+    html[data-view="sketchnote"] h2,
+    html[data-view="sketchnote"] h3 {
+      font-family: 'Patrick Hand', cursive;
+      letter-spacing: 0.01em;
+    }
+    html[data-view="sketchnote"] .hero h1 {
+      display: inline-block;
+      background: var(--lime);
+      border: 3px solid var(--ink);
+      padding: 10px 26px;
+      box-shadow: 6px 6px 0 var(--gray-stroke);
+      transform: rotate(-1deg);
+    }
+    html[data-view="sketchnote"] .hero-badge {
+      background: #fff; color: var(--ink); border: 2px solid var(--ink);
+    }
+    html[data-view="sketchnote"] .cta-primary {
+      background: var(--orange); color: var(--ink); border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    html[data-view="sketchnote"] .cta-secondary {
+      background: #fff; color: var(--ink); border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--gray-stroke);
+    }
+
+    /* KPI Grid */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 32px 0; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .kpi-val { font-size: 1.75rem; font-weight: 800; color: var(--teal); margin-bottom: 4px; }
+    .kpi-lbl { color: var(--muted); font-size: 0.9rem; }
+
+    html[data-view="sketchnote"] .card {
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 6px 6px 0 var(--gray-stroke);
+    }
+    html[data-view="sketchnote"] .kpi-val { color: var(--ink); }
+    .svg-illu { display: none; margin: 0 auto 12px; width: 72px; height: 72px; }
+    html[data-view="sketchnote"] .svg-illu { display: block; }
+    html[data-view="sketchnote"] .kpi-card { text-align: center; }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    .sec-title { font-size: 1.75rem; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 24px; }
+
+    /* Challenge Tabs */
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--teal); }
+    html[data-view="sketchnote"] .tab-btn { border: 2.5px solid var(--ink); }
+    html[data-view="sketchnote"] .tab-btn.active { background: var(--lime); color: var(--ink); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .step-num {
+      display: inline-flex; width: 30px; height: 30px; border-radius: 999px;
+      align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;
+      background: rgba(50,188,199,0.18); color: var(--teal); margin-bottom: 10px;
+    }
+    html[data-view="sketchnote"] .step-num {
+      background: var(--orange); color: var(--ink); border: 2px solid var(--ink);
+    }
+
+    /* Platforms */
+    .proj-card { cursor: pointer; position: relative; }
+    .proj-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px;
+      background: rgba(32,66,115,0.45); color: var(--teal); margin-bottom: 12px;
+    }
+    html[data-view="sketchnote"] .proj-tag {
+      background: var(--lime); color: var(--ink); border: 2px solid var(--ink);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 600px; width: 100%; padding: 28px; position: relative;
+    }
+    html[data-view="sketchnote"] .modal { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--gray-stroke); }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px; background: transparent; border: none;
+      color: var(--text); font-size: 1.5rem; cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0; margin-top: 32px;
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 12px; flex-wrap: wrap; }
+    .footer-links a { color: var(--teal); font-weight: 600; }
+    html[data-view="sketchnote"] .footer-links a { color: var(--ink); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">Nicolas <span>Herssens</span></div>
+      <nav>
+        <a href="#defi" data-i18n="navDefi">Défi</a>
+        <a href="#projets" data-i18n="navProj">Plateformes</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="controls">
+        <button class="btn-pill" id="langToggle">FR | EN</button>
+        <button class="btn-pill" id="themeToggle">☀ / ☾</button>
+      </div>
+    </div>
+    <div class="header-sub">
+      <div class="view-switcher">
+        <button class="view-btn active" data-set-view="executive" data-i18n="viewExec">Vue Executive</button>
+        <button class="view-btn" data-set-view="sketchnote" data-i18n="viewSketch">Vue Sketchnote</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge" data-i18n="heroBadge">Product &amp; Project Leader • IIoT / SaaS / EdTech</div>
+      <h1 data-i18n="heroTitle">De la stratégie à la livraison concrète.</h1>
+      <p data-i18n="heroDesc">11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. J'aide les équipes à transformer des enjeux complexes en plateformes livrées et adoptées.</p>
+      <div class="cta-row">
+        <a href="#projets" class="cta-primary" data-i18n="ctaProjects">Voir mes 3 plateformes</a>
+        <a href="#contact" class="cta-secondary" data-i18n="ctaContact">Me contacter</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid-4">
+        <div class="card kpi-card">
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round">
+            <circle cx="32" cy="32" r="22" fill="#8CE01A" fill-opacity="0.25"/>
+            <path d="M32 18v14l9 6"/>
+          </svg>
+          <div class="kpi-val">11+ ans</div>
+          <div class="kpi-lbl" data-i18n="kpi1">en Tech, IIoT &amp; SaaS</div>
+        </div>
+        <div class="card kpi-card">
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round">
+            <rect x="12" y="14" width="40" height="10" rx="2" fill="#8CE01A"/>
+            <rect x="12" y="28" width="40" height="10" rx="2" fill="#FF9F1C" fill-opacity="0.6"/>
+            <rect x="12" y="42" width="40" height="10" rx="2" fill="#C4C9D0"/>
+          </svg>
+          <div class="kpi-val" data-i18n="kpi2Val">3 plateformes</div>
+          <div class="kpi-lbl" data-i18n="kpi2">conçues et livrées</div>
+        </div>
+        <div class="card kpi-card">
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round">
+            <circle cx="32" cy="32" r="22" fill="#FF9F1C" fill-opacity="0.2"/>
+            <ellipse cx="32" cy="32" rx="10" ry="22"/>
+            <path d="M10 32h44"/>
+          </svg>
+          <div class="kpi-val">11 000+</div>
+          <div class="kpi-lbl" data-i18n="kpi3">utilisateurs dans 156 pays</div>
+        </div>
+        <div class="card kpi-card">
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round">
+            <path d="M10 42 L26 26 L36 36 L54 16" stroke="#FF9F1C" stroke-width="4"/>
+            <path d="M44 16h10v10"/>
+          </svg>
+          <div class="kpi-val">MVP → Live</div>
+          <div class="kpi-lbl" data-i18n="kpi4">Accélération du Time-to-Market</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="defi">
+      <h2 class="sec-title" data-i18n="defiTitle">Quel est votre défi ?</h2>
+      <p class="sec-sub" data-i18n="defiSub">Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.</p>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="mvp" data-i18n="tabMvp">Lancer un MVP</button>
+        <button class="tab-btn" data-tab="struct" data-i18n="tabStruct">Structurer un projet bloqué</button>
+        <button class="tab-btn" data-tab="adopt" data-i18n="tabAdopt">Former &amp; faire adopter</button>
+      </div>
+      <div class="grid-3" id="defiSteps"></div>
+    </section>
+
+    <section id="projets">
+      <h2 class="sec-title" data-i18n="projTitle">3 Plateformes phares</h2>
+      <p class="sec-sub" data-i18n="projSub">Cliquez sur une carte pour ouvrir l'étude de cas détaillée.</p>
+      <div class="grid-3">
+        <div class="card proj-card" data-proj="compass">
+          <span class="proj-tag">EdTech • Live</span>
+          <h3>COMPASS CDP</h3>
+          <p class="kpi-lbl" data-i18n="p1Desc">Plateforme de révision web responsive pour la promotion Chef de projet : quiz, flashcards, lexique et sketchnotes.</p>
+        </div>
+        <div class="card proj-card" data-proj="elearning">
+          <span class="proj-tag">Global • Production</span>
+          <h3 data-i18n="p2Title">Plateforme e-Learning globale</h3>
+          <p class="kpi-lbl" data-i18n="p2Desc">Écosystème de formation internationale toujours en production : 11 000+ utilisateurs dans 156 pays.</p>
+        </div>
+        <div class="card proj-card" data-proj="saas">
+          <span class="proj-tag">B2B SaaS • MVP</span>
+          <h3 data-i18n="p3Title">Nouveau SaaS Ewon</h3>
+          <p class="kpi-lbl" data-i18n="p3Desc">Pivot cloud d'une offre industrielle mature vers une plateforme SaaS API-first.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-links">
+        <a href="mailto:contact@herssens.eu">Email</a>
+        <a href="https://www.linkedin.com/in/nicolas-herssens/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://nicolas-h-cdp.github.io/RCDPLLV/" target="_blank" rel="noopener">COMPASS CDP</a>
+        <a href="assets/cv/CV-Nicolas-Herssens-FR.pdf" target="_blank">CV (PDF)</a>
+      </div>
+      <p>© 2026 Nicolas Herssens — Le Rœulx, Belgique</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h2 id="modalTitle" style="margin-bottom:10px;"></h2>
+      <p id="modalBody" style="color:var(--muted); margin-bottom:18px;"></p>
+      <div id="modalMeta" style="font-size:0.9rem; font-weight:600; color:var(--teal);"></div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      fr: {
+        navDefi: "Défi", navProj: "Plateformes", navContact: "Contact",
+        viewExec: "Vue Executive", viewSketch: "Vue Sketchnote",
+        heroBadge: "Product & Project Leader • IIoT / SaaS / EdTech",
+        heroTitle: "De la stratégie à la livraison concrète.",
+        heroDesc: "11+ ans en Product Management B2B SaaS & IIoT, complétés par une formation intensive de Chef de projet. J'aide les équipes à transformer des enjeux complexes en plateformes livrées et adoptées.",
+        ctaProjects: "Voir mes 3 plateformes", ctaContact: "Me contacter",
+        kpi1: "en Tech, IIoT & SaaS", kpi2Val: "3 plateformes", kpi2: "conçues et livrées",
+        kpi3: "utilisateurs dans 156 pays", kpi4: "Accélération du Time-to-Market",
+        defiTitle: "Quel est votre défi ?", defiSub: "Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.",
+        tabMvp: "Lancer un MVP", tabStruct: "Structurer un projet bloqué", tabAdopt: "Former & faire adopter",
+        projTitle: "3 Plateformes phares", projSub: "Cliquez sur une carte pour ouvrir l'étude de cas détaillée.",
+        p1Desc: "Plateforme de révision web responsive pour la promotion Chef de projet : quiz, flashcards, lexique et sketchnotes.",
+        p2Title: "Plateforme e-Learning globale", p2Desc: "Écosystème de formation internationale toujours en production : 11 000+ utilisateurs dans 156 pays.",
+        p3Title: "Nouveau SaaS Ewon", p3Desc: "Pivot cloud d'une offre industrielle mature vers une plateforme SaaS API-first.",
+        steps: {
+          mvp: [
+            ["Cadrage express", "Validation du problème utilisateur et définition d'un périmètre MVP réaliste."],
+            ["Itérations courtes", "Découpage agile, prototypage rapide et suivi clair des jalons."],
+            ["Mise en ligne & mesure", "Déploiement maîtrisé et suivi des indicateurs d'adoption réels."]
+          ],
+          struct: [
+            ["Diagnostic flash", "Cartographie des blocages, des parties prenantes et des risques critiques."],
+            ["Gouvernance claire", "Rôles, priorités, planification et rituels de suivi lisibles par tous."],
+            ["Reprise d'exécution", "Sécurisation des livrables clés et communication factuelle."]
+          ],
+          adopt: [
+            ["Vulgarisation visuelle", "Transformation de concepts complexes en supports clairs et mémorisables."],
+            ["Parcours engageant", "Onboarding progressif, modules courts et évaluation active."],
+            ["Mesure d'impact", "Suivi de la complétion, des retours terrain et amélioration continue."]
+          ]
+        },
+        modals: {
+          compass: { t: "COMPASS CDP — Plateforme de révision", b: "Conception, structuration et déploiement autonome d'une application web statique (GitHub Pages) pour ma promotion Chef de projet : modules interactifs, quiz, flashcards, lexique contextuel et sketchnotes WebP.", m: "Livrable : site live + workflow IA industrialisé" },
+          elearning: { t: "Plateforme e-Learning globale", b: "Pilotage et mise à l'échelle d'une plateforme de formation mondiale toujours active, avec plus de 11 000 utilisateurs formés dans 156 pays.", m: "Impact : adoption mondiale & baisse des coûts de formation" },
+          saas: { t: "Nouveau SaaS Ewon", b: "Stratégie de pivot d'une gamme industrielle legacy vers une plateforme cloud SaaS moderne avec approche API-first et accélération du time-to-market.", m: "Rôle : Product Strategy, MVP & alignement équipes" }
+        }
+      },
+      en: {
+        navDefi: "Challenge", navProj: "Platforms", navContact: "Contact",
+        viewExec: "Executive View", viewSketch: "Sketchnote View",
+        heroBadge: "Product & Project Leader • IIoT / SaaS / EdTech",
+        heroTitle: "From strategy to tangible delivery.",
+        heroDesc: "11+ years in B2B SaaS & IIoT Product Management, paired with intensive Project Management training. I turn complex challenges into shipped, adopted platforms.",
+        ctaProjects: "Explore 3 platforms", ctaContact: "Get in touch",
+        kpi1: "in Tech, IIoT & SaaS", kpi2Val: "3 platforms", kpi2: "designed & shipped",
+        kpi3: "users across 156 countries", kpi4: "Accelerated Time-to-Market",
+        defiTitle: "What is your challenge?", defiSub: "Select a scenario to inspect my concrete 3-step approach.",
+        tabMvp: "Launch an MVP", tabStruct: "Unblock a stalled project", tabAdopt: "Train & drive adoption",
+        projTitle: "3 Featured Platforms", projSub: "Click any card to open the case study summary.",
+        p1Desc: "Responsive web revision platform for the Project Management cohort: quizzes, flashcards, lexicon and sketchnotes.",
+        p2Title: "Global e-Learning Platform", p2Desc: "International training ecosystem still in production: 11,000+ users across 156 countries.",
+        p3Title: "New Ewon SaaS Platform", p3Desc: "Cloud pivot from a mature industrial line to an API-first SaaS platform.",
+        steps: {
+          mvp: [
+            ["Focused scoping", "Validate the core user problem and lock a realistic MVP scope."],
+            ["Short iterations", "Agile slicing, fast prototyping and visible milestones."],
+            ["Ship & measure", "Controlled rollout backed by real adoption metrics."]
+          ],
+          struct: [
+            ["Rapid audit", "Map bottlenecks, stakeholders and critical risks."],
+            ["Clear governance", "Roles, priorities, roadmap and lean sync rituals."],
+            ["Reliable delivery", "Secure key deliverables with factual reporting."]
+          ],
+          adopt: [
+            ["Visual clarity", "Turn technical complexity into crisp, memorable assets."],
+            ["Engaging journey", "Progressive onboarding, micro-modules and active recall."],
+            ["Continuous loop", "Track completion, field feedback and iterate."]
+          ]
+        },
+        modals: {
+          compass: { t: "COMPASS CDP — Revision Platform", b: "End-to-end design and deployment of a static web app (GitHub Pages) for my Project Management cohort: interactive modules, quizzes, flashcards, contextual lexicon and WebP sketchnotes.", m: "Outcome: live platform + AI-assisted workflow" },
+          elearning: { t: "Global e-Learning Platform", b: "Ownership and global scaling of a live training platform serving 11,000+ users across 156 countries.", m: "Impact: worldwide adoption & lower training cost" },
+          saas: { t: "New Ewon SaaS Platform", b: "Led the pivot from a legacy industrial product to a modern API-first SaaS cloud platform with accelerated time-to-market.", m: "Role: Product Strategy, MVP & cross-functional alignment" }
+        }
+      }
+    };
+
+    let lang = "fr", tab = "mvp";
+
+    function renderSteps() {
+      const container = document.getElementById("defiSteps");
+      container.innerHTML = i18n[lang].steps[tab].map((s, i) => `
+        <div class="card">
+          <div class="step-num">${i + 1}</div>
+          <h3>${s[0]}</h3>
+          <p class="kpi-lbl">${s[1]}</p>
+        </div>
+      `).join("");
+    }
+
+    function applyLang() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      renderSteps();
+    }
+
+    document.getElementById("langToggle").onclick = () => {
+      lang = lang === "fr" ? "en" : "fr";
+      document.documentElement.lang = lang;
+      applyLang();
+    };
+
+    document.getElementById("themeToggle").onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    };
+
+    document.querySelectorAll("[data-set-view]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-set-view]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.documentElement.setAttribute("data-view", btn.dataset.setView);
+      };
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tab = btn.dataset.tab;
+        renderSteps();
+      };
+    });
+
+    const backdrop = document.getElementById("modalBackdrop");
+    document.querySelectorAll("[data-proj]").forEach(card => {
+      card.onclick = () => {
+        const m = i18n[lang].modals[card.dataset.proj];
+        document.getElementById("modalTitle").textContent = m.t;
+        document.getElementById("modalBody").textContent = m.b;
+        document.getElementById("modalMeta").textContent = m.m;
+        backdrop.classList.add("open");
+      };
+    });
+    document.getElementById("modalClose").onclick = () => backdrop.classList.remove("open");
+    backdrop.onclick = (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); };
+
+    applyLang();
+  </script>
+</body>
+</html>

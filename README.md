@@ -1,9 +1,13 @@
-# herssens.eu — Portfolio v4.1 (Ready to Push)
+# herssens.eu — Portfolio v5 (Ready to Push)
 
-## Améliorations intégrées
-- **Indicateur d'onglet actif au scroll** (`IntersectionObserver`) dans la barre de navigation au pouce sur mobile.
-- **Mémorisation `localStorage`** de la vue (`executive` / `sketchnote`) et de la langue (`fr` / `en`).
-- **Bouton d'action directe dans la modale COMPASS CDP** (*« Voir la plateforme live ↗ »*).
-- **Lien CV dynamique FR/EN** dans le Hero et le Footer (`CV-Nicolas-Herssens-FR.pdf` / `CV-Nicolas-Herssens-EN.pdf`).
-- **Balises Open Graph / Twitter Card** pour un aperçu propre sur LinkedIn et messageries.
-- **Header sticky mobile compacté** pour libérer plus d'espace vertical de lecture.
+## Nouveautés de la v5
+- **Texture de fond** : halo radial subtil en **Vue Executive** (dark) et quadrillage à points discret en **Vue Sketchnote** (clair forcé).
+- **Timeline compacte en 3 étapes** (*Fondations* → *Senior PM chez HMS/Ewon* → *Chef de projet Forem 2026–2027*).
+- **Bouton « Copier l'email » en 1 clic** avec notification toast.
+- **Badge de disponibilité animé**, **favicon NH SVG** et **barre de progression de lecture**.
+
+## Sans régression (v4.2 préservée)
+- Logo `NH` dans le header en Vue Executive (`assets/images/logo-nh.png`) + tampon `NH` vert lime en Vue Sketchnote.
+- Header sticky 2 étages compact sur mobile + barre de navigation au pouce en bas (4 sections + indicateur actif au scroll).
+- 10 illustrations SVG « Neuland Brut » centrées + `localStorage` + CV dynamique FR/EN + Open Graph.
+- Liens directs dans les 3 modales : **COMPASS CDP**, **HMS Academy** et **Ewon Cloud**.

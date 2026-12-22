@@ -7,6 +7,9 @@
   <title>Nicolas Herssens — Product &amp; Project Leader</title>
   <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. De la stratégie à la livraison concrète." />
 
+  <!-- Custom NH SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23204273'/%3E%3Cstop offset='100%25' stop-color='%2332bcc7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3ENH%3C/text%3E%3C/svg%3E" />
+
   <!-- Open Graph / LinkedIn / Messaging Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://herssens.eu/" />
@@ -26,6 +29,7 @@
       --teal: #32bcc7;
       --lime: #8CE01A;
       --orange: #FF9F1C;
+      --green: #22c55e;
       --ink: #1A1A1A;
       --gray-stroke: #C4C9D0;
       /* Executive = Dark by default */
@@ -51,18 +55,39 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      /* Subtle radial halo in Executive Dark mode */
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(50, 188, 199, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 10%, rgba(32, 66, 115, 0.35), transparent 48%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
-      transition: background .25s ease, color .25s ease;
+      transition: background-color .25s ease, color .25s ease;
     }
+    /* Subtle dot-grid paper in Sketchnote Neuland Brut mode */
     html[data-view="sketchnote"] body {
-      background: #ffffff !important;
+      background-color: #ffffff !important;
+      background-image: radial-gradient(#d5dae0 1.2px, transparent 1.2px) !important;
+      background-size: 22px 22px !important;
       color: #1A1A1A !important;
     }
 
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      z-index: 90;
+      background: linear-gradient(90deg, var(--teal), var(--navy));
+      transition: width .08s linear;
+    }
+    html[data-view="sketchnote"] .progress-bar {
+      height: 4px;
+      background: var(--lime);
+      border-bottom: 1.5px solid var(--ink);
+    }
 
     /* Two-tier Sticky Header (kept on both desktop & mobile) */
     header {
@@ -85,7 +110,7 @@
       font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
     }
     .logo-wrap {
-      width: 42px; height: 42px; border-radius: 50%;
+      width: 44px; height: 44px; border-radius: 50%;
       overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
       background: #ffffff; border: 2px solid var(--teal);
       box-shadow: 0 4px 12px rgba(50,188,199,0.28);
@@ -94,7 +119,7 @@
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .nh-badge {
       display: none; align-items: center; justify-content: center;
-      width: 42px; height: 42px; border-radius: 8px;
+      width: 44px; height: 44px; border-radius: 8px;
       background: var(--lime); color: var(--ink);
       border: 2.5px solid var(--ink);
       font-family: 'Patrick Hand', cursive; font-size: 1.35rem; font-weight: 800;
@@ -152,12 +177,36 @@
     }
 
     /* Hero */
-    .hero { padding: 48px 0 28px; text-align: center; }
+    .hero { padding: 44px 0 28px; text-align: center; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
     .hero-badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
       background: rgba(50,188,199,0.14); color: var(--teal);
-      font-weight: 600; font-size: 0.82rem; margin-bottom: 16px;
+      font-weight: 600; font-size: 0.82rem;
     }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14); color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-weight: 600; font-size: 0.82rem;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    html[data-view="sketchnote"] .hero-badge,
+    html[data-view="sketchnote"] .status-badge {
+      background: #fff; color: var(--ink); border: 2px solid var(--ink);
+    }
+
     .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3.2rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
     .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
@@ -184,9 +233,6 @@
       padding: 10px 24px;
       box-shadow: 6px 6px 0 var(--gray-stroke);
       transform: rotate(-1deg);
-    }
-    html[data-view="sketchnote"] .hero-badge {
-      background: #fff; color: var(--ink); border: 2px solid var(--ink);
     }
     html[data-view="sketchnote"] .cta-primary {
       background: var(--orange); color: var(--ink); border: 2.5px solid var(--ink);
@@ -242,6 +288,23 @@
       background: var(--orange); color: var(--ink); border: 2px solid var(--ink);
     }
 
+    /* Compact Timeline (3 milestones) */
+    .timeline {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px; position: relative;
+    }
+    .tl-item { position: relative; }
+    .tl-period {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+      background: rgba(50, 188, 199, 0.14); color: var(--teal);
+    }
+    html[data-view="sketchnote"] .tl-period {
+      background: var(--orange); color: var(--ink); border: 2px solid var(--ink);
+    }
+    .tl-org { font-size: 0.86rem; color: var(--teal); font-weight: 600; margin-bottom: 6px; }
+    html[data-view="sketchnote"] .tl-org { color: var(--ink); text-decoration: underline wavy var(--lime); }
+
     /* Projects */
     .proj-card { cursor: pointer; position: relative; }
     .proj-tag {
@@ -268,9 +331,7 @@
       position: absolute; top: 14px; right: 16px; background: transparent; border: none;
       color: var(--text); font-size: 1.5rem; cursor: pointer;
     }
-    .modal-actions {
-      margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;
-    }
+    .modal-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
     .modal-btn {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--teal); color: #062229; font-weight: 700;
@@ -285,9 +346,29 @@
       border-top: 1px solid var(--border); padding: 36px 0; margin-top: 32px;
       text-align: center; color: var(--muted); font-size: 0.9rem;
     }
-    .footer-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 12px; flex-wrap: wrap; }
+    .footer-links { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
     .footer-links a { color: var(--teal); font-weight: 600; }
     html[data-view="sketchnote"] .footer-links a { color: var(--ink); text-decoration: underline; }
+    .copy-email-btn {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: border-color .2s;
+    }
+    .copy-email-btn:hover { border-color: var(--teal); color: var(--teal); }
+    html[data-view="sketchnote"] .copy-email-btn { border: 2px solid var(--ink); color: var(--ink); background: var(--lime); }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: all .25s ease; z-index: 120; border: 1px solid var(--teal);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    html[data-view="sketchnote"] .toast {
+      background: var(--lime); color: var(--ink); border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--gray-stroke);
+    }
 
     /* Mobile Thumb Bottom Navigation — 4 Sections + Active Scroll Indicator */
     .bottom-nav {
@@ -326,7 +407,6 @@
       nav.desktop-nav { display: none; }
       .bottom-nav { display: grid; }
       body { padding-bottom: 82px; }
-      /* Compact sticky header on mobile */
       .header-top { padding: 8px 14px; }
       .logo-wrap, .nh-badge { width: 36px; height: 36px; }
       .brand { font-size: 0.96rem; gap: 8px; }
@@ -337,6 +417,8 @@
   </style>
 </head>
 <body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
   <header>
     <div class="header-top">
       <a href="#top" class="brand">
@@ -348,6 +430,7 @@
       </a>
       <nav class="desktop-nav">
         <a href="#defi" data-i18n="navDefi">Défi</a>
+        <a href="#parcours" data-i18n="navTl">Parcours</a>
         <a href="#projets" data-i18n="navProj">Plateformes</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
@@ -371,7 +454,13 @@
 
   <main class="container" id="top">
     <section class="hero" data-section="top">
-      <div class="hero-badge" data-i18n="heroBadge">Product &amp; Project Leader • IIoT / SaaS / EdTech</div>
+      <div class="hero-badges">
+        <div class="hero-badge" data-i18n="heroBadge">Product &amp; Project Leader • IIoT / SaaS / EdTech</div>
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="statusText">Disponible • Open to opportunities</span>
+        </div>
+      </div>
       <h1 data-i18n="heroTitle">De la stratégie à la livraison concrète.</h1>
       <p data-i18n="heroDesc">11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. J'aide les équipes à transformer des enjeux complexes en plateformes livrées et adoptées.</p>
       <div class="cta-row">
@@ -430,6 +519,31 @@
       <div class="grid-3" id="defiSteps"></div>
     </section>
 
+    <section id="parcours">
+      <h2 class="sec-title" data-i18n="tlTitle">Parcours en 3 étapes</h2>
+      <p class="sec-sub" data-i18n="tlSub">Une progression continue entre pédagogie technique, produit B2B et gestion de projet.</p>
+      <div class="timeline">
+        <div class="card tl-item">
+          <span class="tl-period" data-i18n="tl1Period">Fondations</span>
+          <h3 data-i18n="tl1Role">Documentation technique &amp; Enablement</h3>
+          <div class="tl-org">IIoT / Industrie</div>
+          <p class="kpi-lbl" data-i18n="tl1Desc">Vulgarisation de technologies complexes, supports clients multilingues et structuration de la connaissance produit.</p>
+        </div>
+        <div class="card tl-item">
+          <span class="tl-period" data-i18n="tl2Period">11+ ans</span>
+          <h3 data-i18n="tl2Role">Senior Product Manager</h3>
+          <div class="tl-org">HMS Networks / Ewon</div>
+          <p class="kpi-lbl" data-i18n="tl2Desc">Pilotage de gammes IIoT &amp; Cloud SaaS, lancement de HMS Academy (11 000+ utilisateurs) et pivot SaaS Ewon Cloud.</p>
+        </div>
+        <div class="card tl-item">
+          <span class="tl-period">2026 – 2027</span>
+          <h3 data-i18n="tl3Role">Formation Chef de projet</h3>
+          <div class="tl-org">Forem La Louvière</div>
+          <p class="kpi-lbl" data-i18n="tl3Desc">Méthodes Agile/Scrum, gouvernance, gestion des risques et création de la plateforme de révision COMPASS CDP.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="projets" data-section="projets">
       <h2 class="sec-title" data-i18n="projTitle">3 Plateformes phares</h2>
       <p class="sec-sub" data-i18n="projSub">Cliquez sur une carte pour ouvrir l'étude de cas détaillée.</p>
@@ -473,6 +587,7 @@
     <div class="container">
       <div class="footer-links">
         <a href="mailto:contact@herssens.eu">Email</a>
+        <button class="copy-email-btn" id="copyEmailBtn" type="button" data-i18n="copyEmail">Copier l'email</button>
         <a href="https://www.linkedin.com/in/nicolas-herssens/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://nicolas-h-cdp.github.io/RCDPLLV/" target="_blank" rel="noopener">COMPASS CDP</a>
         <a href="assets/cv/CV-Nicolas-Herssens-FR.pdf" target="_blank" class="js-cv-link" data-i18n="footerCv">CV (FR)</a>
@@ -480,6 +595,8 @@
       <p>© 2026 Nicolas Herssens — Le Rœulx, Belgique</p>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copié !</div>
 
   <!-- Mobile Bottom Thumb Navigation (4 sections + active scroll highlight) -->
   <nav class="bottom-nav" aria-label="Navigation mobile">
@@ -532,17 +649,26 @@
 
     const i18n = {
       fr: {
-        mHome: "Accueil", navDefi: "Défi", navProj: "Plateformes", navContact: "Contact",
+        mHome: "Accueil", navDefi: "Défi", navTl: "Parcours", navProj: "Plateformes", navContact: "Contact",
         viewExec: "Vue Executive", viewSketch: "Vue Sketchnote",
         heroBadge: "Product & Project Leader • IIoT / SaaS / EdTech",
+        statusText: "Disponible • Open to opportunities",
         heroTitle: "De la stratégie à la livraison concrète.",
         heroDesc: "11+ ans en Product Management B2B SaaS & IIoT, complétés par une formation intensive de Chef de projet. J'aide les équipes à transformer des enjeux complexes en plateformes livrées et adoptées.",
         ctaProjects: "Voir mes 3 plateformes", ctaCv: "Télécharger mon CV (FR)", footerCv: "CV (FR)",
+        copyEmail: "Copier l'email", copiedMsg: "Email copié : contact@herssens.eu",
         cvFile: "assets/cv/CV-Nicolas-Herssens-FR.pdf",
         kpi1: "en Tech, IIoT & SaaS", kpi2Val: "3 plateformes", kpi2: "conçues et livrées",
         kpi3: "utilisateurs dans 156 pays", kpi4: "Accélération du Time-to-Market",
         defiTitle: "Quel est votre défi ?", defiSub: "Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.",
         tabMvp: "Lancer un MVP", tabStruct: "Structurer un projet bloqué", tabAdopt: "Former & faire adopter",
+        tlTitle: "Parcours en 3 étapes", tlSub: "Une progression continue entre pédagogie technique, produit B2B et gestion de projet.",
+        tl1Period: "Fondations", tl1Role: "Documentation technique & Enablement",
+        tl1Desc: "Vulgarisation de technologies complexes, supports clients multilingues et structuration de la connaissance produit.",
+        tl2Period: "11+ ans", tl2Role: "Senior Product Manager",
+        tl2Desc: "Pilotage de gammes IIoT & Cloud SaaS, lancement de HMS Academy (11 000+ utilisateurs) et pivot SaaS Ewon Cloud.",
+        tl3Role: "Formation Chef de projet",
+        tl3Desc: "Méthodes Agile/Scrum, gouvernance, gestion des risques et création de la plateforme de révision COMPASS CDP.",
         projTitle: "3 Plateformes phares", projSub: "Cliquez sur une carte pour ouvrir l'étude de cas détaillée.",
         p1Desc: "Plateforme de révision web responsive pour la promotion Chef de projet : quiz, flashcards, lexique et sketchnotes.",
         p2Title: "Plateforme e-Learning globale", p2Desc: "Écosystème de formation internationale toujours en production : 11 000+ utilisateurs dans 156 pays.",
@@ -572,29 +698,40 @@
             cta: { label: "Voir la plateforme live ↗", href: "https://nicolas-h-cdp.github.io/RCDPLLV/" }
           },
           elearning: {
-            t: "Plateforme e-Learning globale",
+            t: "HMS Academy — Plateforme e-Learning globale",
             b: "Pilotage et mise à l'échelle d'une plateforme de formation mondiale toujours active, avec plus de 11 000 utilisateurs formés dans 156 pays.",
-            m: "Impact : adoption mondiale & baisse des coûts de formation"
+            m: "Impact : adoption mondiale & baisse des coûts de formation",
+            cta: { label: "Visiter HMS Academy ↗", href: "https://elearning.hms-networks.com/" }
           },
           saas: {
-            t: "Nouveau SaaS Ewon",
+            t: "Ewon Cloud — Nouveau SaaS Ewon",
             b: "Stratégie de pivot d'une gamme industrielle legacy vers une plateforme cloud SaaS moderne avec approche API-first et accélération du time-to-market.",
-            m: "Rôle : Product Strategy, MVP & alignement équipes"
+            m: "Rôle : Product Strategy, MVP & alignement équipes",
+            cta: { label: "Visiter Ewon Cloud ↗", href: "https://www.ewoncloud.com/" }
           }
         }
       },
       en: {
-        mHome: "Home", navDefi: "Challenge", navProj: "Platforms", navContact: "Contact",
+        mHome: "Home", navDefi: "Challenge", navTl: "Journey", navProj: "Platforms", navContact: "Contact",
         viewExec: "Executive View", viewSketch: "Sketchnote View",
         heroBadge: "Product & Project Leader • IIoT / SaaS / EdTech",
+        statusText: "Available • Open to opportunities",
         heroTitle: "From strategy to tangible delivery.",
         heroDesc: "11+ years in B2B SaaS & IIoT Product Management, paired with intensive Project Management training. I turn complex challenges into shipped, adopted platforms.",
         ctaProjects: "Explore 3 platforms", ctaCv: "Download Resume (EN)", footerCv: "Resume (EN)",
+        copyEmail: "Copy email", copiedMsg: "Email copied: contact@herssens.eu",
         cvFile: "assets/cv/CV-Nicolas-Herssens-EN.pdf",
         kpi1: "in Tech, IIoT & SaaS", kpi2Val: "3 platforms", kpi2: "designed & shipped",
         kpi3: "users across 156 countries", kpi4: "Accelerated Time-to-Market",
         defiTitle: "What is your challenge?", defiSub: "Select a scenario to inspect my concrete 3-step approach.",
         tabMvp: "Launch an MVP", tabStruct: "Unblock a stalled project", tabAdopt: "Train & drive adoption",
+        tlTitle: "3-Step Journey", tlSub: "A continuous path connecting technical enablement, B2B product and project delivery.",
+        tl1Period: "Foundations", tl1Role: "Technical Docs & Enablement",
+        tl1Desc: "Turning complex technologies into multilingual customer guides and structured product knowledge.",
+        tl2Period: "11+ years", tl2Role: "Senior Product Manager",
+        tl2Desc: "Led IIoT & Cloud SaaS lines, launched HMS Academy (11,000+ users) and drove the Ewon Cloud SaaS pivot.",
+        tl3Role: "Project Management Program",
+        tl3Desc: "Agile/Scrum delivery, governance, risk management and creation of the COMPASS CDP revision platform.",
         projTitle: "3 Featured Platforms", projSub: "Click any card to open the case study summary.",
         p1Desc: "Responsive web revision platform for the Project Management cohort: quizzes, flashcards, lexicon and sketchnotes.",
         p2Title: "Global e-Learning Platform", p2Desc: "International training ecosystem still in production: 11,000+ users across 156 countries.",
@@ -624,14 +761,16 @@
             cta: { label: "Open live platform ↗", href: "https://nicolas-h-cdp.github.io/RCDPLLV/" }
           },
           elearning: {
-            t: "Global e-Learning Platform",
+            t: "HMS Academy — Global e-Learning Platform",
             b: "Ownership and global scaling of a live training platform serving 11,000+ users across 156 countries.",
-            m: "Impact: worldwide adoption & lower training cost"
+            m: "Impact: worldwide adoption & lower training cost",
+            cta: { label: "Visit HMS Academy ↗", href: "https://elearning.hms-networks.com/" }
           },
           saas: {
-            t: "New Ewon SaaS Platform",
+            t: "Ewon Cloud — New Ewon SaaS Platform",
             b: "Led the pivot from a legacy industrial product to a modern API-first SaaS cloud platform with accelerated time-to-market.",
-            m: "Role: Product Strategy, MVP & cross-functional alignment"
+            m: "Role: Product Strategy, MVP & cross-functional alignment",
+            cta: { label: "Visit Ewon Cloud ↗", href: "https://www.ewoncloud.com/" }
           }
         }
       }
@@ -710,6 +849,31 @@
     });
     document.getElementById("modalClose").onclick = () => backdrop.classList.remove("open");
     backdrop.onclick = (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); };
+
+    // Copy email in 1 click with toast
+    const toast = document.getElementById("toast");
+    document.getElementById("copyEmailBtn").onclick = () => {
+      const email = "contact@herssens.eu";
+      const showToast = () => {
+        toast.textContent = i18n[lang].copiedMsg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showToast).catch(showToast);
+      } else {
+        showToast();
+      }
+    };
+
+    // Reading progress bar
+    const progressBar = document.getElementById("progressBar");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + "%";
+    }, { passive: true });
 
     // Active section scroll indicator for mobile bottom nav
     const navLinks = document.querySelectorAll(".bottom-nav a[data-nav]");

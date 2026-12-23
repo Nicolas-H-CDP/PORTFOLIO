@@ -92,6 +92,38 @@
       color-scheme: light only !important;
     }
 
+
+    /* Explicit Firefox Mobile / Android / iOS dark-mode override for Sketchnote */
+    @media (prefers-color-scheme: dark) {
+      html[data-view="sketchnote"],
+      html[data-view="sketchnote"] body {
+        color-scheme: light only !important;
+        background-color: #ffffff !important;
+        background-image: radial-gradient(#d5dae0 1.2px, transparent 1.2px) !important;
+        background-size: 22px 22px !important;
+        color: #1A1A1A !important;
+      }
+      html[data-view="sketchnote"] header,
+      html[data-view="sketchnote"] .header-sub,
+      html[data-view="sketchnote"] .card,
+      html[data-view="sketchnote"] .modal,
+      html[data-view="sketchnote"] .bottom-nav,
+      html[data-view="sketchnote"] .view-switcher,
+      html[data-view="sketchnote"] .tab-btn:not(.active),
+      html[data-view="sketchnote"] .btn-pill,
+      html[data-view="sketchnote"] .cta-secondary {
+        background-color: #ffffff !important;
+        color: #1A1A1A !important;
+        color-scheme: light only !important;
+      }
+      html[data-view="sketchnote"] .kpi-lbl,
+      html[data-view="sketchnote"] .sec-sub,
+      html[data-view="sketchnote"] .hero p,
+      html[data-view="sketchnote"] footer {
+        color: #3f4650 !important;
+      }
+    }
+
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
@@ -280,8 +312,30 @@
       background: #ffffff;
     }
     html[data-view="sketchnote"] .kpi-val { color: var(--ink); }
-    .svg-illu { display: none; margin: 0 auto 12px; width: 72px; height: 72px; }
-    html[data-view="sketchnote"] .svg-illu { display: block; }
+    /* Harmonized centered layout across BOTH Executive & Sketchnote views */
+    .card { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .svg-illu {
+      display: block; margin: 0 auto 12px;
+      width: 44px; height: 44px;
+      opacity: 0.9;
+      transition: all .25s ease;
+    }
+    /* Minimalist monoline teal aesthetic in Executive mode */
+    html[data-view="executive"] .svg-illu {
+      stroke: var(--teal) !important;
+      stroke-width: 2 !important;
+    }
+    html[data-view="executive"] .svg-illu * {
+      fill: transparent !important;
+      fill-opacity: 0 !important;
+      stroke: var(--teal) !important;
+      stroke-width: 2 !important;
+    }
+    /* Bold hand-drawn Neuland Brut aesthetic in Sketchnote mode */
+    html[data-view="sketchnote"] .svg-illu {
+      width: 72px; height: 72px;
+      opacity: 1;
+    }
 
     section { padding: 36px 0; scroll-margin-top: 132px; }
     .sec-title { font-size: 1.75rem; margin-bottom: 8px; }
@@ -548,18 +602,21 @@
       <p class="sec-sub" data-i18n="tlSub">Une progression continue entre pédagogie technique, produit B2B et gestion de projet.</p>
       <div class="timeline">
         <div class="card tl-item">
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52h40M18 52V28l14-12 14 12v24" fill="#8CE01A" fill-opacity="0.22"/><rect x="27" y="38" width="10" height="14" fill="#FF9F1C" fill-opacity="0.5"/></svg>
           <span class="tl-period" data-i18n="tl1Period">Foundation • 2009–2013</span>
           <h3 data-i18n="tl1Role">Technical Enablement Lead</h3>
           <div class="tl-org">Belgacom / Proximus Group</div>
           <p class="kpi-lbl" data-i18n="tl1Desc">Montée en compétence de 1 300+ employés, Certified Trainer &amp; Management (BCU) et audits qualité 24/7.</p>
         </div>
         <div class="card tl-item">
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20" fill="#FF9F1C" fill-opacity="0.2"/><path d="M16 40c8-16 24-16 32 0"/><circle cx="32" cy="24" r="4" fill="#8CE01A"/></svg>
           <span class="tl-period" data-i18n="tl2Period">Journey • 2014–2025</span>
           <h3 data-i18n="tl2Role">Product Leader — IIoT &amp; SaaS</h3>
           <div class="tl-org">HMS Networks / Ewon (2014–2025)</div>
           <p class="kpi-lbl" data-i18n="tl2Desc">20 000+ clients dans 156 pays, HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pivot SaaS Ewon Cloud.</p>
         </div>
         <div class="card tl-item">
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44 L32 18 L50 44" fill="#8CE01A" fill-opacity="0.25"/><path d="M24 34h16" stroke="#FF9F1C" stroke-width="4"/></svg>
           <span class="tl-period" data-i18n="tl3Period">Agile Pivot • 2026–2027</span>
           <h3 data-i18n="tl3Role">Chef de projet Agile &amp; Stratégique</h3>
           <div class="tl-org" data-i18n="tl3Org">Spécialisation &amp; EdTech</div>
@@ -840,7 +897,16 @@
       view = mode;
       localStorage.setItem("nh_view", mode);
       document.documentElement.setAttribute("data-view", mode);
-      document.documentElement.style.colorScheme = mode === "sketchnote" ? "light" : "dark";
+      document.documentElement.style.colorScheme = mode === "sketchnote" ? "light only" : "dark";
+      if (mode === "sketchnote") {
+        document.documentElement.style.backgroundColor = "#ffffff";
+        document.body.style.backgroundColor = "#ffffff";
+        document.body.style.color = "#1A1A1A";
+      } else {
+        document.documentElement.style.backgroundColor = "#0b1220";
+        document.body.style.backgroundColor = "#0b1220";
+        document.body.style.color = "#eef3f9";
+      }
       const csMeta = document.getElementById("colorSchemeMeta");
       const tcMeta = document.getElementById("themeColorMeta");
       if (csMeta) csMeta.setAttribute("content", mode === "sketchnote" ? "light only" : "dark");

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="dark light" id="colorSchemeMeta" />
+  <meta name="theme-color" content="#0b1220" id="themeColorMeta" />
   <title>Nicolas Herssens — Product &amp; Project Leader</title>
   <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. De la stratégie à la livraison concrète." />
 
@@ -71,6 +72,24 @@
       background-image: radial-gradient(#d5dae0 1.2px, transparent 1.2px) !important;
       background-size: 22px 22px !important;
       color: #1A1A1A !important;
+    }
+
+
+    /* Strict Light-mode lock on Sketchnote (Desktop & Mobile) */
+    html[data-view="sketchnote"],
+    html[data-view="sketchnote"] body {
+      color-scheme: light only !important;
+      background-color: #ffffff !important;
+      color: #1A1A1A !important;
+    }
+    html[data-view="sketchnote"] main,
+    html[data-view="sketchnote"] section,
+    html[data-view="sketchnote"] header,
+    html[data-view="sketchnote"] footer,
+    html[data-view="sketchnote"] .card,
+    html[data-view="sketchnote"] .bottom-nav,
+    html[data-view="sketchnote"] .modal {
+      color-scheme: light only !important;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -331,6 +350,11 @@
       position: absolute; top: 14px; right: 16px; background: transparent; border: none;
       color: var(--text); font-size: 1.5rem; cursor: pointer;
     }
+    .modal-preview {
+      width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px;
+      margin-bottom: 14px; border: 1px solid var(--border); display: none;
+    }
+    html[data-view="sketchnote"] .modal-preview { border: 2.5px solid var(--ink); }
     .modal-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
     .modal-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -524,19 +548,19 @@
       <p class="sec-sub" data-i18n="tlSub">Une progression continue entre pédagogie technique, produit B2B et gestion de projet.</p>
       <div class="timeline">
         <div class="card tl-item">
-          <span class="tl-period" data-i18n="tl1Period">Fondations • 2009–2013</span>
+          <span class="tl-period" data-i18n="tl1Period">Foundation • 2009–2013</span>
           <h3 data-i18n="tl1Role">Technical Enablement Lead</h3>
           <div class="tl-org">Belgacom / Proximus Group</div>
           <p class="kpi-lbl" data-i18n="tl1Desc">Montée en compétence de 1 300+ employés, Certified Trainer &amp; Management (BCU) et audits qualité 24/7.</p>
         </div>
         <div class="card tl-item">
-          <span class="tl-period" data-i18n="tl2Period">Le Terrain → Le Produit</span>
+          <span class="tl-period" data-i18n="tl2Period">Journey • 2014–2025</span>
           <h3 data-i18n="tl2Role">Product Leader — IIoT &amp; SaaS</h3>
           <div class="tl-org">HMS Networks / Ewon (2014–2025)</div>
           <p class="kpi-lbl" data-i18n="tl2Desc">20 000+ clients dans 156 pays, HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pivot SaaS Ewon Cloud.</p>
         </div>
         <div class="card tl-item">
-          <span class="tl-period" data-i18n="tl3Period">Le Pivot Agile • 2026–2027</span>
+          <span class="tl-period" data-i18n="tl3Period">Agile Pivot • 2026–2027</span>
           <h3 data-i18n="tl3Role">Chef de projet Agile &amp; Stratégique</h3>
           <div class="tl-org" data-i18n="tl3Org">Spécialisation &amp; EdTech</div>
           <p class="kpi-lbl" data-i18n="tl3Desc">Gouvernance, gestion des risques, facilitation visuelle et création de la plateforme COMPASS CDP.</p>
@@ -621,6 +645,7 @@
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <button class="modal-close" id="modalClose">&times;</button>
+      <img id="modalImg" class="modal-preview" alt="Aperçu plateforme" onerror="this.style.display='none'" />
       <h2 id="modalTitle" style="margin-bottom:10px;"></h2>
       <p id="modalBody" style="color:var(--muted); margin-bottom:14px;"></p>
       <div id="modalMeta" style="font-size:0.9rem; font-weight:600; color:var(--teal);"></div>
@@ -663,11 +688,11 @@
         defiTitle: "Quel est votre défi ?", defiSub: "Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.",
         tabMvp: "Lancer un MVP", tabStruct: "Structurer un projet bloqué", tabAdopt: "Former & faire adopter",
         tlTitle: "Parcours en 3 étapes", tlSub: "Une progression continue entre pédagogie technique, produit B2B et gestion de projet.",
-        tl1Period: "Fondations • 2009–2013", tl1Role: "Technical Enablement Lead",
+        tl1Period: "Foundation • 2009–2013", tl1Role: "Technical Enablement Lead",
         tl1Desc: "Montée en compétence de 1 300+ employés, Certified Trainer & Management (BCU) et audits qualité 24/7.",
-        tl2Period: "Le Terrain → Le Produit", tl2Role: "Product Leader — IIoT & SaaS",
+        tl2Period: "Journey • 2014–2025", tl2Role: "Product Leader — IIoT & SaaS",
         tl2Desc: "20 000+ clients dans 156 pays, HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pivot SaaS Ewon Cloud.",
-        tl3Period: "Le Pivot Agile • 2026–2027", tl3Role: "Chef de projet Agile & Stratégique", tl3Org: "Spécialisation & EdTech",
+        tl3Period: "Agile Pivot • 2026–2027", tl3Role: "Chef de projet Agile & Stratégique", tl3Org: "Spécialisation & EdTech",
         tl3Desc: "Gouvernance, gestion des risques, facilitation visuelle et création de la plateforme COMPASS CDP.",
         projTitle: "3 Plateformes phares", projSub: "Cliquez sur une carte pour ouvrir l'étude de cas détaillée.",
         p1Desc: "Plateforme de révision web responsive pour la promotion Chef de projet : quiz, flashcards, lexique et sketchnotes.",
@@ -692,18 +717,21 @@
         },
         modals: {
           compass: {
+            img: "assets/images/compass-cdp.webp",
             t: "COMPASS CDP — Plateforme de révision",
             b: "Conception, structuration et déploiement autonome d'une application web statique (GitHub Pages) pour ma promotion Chef de projet : modules interactifs, quiz, flashcards, lexique contextuel et sketchnotes WebP.",
             m: "Livrable : site live + workflow IA industrialisé",
             cta: { label: "Voir la plateforme live ↗", href: "https://nicolas-h-cdp.github.io/RCDPLLV/" }
           },
           elearning: {
+            img: "assets/images/hms-academy.webp",
             t: "HMS Academy — Plateforme e-Learning globale",
             b: "Mise à l'échelle d'une plateforme mondiale toujours en production : 11 000+ utilisateurs, 27 000+ vues vidéo/an, +25 % de taux de complétion et -25 % de temps d'onboarding des nouveaux partenaires.",
             m: "Impact : adoption mondiale & baisse des coûts de formation",
             cta: { label: "Visiter HMS Academy ↗", href: "https://elearning.hms-networks.com/" }
           },
           saas: {
+            img: "assets/images/ewon-cloud.webp",
             t: "Ewon Cloud — Nouveau SaaS Ewon",
             b: "Pivot d'une gamme industrielle legacy vers un modèle SaaS/HaaS API-first : alignement cross-fonctionnel (priorisation valeur-effort), accélération du time-to-market et lancement des lignes Edge & Cloud.",
             m: "Rôle : Product Strategy, MVP & alignement équipes",
@@ -726,11 +754,11 @@
         defiTitle: "What is your challenge?", defiSub: "Select a scenario to inspect my concrete 3-step approach.",
         tabMvp: "Launch an MVP", tabStruct: "Unblock a stalled project", tabAdopt: "Train & drive adoption",
         tlTitle: "3-Step Journey", tlSub: "A continuous path connecting technical enablement, B2B product and project delivery.",
-        tl1Period: "Foundations • 2009–2013", tl1Role: "Technical Enablement Lead",
+        tl1Period: "Foundation • 2009–2013", tl1Role: "Technical Enablement Lead",
         tl1Desc: "Upskilled 1,300+ employees, Certified Trainer & Management (BCU) and safeguarded 24/7 service quality.",
-        tl2Period: "From Field to Product", tl2Role: "Product Leader — IIoT & SaaS",
+        tl2Period: "Journey • 2014–2025", tl2Role: "Product Leader — IIoT & SaaS",
         tl2Desc: "20,000+ customers across 156 countries, HMS Academy (11,000+ users, 27,000+ annual views) and Ewon Cloud SaaS pivot.",
-        tl3Period: "The Agile Pivot • 2026–2027", tl3Role: "Agile & Strategic Project Manager", tl3Org: "Specialization & EdTech",
+        tl3Period: "Agile Pivot • 2026–2027", tl3Role: "Agile & Strategic Project Manager", tl3Org: "Specialization & EdTech",
         tl3Desc: "Governance, risk management, visual facilitation and creation of the COMPASS CDP platform.",
         projTitle: "3 Featured Platforms", projSub: "Click any card to open the case study summary.",
         p1Desc: "Responsive web revision platform for the Project Management cohort: quizzes, flashcards, lexicon and sketchnotes.",
@@ -755,18 +783,21 @@
         },
         modals: {
           compass: {
+            img: "assets/images/compass-cdp.webp",
             t: "COMPASS CDP — Revision Platform",
             b: "End-to-end design and deployment of a static web app (GitHub Pages) for my Project Management cohort: interactive modules, quizzes, flashcards, contextual lexicon and WebP sketchnotes.",
             m: "Outcome: live platform + AI-assisted workflow",
             cta: { label: "Open live platform ↗", href: "https://nicolas-h-cdp.github.io/RCDPLLV/" }
           },
           elearning: {
+            img: "assets/images/hms-academy.webp",
             t: "HMS Academy — Global e-Learning Platform",
             b: "Global scaling of a live learning platform: 11,000+ users, 27,000+ annual training video views, +25% course completion rate and -25% partner onboarding time.",
             m: "Impact: worldwide adoption & lower training cost",
             cta: { label: "Visit HMS Academy ↗", href: "https://elearning.hms-networks.com/" }
           },
           saas: {
+            img: "assets/images/ewon-cloud.webp",
             t: "Ewon Cloud — New Ewon SaaS Platform",
             b: "Spearheaded the shift to a SaaS/HaaS API-first model: cross-functional value-effort roadmap alignment, accelerated MVP delivery and Edge & Cloud launch.",
             m: "Role: Product Strategy, MVP & cross-functional alignment",
@@ -809,6 +840,11 @@
       view = mode;
       localStorage.setItem("nh_view", mode);
       document.documentElement.setAttribute("data-view", mode);
+      document.documentElement.style.colorScheme = mode === "sketchnote" ? "light" : "dark";
+      const csMeta = document.getElementById("colorSchemeMeta");
+      const tcMeta = document.getElementById("themeColorMeta");
+      if (csMeta) csMeta.setAttribute("content", mode === "sketchnote" ? "light only" : "dark");
+      if (tcMeta) tcMeta.setAttribute("content", mode === "sketchnote" ? "#ffffff" : "#0b1220");
       document.querySelectorAll("[data-set-view]").forEach(b => {
         b.classList.toggle("active", b.dataset.setView === mode);
       });
@@ -837,6 +873,8 @@
     document.querySelectorAll("[data-proj]").forEach(card => {
       card.onclick = () => {
         const m = i18n[lang].modals[card.dataset.proj];
+        const mImg = document.getElementById("modalImg");
+        if (m.img) { mImg.src = m.img; mImg.style.display = "block"; } else { mImg.style.display = "none"; }
         document.getElementById("modalTitle").textContent = m.t;
         document.getElementById("modalBody").textContent = m.b;
         document.getElementById("modalMeta").textContent = m.m;

@@ -407,6 +407,40 @@
     html[data-view="sketchnote"] .tab-btn.active { background: var(--teal); color: var(--ink); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+
+    /* Challenge step cards: A / B / C badge in top-right corner */
+    .step-card { position: relative; }
+    .step-badge {
+      position: absolute; top: 14px; right: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 28px; height: 28px; padding: 0 8px;
+      border-radius: 999px; font-weight: 800; font-size: 0.8rem;
+      background: rgba(50, 188, 199, 0.16); color: var(--teal);
+      border: 1px solid rgba(50, 188, 199, 0.35);
+      z-index: 2;
+    }
+    /* Sketchnote: tilted mini post-it note with subtle tape accent */
+    html[data-view="sketchnote"] .step-badge {
+      top: -10px; right: 12px;
+      min-width: 34px; height: 34px;
+      border-radius: 4px;
+      background: #e6f7f9;
+      color: var(--navy);
+      border: 2px solid var(--ink);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.05rem; font-weight: 800;
+      transform: rotate(3deg);
+      box-shadow: 3px 3px 0 var(--gray-stroke);
+    }
+    html[data-view="sketchnote"] .step-badge::before {
+      content: "";
+      position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 6px;
+      background: rgba(50, 188, 199, 0.55);
+      border: 1px solid var(--ink);
+      border-radius: 1px;
+    }
+
     .step-num {
       display: inline-flex; width: 30px; height: 30px; border-radius: 999px;
       align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;
@@ -442,8 +476,9 @@
       padding: 1px 8px; z-index: 2;
       box-shadow: 2px 2px 0 var(--gray-stroke);
     }
-    .timeline-marker.start { left: calc(16% - 26px); }
-    .timeline-marker.end { right: calc(16% - 28px); background: var(--teal); color: var(--ink); }
+    .timeline-marker.m1 { left: calc(16.66% - 16px); }
+    .timeline-marker.m2 { left: calc(50% - 16px); }
+    .timeline-marker.m3 { left: calc(83.33% - 16px); background: var(--teal); color: var(--ink); }
 
     .timeline {
       display: grid; grid-template-columns: repeat(3, 1fr);
@@ -475,8 +510,9 @@
     /* Hide straight arrow in Sketchnote (replaced by sinuous dotted SVG path) */
     html[data-view="sketchnote"] .tl-item::after { display: none !important; }
 
-    /* Sinuous thick dotted treasure-map SVG path (Desktop Sketchnote only) */
-    .sketch-path-svg {
+    /* Option A: Straight dotted rail (sinuous SVG hidden) */
+    .sketch-path-svg { display: none !important; }
+    .unused-sketch-path-svg {
       display: none;
       position: absolute;
       top: -12px; left: 0; width: 100%; height: 100%;
@@ -484,8 +520,7 @@
       z-index: 3;
       overflow: visible;
     }
-    html[data-view="sketchnote"] .sketch-path-svg { display: block; }
-    html[data-view="sketchnote"] .timeline-rail { display: none; }
+    html[data-view="sketchnote"] .timeline-rail { display: block !important; height: 0; border-top: 3.5px dashed var(--teal); background: transparent; opacity: 1; }
     @media (max-width: 768px) {
       html[data-view="sketchnote"] .sketch-path-svg { display: none !important; }
       html[data-view="sketchnote"] .timeline-rail { display: block !important; }
@@ -517,7 +552,7 @@
       html[data-view="sketchnote"] .timeline-rail {
         width: 0; border-top: none; border-left: 3.5px dashed var(--teal);
       }
-      .timeline-marker.start, .timeline-marker.end { display: none !important; }
+      .timeline-marker.m1, .timeline-marker.m2, .timeline-marker.m3 { display: none !important; }
       .timeline { grid-template-columns: 1fr; gap: 18px; }
       .tl-item::before {
         top: 28px; left: -26px; transform: none;
@@ -544,7 +579,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 16px; max-width: 960px; width: 100%; max-height: 92vh; overflow-y: auto;
+      border-radius: 16px; max-width: 920px; width: 100%; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column;
       padding: 28px; position: relative;
     }
     html[data-view="sketchnote"] .modal { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--gray-stroke); background: #ffffff; color: #1A1A1A; }
@@ -553,7 +588,7 @@
       color: var(--text); font-size: 1.65rem; cursor: pointer; line-height: 1;
     }
     .modal-preview {
-      width: 100%; height: auto; max-height: 70vh; object-fit: contain;
+      width: 100%; height: auto; max-height: 54vh; object-fit: contain;
       background: #ffffff; border-radius: 12px;
       margin-bottom: 16px; border: 1px solid var(--border); display: none;
     }
@@ -563,6 +598,81 @@
       overflow: hidden; border: 1px solid rgba(50,188,199,0.35); display: none;
     }
     .modal-svg-wrap svg { width: 100%; height: auto; display: block; }
+
+    /* Compact 2x2 Why / What / How / Impact grid inside platform modal (zero scroll) */
+
+    /* Compact zero-scroll carousel inside platform modal */
+    .modal-carousel { display: none; position: relative; margin-bottom: 12px; }
+    .modal-carousel.open { display: block; }
+    .carousel-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--muted);
+    }
+    .carousel-btns { display: inline-flex; gap: 6px; }
+    .carousel-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 4px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .carousel-btn:hover { border-color: var(--teal); color: var(--teal); }
+    html[data-view="sketchnote"] .carousel-btn {
+      border: 2px solid var(--ink); background: #fff; color: var(--ink);
+    }
+
+    .modal-preview.is-platform { max-height: 36vh; }
+    .wwhi-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0 6px;
+    }
+    .wwhi-grid.open { display: grid; }
+    .wwhi-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(50, 188, 199, 0.28);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .wwhi-label {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 3px;
+    }
+    .wwhi-text { font-size: 0.82rem; line-height: 1.35; color: var(--text); }
+    html[data-view="sketchnote"] .wwhi-card {
+      background: #f8fcfd;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--gray-stroke);
+    }
+    html[data-view="sketchnote"] .wwhi-label {
+      color: var(--navy); font-family: 'Patrick Hand', cursive; font-size: 0.88rem; letter-spacing: 0.02em;
+    }
+    html[data-view="sketchnote"] .wwhi-text { color: #1A1A1A; }
+    @media (max-width: 600px) {
+      .wwhi-grid { grid-template-columns: 1fr; gap: 6px; }
+      .wwhi-card { padding: 8px 10px; }
+      .wwhi-text { font-size: 0.78rem; }
+  
+    /* Compact zero-scroll carousel inside platform modal */
+    .modal-carousel { display: none; position: relative; margin-bottom: 12px; }
+    .modal-carousel.open { display: block; }
+    .carousel-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--muted);
+    }
+    .carousel-btns { display: inline-flex; gap: 6px; }
+    .carousel-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 4px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .carousel-btn:hover { border-color: var(--teal); color: var(--teal); }
+    html[data-view="sketchnote"] .carousel-btn {
+      border: 2px solid var(--ink); background: #fff; color: var(--ink);
+    }
+
+    .modal-preview.is-platform { max-height: 26vh; }
+    }
+
     .modal-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
     .modal-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -772,8 +882,9 @@
           <path d="M 165,26 C 260,4 310,58 500,22 C 690,-14 740,52 835,24"
                 fill="none" stroke="#32bcc7" stroke-width="4.5" stroke-dasharray="10 10" stroke-linecap="round"/>
         </svg>
-        <span class="timeline-marker start" aria-hidden="true">START</span>
-        <span class="timeline-marker end" aria-hidden="true">★ CAP</span>
+        <span class="timeline-marker m1" aria-hidden="true">01</span>
+        <span class="timeline-marker m2" aria-hidden="true">02</span>
+        <span class="timeline-marker m3" aria-hidden="true">03</span>
         <div class="timeline">
         <div class="card tl-item has-spot">
           <img class="spot-illu" src="assets/images/spot-foundation.webp" alt="Foundation" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
@@ -883,10 +994,20 @@
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <button class="modal-close" id="modalClose">&times;</button>
-      <img id="modalImg" class="modal-preview" alt="Aperçu" onerror="this.style.display='none'" />
+      <div id="modalCarousel" class="modal-carousel">
+        <img id="modalImg" class="modal-preview" alt="Aperçu" onerror="this.style.display='none'" />
+        <div class="carousel-bar" id="carouselBar" style="display:none;">
+          <span id="carouselCaption"></span>
+          <div class="carousel-btns">
+            <button type="button" class="carousel-btn" id="prevSlide">‹</button>
+            <button type="button" class="carousel-btn" id="nextSlide">›</button>
+          </div>
+        </div>
+      </div>
       <div id="modalSvgWrap" class="modal-svg-wrap"></div>
       <h2 id="modalTitle" style="margin-bottom:10px;"></h2>
       <p id="modalBody" style="color:var(--muted); margin-bottom:14px;"></p>
+      <div id="modalWwhi" class="wwhi-grid"></div>
       <div id="modalMeta" style="font-size:0.9rem; font-weight:600; color:var(--teal);"></div>
       <div class="modal-actions" id="modalActions"></div>
     </div>
@@ -895,19 +1016,28 @@
   <script>
     const stepIcons = {
       mvp: [
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="32" r="20" fill="#32bcc7" fill-opacity="0.22"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="3" fill="#204273"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M18 32a14 14 0 1 1 4 10" stroke="#204273" stroke-width="4"/><polyline points="12,30 18,36 24,30"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M32 10 L42 30 L36 30 L36 52 L28 52 L28 30 L22 30 Z" fill="#32bcc7"/></svg>'
+        // A: Scope / Target
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="4"/><path d="M46 18l8-8m0 0h-6m6 0v6"/></svg>',
+        // B: Mini-Gantt / Roadmap
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14v38h44"/><rect x="16" y="18" width="16" height="7" rx="2"/><rect x="26" y="30" width="20" height="7" rx="2"/><rect x="34" y="42" width="16" height="7" rx="2"/><path d="M32 21.5h2v8.5m12 3.5h2v8.5" stroke-dasharray="2 2"/></svg>',
+        // C: Ship & KPI growth
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 48h44"/><path d="M14 42l12-12 8 8 16-20"/><path d="M42 18h8v8"/></svg>'
       ],
       struct: [
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><circle cx="28" cy="28" r="14" fill="#32bcc7" fill-opacity="0.22"/><path d="M38 38l14 14"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><rect x="12" y="14" width="40" height="36" rx="4" fill="#32bcc7" fill-opacity="0.2"/><path d="M12 26h40M28 26v24"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M16 34l10 10 22-24" stroke="#32bcc7" stroke-width="5"/></svg>'
+        // A: SWOT Matrix (2x2 grid)
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="44" height="44" rx="6"/><path d="M32 10v44M10 32h44"/><circle cx="21" cy="21" r="3"/><path d="M40 21h6m-28 22h6m16-3l3 3 5-6"/></svg>',
+        // B: Gantt / Prioritization
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14v38h44"/><line x1="32" y1="14" x2="32" y2="52" stroke-dasharray="3 3"/><rect x="16" y="18" width="22" height="6" rx="2"/><rect x="22" y="29" width="24" height="6" rx="2"/><rect x="16" y="40" width="14" height="6" rx="2"/><polygon points="32,10 36,14 32,18 28,14"/></svg>',
+        // C: Kanban / Flow
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="12" height="36" rx="3"/><rect x="26" y="14" width="12" height="36" rx="3"/><rect x="42" y="14" width="12" height="36" rx="3"/><path d="M14 22h4m-4 8h4m12-8h4m-4 14h4m12-10l2 2 4-4"/></svg>'
       ],
       adopt: [
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M14 48l10-4 24-24-6-6-24 24-4 10z" fill="#204273" fill-opacity="0.22"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="24" r="6" fill="#32bcc7"/><circle cx="44" cy="40" r="6" fill="#204273"/><path d="M26 26l12 12"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><rect x="12" y="34" width="10" height="18" fill="#C4C9D0"/><rect x="27" y="24" width="10" height="28" fill="#204273"/><rect x="42" y="14" width="10" height="38" fill="#32bcc7"/></svg>'
+        // A: Visual Cards / Facilitation
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="26" height="34" rx="4"/><rect x="26" y="12" width="26" height="34" rx="4"/><path d="M32 22h14m-14 7h10m-10 7h14"/></svg>',
+        // B: PDCA Cycle (4 curved quadrant arrows)
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10a22 22 0 0 1 20 14"/><polyline points="46,22 52,24 54,18"/><path d="M54 32a22 22 0 0 1-14 20"/><polyline points="42,46 40,52 46,54"/><path d="M32 54a22 22 0 0 1-20-14"/><polyline points="18,42 12,40 10,46"/><path d="M10 32a22 22 0 0 1 14-20"/><polyline points="22,18 24,12 18,10"/><circle cx="32" cy="32" r="6"/></svg>',
+        // C: Adoption Gauge / Impact
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44a20 20 0 1 1 36 0"/><line x1="32" y1="42" x2="43" y2="27"/><circle cx="32" cy="42" r="4"/><path d="M18 48h28"/></svg>'
       ]
     };
 
@@ -1058,11 +1188,12 @@
         struct: ["spot-step-1.webp", "spot-step-2.webp", "spot-step-3.webp"],
         adopt: ["spot-step-1.webp", "spot-step-2.webp", "spot-step-3.webp"]
       };
+      const letters = ["A", "B", "C"];
       container.innerHTML = i18n[lang].steps[tab].map((s, i) => `
-        <div class="card has-spot">
+        <div class="card step-card has-spot">
+          <span class="step-badge" aria-label="Étape ${letters[i]}">${letters[i]}</span>
           <img class="spot-illu" src="assets/images/${stepSpots[tab][i]}" alt="${s[0]}" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           ${stepIcons[tab][i]}
-          <div class="step-num">${i + 1}</div>
           <h3>${s[0]}</h3>
           <p class="kpi-lbl">${s[1]}</p>
         </div>
@@ -1123,16 +1254,100 @@
       };
     });
 
+
+
+    const platformSlides = {
+      saas: {
+        fr: [
+          { src: "assets/images/ewon-cloud-1.webp", cap: "Onboarding — Création d'espace" },
+          { src: "assets/images/ewon-cloud-2.webp", cap: "Onboarding — Création utilisateur" },
+          { src: "assets/images/ewon-cloud-3.webp", cap: "Sécurité — MFA Authenticator" },
+          { src: "assets/images/ewon-cloud-4.webp", cap: "Machines & Remote Access (UI)" }
+        ],
+        en: [
+          { src: "assets/images/ewon-cloud-1.webp", cap: "Onboarding — Space setup" },
+          { src: "assets/images/ewon-cloud-2.webp", cap: "Onboarding — User creation" },
+          { src: "assets/images/ewon-cloud-3.webp", cap: "Security — MFA Authenticator" },
+          { src: "assets/images/ewon-cloud-4.webp", cap: "Machines & Remote Access (UI)" }
+        ]
+      }
+    };
+
+    const platformWwhi = {
+      fr: {
+        compass: {
+          exec: { why: "Notes denses et dispersées rendant les révisions de la promotion complexes.", what: "Web app de révision (quiz, flashcards, lexique, sketchnotes) sur GitHub Pages.", how: "Architecture JSON modulaire, workflow IA de synthèse et retours pairs.", impact: "Plateforme live adoptée par la promotion avant le jury." },
+          sketch: { why: "Des notes trop denses pour réviser sereinement avant le jury.", what: "Une boussole web interactive : quiz, flashcards, lexique et sketchnotes.", how: "Structure JSON modulaire + IA de synthèse + retours de la promo.", impact: "En ligne et utilisée au quotidien par la promotion !" }
+        },
+        elearning: {
+          exec: { why: "Former partenaires et clients à l'international sans exploser les coûts.", what: "Écosystème e-learning mondial en production (100+ cours).", how: "Parcours vidéo industrialisés, localisation et suivi des KPI.", impact: "11 000+ utilisateurs, 156 pays, +25 % complétion, -25 % onboarding." },
+          sketch: { why: "Former partout dans le monde sans multiplier les déplacements.", what: "Une académie e-learning toujours en production (100+ cours).", how: "Vidéos claires, traductions et amélioration continue par les données.", impact: "11 000+ utilisateurs dans 156 pays, +25 % de complétion !" }
+        },
+        saas: {
+          exec: { why: "Faire évoluer une gamme industrielle mature vers un modèle SaaS.", what: "Plateforme SaaS/HaaS API-first reliant l'Edge au Cloud.", how: "Alignement cross-fonctionnel, priorisation valeur–effort et MVP.", impact: "Accélération du time-to-market et lancement Edge & Cloud." },
+          sketch: { why: "Transformer un produit matériel historique en offre cloud moderne.", what: "Une plateforme SaaS API-first qui connecte les machines au cloud.", how: "Équipes alignées, priorités claires et livraisons par MVP.", impact: "Lancement accéléré des nouvelles offres Edge & Cloud !" }
+        }
+      },
+      en: {
+        compass: {
+          exec: { why: "Dense, scattered course notes made cohort revision difficult.", what: "Interactive revision web app (quizzes, flashcards, lexicon, sketchnotes).", how: "Modular JSON architecture, AI synthesis workflow and peer feedback.", impact: "Live platform adopted by the cohort ahead of the final jury." },
+          sketch: { why: "Course notes were too dense for smooth revision before the jury.", what: "An interactive web compass with quizzes, flashcards & sketchnotes.", how: "Modular JSON + AI synthesis workflow + peer iterations.", impact: "Live and used daily by the cohort!" }
+        },
+        elearning: {
+          exec: { why: "Scale partner and customer training globally without rising costs.", what: "Global e-learning ecosystem in production (100+ courses).", how: "Standardized video paths, localization and completion KPIs.", impact: "11,000+ users, 156 countries, +25% completion, -25% onboarding." },
+          sketch: { why: "Train teams worldwide without multiplying travel costs.", what: "A global e-learning academy still live today (100+ courses).", how: "Clear videos, localization and continuous feedback loops.", impact: "11,000+ users across 156 countries, +25% completion!" }
+        },
+        saas: {
+          exec: { why: "Shift a mature industrial hardware line toward recurring SaaS.", what: "API-first SaaS/HaaS platform bridging Edge devices to the Cloud.", how: "Cross-functional alignment, value–effort prioritization and MVPs.", impact: "Accelerated time-to-market and successful Edge & Cloud launch." },
+          sketch: { why: "Turn a legacy hardware product into a modern cloud platform.", what: "An API-first SaaS connecting industrial machines to the cloud.", how: "Aligned teams, sharp priorities and iterative MVP releases.", impact: "Faster launch of the new Edge & Cloud offerings!" }
+        }
+      }
+    };
+
     const backdrop = document.getElementById("modalBackdrop");
     document.querySelectorAll("[data-proj]").forEach(card => {
       card.onclick = () => {
         const m = i18n[lang].modals[card.dataset.proj];
+        const mCarousel = document.getElementById("modalCarousel");
         const mImg = document.getElementById("modalImg");
+        const mBar = document.getElementById("carouselBar");
+        const mCap = document.getElementById("carouselCaption");
         const mSvg = document.getElementById("modalSvgWrap");
+        const mBody = document.getElementById("modalBody");
+        const mWwhi = document.getElementById("modalWwhi");
+        const isSketch = document.documentElement.getAttribute("data-view") === "sketchnote";
         mSvg.style.display = "none"; mSvg.innerHTML = "";
-        if (m.img) { mImg.src = m.img; mImg.style.display = "block"; } else { mImg.style.display = "none"; }
+        mImg.classList.add("is-platform");
+        const slides = platformSlides[card.dataset.proj]?.[lang] || (m.img ? [{ src: m.img, cap: m.t }] : []);
+        let slideIdx = 0;
+        const renderSlide = () => {
+          if (!slides.length) { mCarousel.classList.remove("open"); return; }
+          mCarousel.classList.add("open");
+          mImg.src = slides[slideIdx].src;
+          mImg.style.display = "block";
+          if (slides.length > 1) {
+            mBar.style.display = "flex";
+            mCap.textContent = `${slideIdx + 1}/${slides.length} — ${slides[slideIdx].cap}`;
+          } else {
+            mBar.style.display = "none";
+          }
+        };
+        renderSlide();
+        document.getElementById("prevSlide").onclick = () => { slideIdx = (slideIdx - 1 + slides.length) % slides.length; renderSlide(); };
+        document.getElementById("nextSlide").onclick = () => { slideIdx = (slideIdx + 1) % slides.length; renderSlide(); };
         document.getElementById("modalTitle").textContent = m.t;
-        document.getElementById("modalBody").textContent = m.b;
+        mBody.style.display = "none";
+        const w = platformWwhi[lang][card.dataset.proj][isSketch ? "sketch" : "exec"];
+        const labels = isSketch
+          ? (lang === "fr" ? ["Pourquoi ?", "Quoi ?", "Comment ?", "L'impact"] : ["Why?", "What?", "How?", "Impact"])
+          : ["WHY", "WHAT", "HOW", "IMPACT"];
+        mWwhi.innerHTML = [
+          [labels[0], w.why],
+          [labels[1], w.what],
+          [labels[2], w.how],
+          [labels[3], w.impact]
+        ].map(item => `<div class="wwhi-card"><div class="wwhi-label">${item[0]}</div><div class="wwhi-text">${item[1]}</div></div>`).join("");
+        mWwhi.classList.add("open");
         document.getElementById("modalMeta").textContent = m.m;
         const actions = document.getElementById("modalActions");
         actions.innerHTML = m.cta
@@ -1243,6 +1458,11 @@ const DELIVERABLES = {
         const isSketch = document.documentElement.getAttribute("data-view") === "sketchnote";
         const mImg = document.getElementById("modalImg");
         const mSvg = document.getElementById("modalSvgWrap");
+        document.getElementById("carouselBar").style.display = "none";
+        document.getElementById("modalCarousel").classList.add("open");
+        document.getElementById("modalWwhi").classList.remove("open");
+        document.getElementById("modalBody").style.display = "block";
+        mImg.classList.remove("is-platform");
         if (isSketch) {
           mSvg.style.display = "none";
           mSvg.innerHTML = "";

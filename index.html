@@ -207,6 +207,36 @@
     .btn-pill:hover { border-color: var(--teal); }
     html[data-view="sketchnote"] .btn-pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); }
 
+    /* Bilingual Toggle Switch (Executive & Sketchnote) */
+    .lang-toggle {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 3px; border-radius: 999px;
+      border: 1px solid rgba(50, 188, 199, 0.45);
+      background: var(--bg-card); cursor: pointer;
+    }
+    .lang-opt {
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      transition: all .2s ease;
+    }
+    html[lang="fr"] .lang-opt[data-lang-opt="fr"],
+    html[lang="en"] .lang-opt[data-lang-opt="en"] {
+      background: var(--teal); color: #062229;
+      box-shadow: 0 0 10px rgba(50, 188, 199, 0.45);
+    }
+    html[data-view="sketchnote"] .lang-toggle {
+      border: 2.5px solid var(--ink);
+      background: #ffffff;
+      box-shadow: 3px 3px 0 var(--gray-stroke);
+    }
+    html[data-view="sketchnote"] .lang-opt { color: var(--ink); }
+    html[data-view="sketchnote"][lang="fr"] .lang-opt[data-lang-opt="fr"],
+    html[data-view="sketchnote"][lang="en"] .lang-opt[data-lang-opt="en"] {
+      background: var(--navy); color: #ffffff;
+      box-shadow: none;
+    }
+
+
     /* Dedicated View Switcher Bar (sticky on mobile & desktop) */
     .header-sub {
       border-top: 1px solid var(--border);
@@ -434,13 +464,36 @@
       background: var(--navy); border: 2.5px solid #ffffff;
       box-shadow: 0 0 0 2px var(--ink);
     }
-    /* Arrow between cards in Sketchnote mode */
-    html[data-view="sketchnote"] .tl-item:not(:last-child)::after {
-      content: "➜";
-      position: absolute; top: 50%; right: -18px; transform: translateY(-50%);
-      font-size: 1.15rem; font-weight: 800; color: var(--teal);
-      text-shadow: 1px 1px 0 var(--ink);
-      z-index: 3; pointer-events: none;
+    /* Executive reading-direction arrow along the horizontal rail */
+    html[data-view="executive"] .tl-item:not(:last-child)::after {
+      content: "›";
+      position: absolute; top: -32px; right: -15px;
+      font-size: 1.35rem; font-weight: 800; color: var(--teal);
+      line-height: 1; z-index: 3; pointer-events: none;
+      text-shadow: 0 0 8px rgba(50, 188, 199, 0.8);
+    }
+    /* Hide straight arrow in Sketchnote (replaced by sinuous dotted SVG path) */
+    html[data-view="sketchnote"] .tl-item::after { display: none !important; }
+
+    /* Sinuous thick dotted treasure-map SVG path (Desktop Sketchnote only) */
+    .sketch-path-svg {
+      display: none;
+      position: absolute;
+      top: -12px; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      overflow: visible;
+    }
+    html[data-view="sketchnote"] .sketch-path-svg { display: block; }
+    html[data-view="sketchnote"] .timeline-rail { display: none; }
+    @media (max-width: 768px) {
+      html[data-view="sketchnote"] .sketch-path-svg { display: none !important; }
+      html[data-view="sketchnote"] .timeline-rail { display: block !important; }
+      html[data-view="executive"] .tl-item:not(:last-child)::after {
+        content: "↓";
+        top: auto; bottom: -18px; right: auto; left: -24px;
+        font-size: 1rem;
+      }
     }
 
     .tl-period {
@@ -469,10 +522,7 @@
       .tl-item::before {
         top: 28px; left: -26px; transform: none;
       }
-      html[data-view="sketchnote"] .tl-item:not(:last-child)::after {
-        content: "↓";
-        top: auto; bottom: -18px; right: auto; left: 50%; transform: translateX(-50%);
-      }
+
     }
 
     /* Projects */
@@ -617,7 +667,10 @@
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="controls">
-        <button class="btn-pill" id="langToggle">FR | EN</button>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Changer la langue">
+          <span class="lang-opt" data-lang-opt="fr">FR</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
       </div>
     </div>
     <div class="header-sub">
@@ -713,6 +766,12 @@
       <p class="sec-sub" data-i18n="tlSub">3 chapitres clés illustrant plus de 17 ans d'évolution — le détail complet est dans mon CV.</p>
       <div class="timeline-wrap">
         <div class="timeline-rail" aria-hidden="true"></div>
+        <svg class="sketch-path-svg" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 165,30 C 260,8 310,62 500,26 C 690,-10 740,56 835,28"
+                fill="none" stroke="#1A1A1A" stroke-width="5.5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.22"/>
+          <path d="M 165,26 C 260,4 310,58 500,22 C 690,-14 740,52 835,24"
+                fill="none" stroke="#32bcc7" stroke-width="4.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+        </svg>
         <span class="timeline-marker start" aria-hidden="true">START</span>
         <span class="timeline-marker end" aria-hidden="true">★ CAP</span>
         <div class="timeline">

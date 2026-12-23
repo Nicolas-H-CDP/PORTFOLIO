@@ -1,9 +1,7 @@
-# herssens.eu — Portfolio v6.1 (Ready to Push)
+# herssens.eu — Portfolio v6.2 (Ready to Push)
 
-## Nouveautés de la v6.1
-- **Nouveau titre** : **« Trajectoire & Temps forts »** (EN : **« Career Trajectory »**) avec un sous-titre précisant qu'il s'agit de 3 chapitres clés couvrant 17+ ans d'évolution.
-- **Ligne du temps visuelle adaptée aux 2 modes** :
-  - **Vue Executive (Desktop)** : rail horizontal dégradé teal → bleu au-dessus des 3 cartes avec 3 nœuds lumineux alignés.
-  - **Vue Sketchnote (Desktop)** : parcours pointillé façon *carte au trésor* (`START` → `➜` → `➜` → `★ CAP`) en **Teal & Navy**.
-  - **Mobile** : bascule automatique en **timeline verticale** à gauche de l'écran pour une lecture fluide de haut en bas (sans aucun débordement horizontal).
-- **Zéro régression** : palette **Option 1 (Teal & Navy)** sans orange ni vert lime, cadrage Bento plein format (`16:9`), correctif Firefox Mobile (`only light`), modales plein format (**SVG néon** en Executive / **planches `.webp`** en Sketchnote), liens directs (**COMPASS CDP**, **HMS Academy**, **Ewon Cloud**), CV FR/EN, `localStorage`, Open Graph, bouton « Copier l'email », barre de progression et navigation mobile au pouce.
+## Nouveautés de la v6.2
+- **Sens de lecture clair en Vue Executive** : chevrons lumineux `›` sur le rail horizontal entre chaque chapitre sur desktop, et flèches `↓` le long de la timeline verticale sur mobile.
+- **Parcours pointillé sinueux en Vue Sketchnote (Desktop)** : suppression des flèches droites `➜` entre les tuiles et remplacement par une **courbe SVG pointillée épaisse et ondulante** (avec légère ombre portée encre noire) passant au-dessus de la ligne des chapitres entre `START` et `★ CAP`.
+- **Vrai bouton Toggle FR / EN** : sélecteur segmenté à deux états avec surbrillance active (Teal lumineux en Vue Executive, Navy sur fond blanc encadré en Vue Sketchnote).
+- **Zéro régression** : toute la base **v6.1** est intégralement préservée.

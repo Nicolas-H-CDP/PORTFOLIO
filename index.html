@@ -29,7 +29,7 @@
     :root {
       --navy: #204273;
       --teal: #32bcc7;
-      --lime: #8CE01A;
+      --lime: #32bcc7;
       --orange: #FF9F1C;
       --green: #22c55e;
       --ink: #1A1A1A;
@@ -148,7 +148,7 @@
     }
     html[data-view="sketchnote"] .progress-bar {
       height: 4px;
-      background: var(--lime);
+      background: var(--teal);
       border-bottom: 1.5px solid var(--ink);
     }
 
@@ -183,7 +183,7 @@
     .nh-badge {
       display: none; align-items: center; justify-content: center;
       width: 44px; height: 44px; border-radius: 8px;
-      background: var(--lime); color: var(--ink);
+      background: var(--teal); color: var(--ink);
       border: 2.5px solid var(--ink);
       font-family: 'Patrick Hand', cursive; font-size: 1.35rem; font-weight: 800;
       transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--gray-stroke);
@@ -236,7 +236,7 @@
     .view-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .view-btn.active { background: var(--navy); color: #fff; }
     html[data-view="sketchnote"] .view-btn.active {
-      background: var(--lime); color: var(--ink); border: 2px solid var(--ink);
+      background: var(--teal); color: var(--ink); border: 2px solid var(--ink);
     }
 
     /* Hero */
@@ -291,7 +291,7 @@
     }
     html[data-view="sketchnote"] .hero h1 {
       display: inline-block;
-      background: var(--lime);
+      background: var(--teal);
       border: 3px solid var(--ink);
       padding: 10px 24px;
       box-shadow: 6px 6px 0 var(--gray-stroke);
@@ -374,7 +374,7 @@
     }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--teal); }
     html[data-view="sketchnote"] .tab-btn { border: 2.5px solid var(--ink); background: #fff; color: var(--ink); }
-    html[data-view="sketchnote"] .tab-btn.active { background: var(--lime); color: var(--ink); }
+    html[data-view="sketchnote"] .tab-btn.active { background: var(--teal); color: var(--ink); }
 
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .step-num {
@@ -401,7 +401,7 @@
       background: var(--orange); color: var(--ink); border: 2px solid var(--ink);
     }
     .tl-org { font-size: 0.86rem; color: var(--teal); font-weight: 600; margin-bottom: 6px; }
-    html[data-view="sketchnote"] .tl-org { color: var(--ink); text-decoration: underline wavy var(--lime); }
+    html[data-view="sketchnote"] .tl-org { color: var(--ink); text-decoration: underline wavy var(--teal); }
 
     /* Projects */
     .proj-card { cursor: pointer; position: relative; }
@@ -411,7 +411,7 @@
       background: rgba(32,66,115,0.45); color: var(--teal); margin-bottom: 12px;
     }
     html[data-view="sketchnote"] .proj-tag {
-      background: var(--lime); color: var(--ink); border: 2px solid var(--ink);
+      background: var(--teal); color: var(--ink); border: 2px solid var(--ink);
     }
 
     /* Modal */
@@ -465,7 +465,7 @@
       cursor: pointer; transition: border-color .2s;
     }
     .copy-email-btn:hover { border-color: var(--teal); color: var(--teal); }
-    html[data-view="sketchnote"] .copy-email-btn { border: 2px solid var(--ink); color: var(--ink); background: var(--lime); }
+    html[data-view="sketchnote"] .copy-email-btn { border: 2px solid var(--ink); color: var(--ink); background: var(--teal); }
 
     /* Toast Notification */
     .toast {
@@ -476,7 +476,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     html[data-view="sketchnote"] .toast {
-      background: var(--lime); color: var(--ink); border: 2.5px solid var(--ink);
+      background: var(--teal); color: var(--ink); border: 2.5px solid var(--ink);
       box-shadow: 4px 4px 0 var(--gray-stroke);
     }
 
@@ -508,7 +508,7 @@
     }
     html[data-view="sketchnote"] .bottom-nav a { color: var(--ink); }
     html[data-view="sketchnote"] .bottom-nav a.active {
-      background: var(--lime);
+      background: var(--teal);
       border: 2px solid var(--ink);
       font-weight: 800;
     }
@@ -584,7 +584,7 @@
         <div class="card kpi-card has-spot">
           <img class="spot-illu" src="assets/images/spot-strategy.webp" alt="Expérience" loading="lazy" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round">
-            <circle cx="32" cy="32" r="22" fill="#8CE01A" fill-opacity="0.25"/>
+            <circle cx="32" cy="32" r="22" fill="#32bcc7" fill-opacity="0.25"/>
             <path d="M32 18v14l9 6"/>
           </svg>
           <div class="kpi-val">11+ ans</div>
@@ -593,7 +593,7 @@
         <div class="card kpi-card has-spot">
           <img class="spot-illu" src="assets/images/spot-teams.webp" alt="Plateformes" loading="lazy" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round">
-            <rect x="12" y="14" width="40" height="10" rx="2" fill="#8CE01A"/>
+            <rect x="12" y="14" width="40" height="10" rx="2" fill="#32bcc7"/>
             <rect x="12" y="28" width="40" height="10" rx="2" fill="#FF9F1C" fill-opacity="0.6"/>
             <rect x="12" y="42" width="40" height="10" rx="2" fill="#C4C9D0"/>
           </svg>
@@ -642,7 +642,7 @@
       <div class="timeline">
         <div class="card tl-item has-spot">
           <img class="spot-illu" src="assets/images/spot-foundation.webp" alt="Foundation" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
-          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52h40M18 52V28l14-12 14 12v24" fill="#8CE01A" fill-opacity="0.22"/><rect x="27" y="38" width="10" height="14" fill="#FF9F1C" fill-opacity="0.5"/></svg>
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52h40M18 52V28l14-12 14 12v24" fill="#32bcc7" fill-opacity="0.22"/><rect x="27" y="38" width="10" height="14" fill="#FF9F1C" fill-opacity="0.5"/></svg>
           <span class="tl-period" data-i18n="tl1Period">Foundation • 2009–2013</span>
           <h3 data-i18n="tl1Role">Technical Enablement Lead</h3>
           <div class="tl-org">Belgacom / Proximus Group</div>
@@ -650,7 +650,7 @@
         </div>
         <div class="card tl-item has-spot">
           <img class="spot-illu" src="assets/images/spot-journey.webp" alt="Journey" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
-          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20" fill="#FF9F1C" fill-opacity="0.2"/><path d="M16 40c8-16 24-16 32 0"/><circle cx="32" cy="24" r="4" fill="#8CE01A"/></svg>
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20" fill="#FF9F1C" fill-opacity="0.2"/><path d="M16 40c8-16 24-16 32 0"/><circle cx="32" cy="24" r="4" fill="#32bcc7"/></svg>
           <span class="tl-period" data-i18n="tl2Period">Journey • 2014–2025</span>
           <h3 data-i18n="tl2Role">Product Leader — IIoT &amp; SaaS</h3>
           <div class="tl-org">HMS Networks / Ewon (2014–2025)</div>
@@ -658,7 +658,7 @@
         </div>
         <div class="card tl-item has-spot">
           <img class="spot-illu" src="assets/images/spot-agile-pivot.webp" alt="Agile Pivot" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
-          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44 L32 18 L50 44" fill="#8CE01A" fill-opacity="0.25"/><path d="M24 34h16" stroke="#FF9F1C" stroke-width="4"/></svg>
+          <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44 L32 18 L50 44" fill="#32bcc7" fill-opacity="0.25"/><path d="M24 34h16" stroke="#FF9F1C" stroke-width="4"/></svg>
           <span class="tl-period" data-i18n="tl3Period">Agile Pivot • 2026–2027</span>
           <h3 data-i18n="tl3Role">Chef de projet Agile &amp; Stratégique</h3>
           <div class="tl-org" data-i18n="tl3Org">Spécialisation &amp; EdTech</div>
@@ -674,7 +674,7 @@
         <div class="card proj-card has-spot" data-proj="compass">
           <img class="spot-illu" src="assets/images/spot-compass.webp" alt="COMPASS CDP" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="32" cy="32" r="22" fill="#8CE01A" fill-opacity="0.22"/>
+            <circle cx="32" cy="32" r="22" fill="#32bcc7" fill-opacity="0.22"/>
             <polygon points="32,14 38,32 32,50 26,32" fill="#FF9F1C"/>
             <circle cx="32" cy="32" r="3" fill="#1A1A1A"/>
           </svg>
@@ -687,7 +687,7 @@
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <rect x="8" y="16" width="48" height="30" rx="4" fill="#FF9F1C" fill-opacity="0.2"/>
             <path d="M22 52h20M32 46v6"/>
-            <polygon points="27,24 41,31 27,38" fill="#8CE01A"/>
+            <polygon points="27,24 41,31 27,38" fill="#32bcc7"/>
           </svg>
           <span class="proj-tag">Global • Production</span>
           <h3 data-i18n="p2Title">Plateforme e-Learning globale</h3>
@@ -696,7 +696,7 @@
         <div class="card proj-card has-spot" data-proj="saas">
           <img class="spot-illu" src="assets/images/spot-cloud.webp" alt="Ewon Cloud" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 42h28a10 10 0 0 0 2-19.8A14 14 0 0 0 22 18a11 11 0 0 0-4 24z" fill="#8CE01A" fill-opacity="0.28"/>
+            <path d="M18 42h28a10 10 0 0 0 2-19.8A14 14 0 0 0 22 18a11 11 0 0 0-4 24z" fill="#32bcc7" fill-opacity="0.28"/>
             <circle cx="26" cy="34" r="3" fill="#FF9F1C"/>
             <circle cx="38" cy="34" r="3" fill="#FF9F1C"/>
             <path d="M29 34h6"/>
@@ -759,19 +759,19 @@
   <script>
     const stepIcons = {
       mvp: [
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="32" r="20" fill="#8CE01A" fill-opacity="0.22"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="3" fill="#FF9F1C"/></svg>',
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="32" r="20" fill="#32bcc7" fill-opacity="0.22"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="3" fill="#FF9F1C"/></svg>',
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M18 32a14 14 0 1 1 4 10" stroke="#FF9F1C" stroke-width="4"/><polyline points="12,30 18,36 24,30"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M32 10 L42 30 L36 30 L36 52 L28 52 L28 30 L22 30 Z" fill="#8CE01A"/></svg>'
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M32 10 L42 30 L36 30 L36 52 L28 52 L28 30 L22 30 Z" fill="#32bcc7"/></svg>'
       ],
       struct: [
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><circle cx="28" cy="28" r="14" fill="#FF9F1C" fill-opacity="0.2"/><path d="M38 38l14 14"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><rect x="12" y="14" width="40" height="36" rx="4" fill="#8CE01A" fill-opacity="0.2"/><path d="M12 26h40M28 26v24"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M16 34l10 10 22-24" stroke="#8CE01A" stroke-width="5"/></svg>'
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><rect x="12" y="14" width="40" height="36" rx="4" fill="#32bcc7" fill-opacity="0.2"/><path d="M12 26h40M28 26v24"/></svg>',
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M16 34l10 10 22-24" stroke="#32bcc7" stroke-width="5"/></svg>'
       ],
       adopt: [
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><path d="M14 48l10-4 24-24-6-6-24 24-4 10z" fill="#FF9F1C" fill-opacity="0.6"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="24" r="6" fill="#8CE01A"/><circle cx="44" cy="40" r="6" fill="#FF9F1C"/><path d="M26 26l12 12"/></svg>',
-        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><rect x="12" y="34" width="10" height="18" fill="#C4C9D0"/><rect x="27" y="24" width="10" height="28" fill="#FF9F1C"/><rect x="42" y="14" width="10" height="38" fill="#8CE01A"/></svg>'
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="24" r="6" fill="#32bcc7"/><circle cx="44" cy="40" r="6" fill="#FF9F1C"/><path d="M26 26l12 12"/></svg>',
+        '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"><rect x="12" y="34" width="10" height="18" fill="#C4C9D0"/><rect x="27" y="24" width="10" height="28" fill="#FF9F1C"/><rect x="42" y="14" width="10" height="38" fill="#32bcc7"/></svg>'
       ]
     };
 

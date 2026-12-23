@@ -1,8 +1,12 @@
-# herssens.eu — Portfolio v5.8 (Ready to Push)
+# herssens.eu — Portfolio v5.9 (Ready to Push)
 
-## Nouveautés de la v5.8
-- **Cadrage Bento plein format pour les illustrations Sketchnote** : `.spot-illu` passe en `width: 100%; aspect-ratio: 16 / 9; object-fit: cover;` avec bordure noire franche `#1A1A1A`.
-- **Emplacements prêts pour les 9 visuels `.webp` manquants** (auto-masqués avec repli propre sur le SVG tant que les fichiers ne sont pas déposés dans `assets/images/`).
-- **Guide `PROMPTS-VISUELS-BENTO.md` inclus** avec les 9 prompts exacts calibrés sur le style de vos `spot-*.webp` existants.
-- **Correctif Firefox Mobile renforcé** : `<meta name="color-scheme" content="only light">` + `<meta name="supported-color-schemes" content="light">` + variables CSS `--bg` / `--bg-card` forcées en `#ffffff !important` en Vue Sketchnote.
-- **Zéro régression** : toute la base v5.7 (modales plein format SVG néon en Executive / WebP en Sketchnote, timeline `Foundation / Journey / Agile Pivot`, liens directs **COMPASS CDP**, **HMS Academy**, **Ewon Cloud**, CV FR/EN, `localStorage`, Open Graph, barre mobile au pouce) est intégralement préservée.
+## Nouveautés de la v5.9
+- **Nouvelle palette Sketchnote — Option 2 « Carnet de Studio »** :
+  - **Teal (`#32bcc7`)** remplace le vert lime fluo pour une harmonie totale avec vos illustrations sketchnote `.webp` (encre noire `#1A1A1A`, teal `#32bcc7` et navy `#204273`) et la Vue Executive.
+  - **Orange chaud (`#FF9F1C`)** conservé en accent secondaire dynamique sur les boutons d'action principaux, les numéros d'étapes (`1, 2, 3`) et les badges de la timeline.
+- **Zéro régression (base v5.8 intégralement préservée)** :
+  - Cadrage Bento plein format pour les `.spot-illu` (`16:9`, `object-fit: cover`).
+  - Correctif Firefox Mobile renforcé (mode jour forcé `only light` en Vue Sketchnote).
+  - 13 tuiles centrées harmonisées (icônes minimalistes monoline teal en Executive / visuels WebP Bento en Sketchnote).
+  - Modales plein format (`max-width: 960px`, `object-fit: contain`) : **schémas SVG couleur néon** en Executive et **planches narratives `.webp`** en Sketchnote.
+  - Timeline `Foundation • 2009–2013` / `Journey • 2014–2025` / `Agile Pivot • 2026–2027`, liens directs (**COMPASS CDP**, **HMS Academy**, **Ewon Cloud**), CV FR/EN, `localStorage`, Open Graph, bouton « Copier l'email », barre de progression de lecture et navigation mobile au pouce.

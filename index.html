@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" id="colorSchemeMeta" />
+  <meta name="color-scheme" content="only light" id="colorSchemeMeta" />
+  <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#0b1220" id="themeColorMeta" />
   <title>Nicolas Herssens — Product &amp; Project Leader</title>
   <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. De la stratégie à la livraison concrète." />
@@ -74,6 +75,17 @@
       color: #1A1A1A !important;
     }
 
+
+
+    /* Extra Firefox Android/iOS safeguard: lock Sketchnote surface regardless of OS dark theme */
+    html[data-view="sketchnote"] {
+      color-scheme: only light !important;
+      --bg: #ffffff !important;
+      --bg-card: #ffffff !important;
+      --text: #1A1A1A !important;
+      --muted: #3f4650 !important;
+      --border: #1A1A1A !important;
+    }
 
     /* Strict Light-mode lock on Sketchnote (Desktop & Mobile) */
     html[data-view="sketchnote"],
@@ -331,8 +343,17 @@
       stroke: var(--teal) !important;
       stroke-width: 2 !important;
     }
-    /* WebP spot thumbnails shown only in Sketchnote mode */
-    .spot-illu { display: none; width: 100%; max-width: 240px; aspect-ratio: 16 / 9; object-fit: contain; margin: 0 auto 10px; border-radius: 10px; background: #fff; }
+    /* Full-width Bento WebP thumbnails shown only in Sketchnote mode */
+    .spot-illu {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+    }
     html[data-view="sketchnote"] .spot-illu { display: block; }
     html[data-view="sketchnote"] .has-spot .svg-illu { display: none !important; }
     /* Bold hand-drawn Neuland Brut aesthetic in Sketchnote mode */
@@ -619,21 +640,24 @@
       <h2 class="sec-title" data-i18n="tlTitle">Parcours en 3 étapes</h2>
       <p class="sec-sub" data-i18n="tlSub">Une progression continue entre pédagogie technique, produit B2B et gestion de projet.</p>
       <div class="timeline">
-        <div class="card tl-item">
+        <div class="card tl-item has-spot">
+          <img class="spot-illu" src="assets/images/spot-foundation.webp" alt="Foundation" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52h40M18 52V28l14-12 14 12v24" fill="#8CE01A" fill-opacity="0.22"/><rect x="27" y="38" width="10" height="14" fill="#FF9F1C" fill-opacity="0.5"/></svg>
           <span class="tl-period" data-i18n="tl1Period">Foundation • 2009–2013</span>
           <h3 data-i18n="tl1Role">Technical Enablement Lead</h3>
           <div class="tl-org">Belgacom / Proximus Group</div>
           <p class="kpi-lbl" data-i18n="tl1Desc">Montée en compétence de 1 300+ employés, Certified Trainer &amp; Management (BCU) et audits qualité 24/7.</p>
         </div>
-        <div class="card tl-item">
+        <div class="card tl-item has-spot">
+          <img class="spot-illu" src="assets/images/spot-journey.webp" alt="Journey" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="20" fill="#FF9F1C" fill-opacity="0.2"/><path d="M16 40c8-16 24-16 32 0"/><circle cx="32" cy="24" r="4" fill="#8CE01A"/></svg>
           <span class="tl-period" data-i18n="tl2Period">Journey • 2014–2025</span>
           <h3 data-i18n="tl2Role">Product Leader — IIoT &amp; SaaS</h3>
           <div class="tl-org">HMS Networks / Ewon (2014–2025)</div>
           <p class="kpi-lbl" data-i18n="tl2Desc">20 000+ clients dans 156 pays, HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pivot SaaS Ewon Cloud.</p>
         </div>
-        <div class="card tl-item">
+        <div class="card tl-item has-spot">
+          <img class="spot-illu" src="assets/images/spot-agile-pivot.webp" alt="Agile Pivot" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44 L32 18 L50 44" fill="#8CE01A" fill-opacity="0.25"/><path d="M24 34h16" stroke="#FF9F1C" stroke-width="4"/></svg>
           <span class="tl-period" data-i18n="tl3Period">Agile Pivot • 2026–2027</span>
           <h3 data-i18n="tl3Role">Chef de projet Agile &amp; Stratégique</h3>
@@ -647,7 +671,8 @@
       <h2 class="sec-title" data-i18n="projTitle">3 Plateformes phares</h2>
       <p class="sec-sub" data-i18n="projSub">Cliquez sur une carte pour ouvrir l'étude de cas détaillée.</p>
       <div class="grid-3">
-        <div class="card proj-card" data-proj="compass">
+        <div class="card proj-card has-spot" data-proj="compass">
+          <img class="spot-illu" src="assets/images/spot-compass.webp" alt="COMPASS CDP" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="32" cy="32" r="22" fill="#8CE01A" fill-opacity="0.22"/>
             <polygon points="32,14 38,32 32,50 26,32" fill="#FF9F1C"/>
@@ -657,7 +682,8 @@
           <h3>COMPASS CDP</h3>
           <p class="kpi-lbl" data-i18n="p1Desc">Plateforme de révision web responsive pour la promotion Chef de projet : quiz, flashcards, lexique et sketchnotes.</p>
         </div>
-        <div class="card proj-card" data-proj="elearning">
+        <div class="card proj-card has-spot" data-proj="elearning">
+          <img class="spot-illu" src="assets/images/spot-academy.webp" alt="HMS Academy" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <rect x="8" y="16" width="48" height="30" rx="4" fill="#FF9F1C" fill-opacity="0.2"/>
             <path d="M22 52h20M32 46v6"/>
@@ -667,7 +693,8 @@
           <h3 data-i18n="p2Title">Plateforme e-Learning globale</h3>
           <p class="kpi-lbl" data-i18n="p2Desc">Écosystème de formation internationale toujours en production : 11 000+ utilisateurs dans 156 pays.</p>
         </div>
-        <div class="card proj-card" data-proj="saas">
+        <div class="card proj-card has-spot" data-proj="saas">
+          <img class="spot-illu" src="assets/images/spot-cloud.webp" alt="Ewon Cloud" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 42h28a10 10 0 0 0 2-19.8A14 14 0 0 0 22 18a11 11 0 0 0-4 24z" fill="#8CE01A" fill-opacity="0.28"/>
             <circle cx="26" cy="34" r="3" fill="#FF9F1C"/>
@@ -890,8 +917,14 @@
 
     function renderSteps() {
       const container = document.getElementById("defiSteps");
+      const stepSpots = {
+        mvp: ["spot-step-1.webp", "spot-step-2.webp", "spot-step-3.webp"],
+        struct: ["spot-step-1.webp", "spot-step-2.webp", "spot-step-3.webp"],
+        adopt: ["spot-step-1.webp", "spot-step-2.webp", "spot-step-3.webp"]
+      };
       container.innerHTML = i18n[lang].steps[tab].map((s, i) => `
-        <div class="card">
+        <div class="card has-spot">
+          <img class="spot-illu" src="assets/images/${stepSpots[tab][i]}" alt="${s[0]}" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           ${stepIcons[tab][i]}
           <div class="step-num">${i + 1}</div>
           <h3>${s[0]}</h3>

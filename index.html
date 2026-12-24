@@ -482,76 +482,59 @@
       background: var(--navy); color: #ffffff; border: 2px solid var(--ink);
     }
 
-    /* Compact Timeline — Executive horizontal rail / Sketchnote treasure map / Mobile vertical */
-    .timeline-wrap { position: relative; padding-top: 28px; }
-    .timeline-rail {
-      position: absolute; top: 8px; left: 16%; right: 16%; height: 3px;
-      background: linear-gradient(90deg, var(--teal), #3b82f6, var(--teal));
-      border-radius: 999px; opacity: 0.75; z-index: 0;
+    /* Compact Timeline — Dashed rail with nodes & 2 directional arrows (Executive & Sketchnote) */
+    .timeline-wrap { position: relative; padding-top: 36px; }
+    .timeline-rail { display: none; }
+    .timeline-marker { display: none; }
+    .sketch-path-svg { display: none !important; }
+    .tl-rail-svg {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 28px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
     }
-    html[data-view="sketchnote"] .timeline-rail {
-      height: 0;
-      border-top: 3.5px dashed var(--teal);
-      background: transparent;
-      opacity: 1;
+    .tl-rail-svg .rail-dash {
+      stroke: var(--teal);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 6;
+      stroke-linecap: round;
+      fill: none;
     }
-    .timeline-marker {
-      display: none;
+    .tl-rail-svg .rail-arrow {
+      stroke: var(--teal);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
     }
-    html[data-view="sketchnote"] .timeline-marker {
-      display: inline-flex; align-items: center; justify-content: center;
-      position: absolute; top: -6px;
-      font-family: 'Patrick Hand', cursive; font-weight: 800; font-size: 0.82rem;
-      background: #ffffff; color: var(--navy);
-      border: 2px solid var(--ink); border-radius: 999px;
-      padding: 1px 8px; z-index: 2;
-      box-shadow: 2px 2px 0 var(--gray-stroke);
+    .tl-rail-svg .rail-node {
+      fill: var(--teal);
     }
-    .timeline-marker.m1 { left: calc(16.66% - 16px); }
-    .timeline-marker.m2 { left: calc(50% - 16px); }
-    .timeline-marker.m3 { left: calc(83.33% - 16px); background: var(--teal); color: var(--ink); }
+    html[data-view="executive"] .tl-rail-svg .rail-dash,
+    html[data-view="executive"] .tl-rail-svg .rail-arrow {
+      filter: drop-shadow(0 0 6px rgba(50, 188, 199, 0.45));
+    }
+    html[data-view="sketchnote"] .tl-rail-svg .rail-dash,
+    html[data-view="sketchnote"] .tl-rail-svg .rail-arrow {
+      stroke: #1f9aa6;
+      filter: none;
+    }
+    html[data-view="sketchnote"] .tl-rail-svg .rail-node {
+      fill: #1f9aa6;
+    }
 
     .timeline {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 22px; position: relative; z-index: 1;
     }
     .tl-item { position: relative; }
-    /* Node dot positioned directly above each card on desktop */
-    .tl-item::before {
-      content: "";
-      position: absolute; top: -27px; left: 50%; transform: translateX(-50%);
-      width: 14px; height: 14px; border-radius: 50%;
-      background: var(--teal); border: 3px solid var(--bg);
-      box-shadow: 0 0 12px rgba(50, 188, 199, 0.75);
-      z-index: 2;
-    }
-    html[data-view="sketchnote"] .tl-item::before {
-      width: 16px; height: 16px;
-      background: var(--navy); border: 2.5px solid #ffffff;
-      box-shadow: 0 0 0 2px var(--ink);
-    }
-    /* Executive reading-direction arrow along the horizontal rail */
-    html[data-view="executive"] .tl-item:not(:last-child)::after {
-      content: "›";
-      position: absolute; top: -32px; right: -15px;
-      font-size: 1.35rem; font-weight: 800; color: var(--teal);
-      line-height: 1; z-index: 3; pointer-events: none;
-      text-shadow: 0 0 8px rgba(50, 188, 199, 0.8);
-    }
-    /* Hide straight arrow in Sketchnote */
-    html[data-view="sketchnote"] .tl-item::after { display: none !important; }
-
-    .sketch-path-svg { display: none !important; }
-    html[data-view="sketchnote"] .timeline-rail { display: block !important; height: 0; border-top: 3.5px dashed var(--teal); background: transparent; opacity: 1; }
-    @media (max-width: 768px) {
-      html[data-view="sketchnote"] .sketch-path-svg { display: none !important; }
-      html[data-view="sketchnote"] .timeline-rail { display: block !important; }
-      html[data-view="executive"] .tl-item:not(:last-child)::after {
-        content: "↓";
-        top: auto; bottom: -18px; right: auto; left: -24px;
-        font-size: 1rem;
-      }
-    }
+    .tl-item::before,
+    .tl-item::after { display: none !important; }
 
     .tl-period {
       display: inline-block; font-size: 0.78rem; font-weight: 700;
@@ -565,19 +548,24 @@
     html[data-view="sketchnote"] .tl-org { color: var(--ink); text-decoration: underline wavy var(--teal); }
 
     @media (max-width: 768px) {
+      .tl-rail-svg { display: none; }
       .timeline-wrap { padding-top: 4px; padding-left: 28px; }
       .timeline-rail {
+        display: block;
         top: 12px; bottom: 12px; left: 9px; right: auto;
-        width: 3px; height: auto;
-        background: linear-gradient(180deg, var(--teal), #3b82f6, var(--teal));
+        width: 0; height: auto;
+        border-left: 2.5px dashed var(--teal);
+        background: transparent;
+        opacity: 0.9;
       }
-      html[data-view="sketchnote"] .timeline-rail {
-        width: 0; border-top: none; border-left: 3.5px dashed var(--teal);
-      }
-      .timeline-marker.m1, .timeline-marker.m2, .timeline-marker.m3 { display: none !important; }
       .timeline { grid-template-columns: 1fr; gap: 18px; }
       .tl-item::before {
-        top: 28px; left: -26px; transform: none;
+        display: block !important;
+        content: "";
+        position: absolute;
+        top: 28px; left: -24px;
+        width: 10px; height: 10px; border-radius: 50%;
+        background: var(--teal);
       }
     }
 
@@ -877,15 +865,15 @@
       <p class="sec-sub" data-i18n="tlSub">3 chapitres clés retraçant 17+ ans d'évolution en tech et enablement, dont 11+ ans en Product &amp; Project Leadership.</p>
       <div class="timeline-wrap">
         <div class="timeline-rail" aria-hidden="true"></div>
-        <svg class="sketch-path-svg" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 165,30 C 260,8 310,62 500,26 C 690,-10 740,56 835,28"
-                fill="none" stroke="#1A1A1A" stroke-width="5.5" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.22"/>
-          <path d="M 165,26 C 260,4 310,58 500,22 C 690,-14 740,52 835,24"
-                fill="none" stroke="#32bcc7" stroke-width="4.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+        <svg class="tl-rail-svg" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true">
+          <line class="rail-dash" x1="166" y1="14" x2="482" y2="14" />
+          <polyline class="rail-arrow" points="474,9 484,14 474,19" />
+          <line class="rail-dash" x1="518" y1="14" x2="816" y2="14" />
+          <polyline class="rail-arrow" points="808,9 818,14 808,19" />
+          <circle class="rail-node" cx="166" cy="14" r="6" />
+          <circle class="rail-node" cx="500" cy="14" r="6" />
+          <circle class="rail-node" cx="833" cy="14" r="6" />
         </svg>
-        <span class="timeline-marker m1" aria-hidden="true">01</span>
-        <span class="timeline-marker m2" aria-hidden="true">02</span>
-        <span class="timeline-marker m3" aria-hidden="true">03</span>
         <div class="timeline">
         <div class="card tl-item has-spot">
           <img class="spot-illu" src="assets/images/spot-foundation.webp" alt="Foundation" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />

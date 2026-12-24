@@ -7,7 +7,7 @@
   <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#132238" id="themeColorMeta" />
   <title>Nicolas Herssens — Product &amp; Project Leader</title>
-  <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. De la stratégie à la livraison concrète." />
+  <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, renforcés par une spécialisation en gestion de projet Agile &amp; stratégique. De la stratégie produit à l'impact mesurable." />
 
   <!-- Custom NH SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23204273'/%3E%3Cstop offset='100%25' stop-color='%2332bcc7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3ENH%3C/text%3E%3C/svg%3E" />
@@ -17,14 +17,14 @@
   <meta property="og:url" content="https://herssens.eu/" />
   <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader" />
   <meta property="og:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Découvrez mes 3 plateformes phares en Vue Executive ou en Vue Sketchnote." />
-  <meta property="og:image" content="https://herssens.eu/assets/images/logo-nh.png" />
+  <meta property="og:image" content="[suspicious link removed]" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader" />
   <meta name="twitter:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Vue Executive vs Vue Sketchnote." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="[suspicious link removed]" rel="stylesheet">
   <style>
     :root {
       --navy: #204273;
@@ -75,8 +75,6 @@
       color: #1A1A1A !important;
     }
 
-
-
     /* Extra Firefox Android/iOS safeguard: lock Sketchnote surface regardless of OS dark theme */
     html[data-view="sketchnote"] {
       color-scheme: only light !important;
@@ -103,7 +101,6 @@
     html[data-view="sketchnote"] .modal {
       color-scheme: light only !important;
     }
-
 
     /* Explicit Firefox Mobile / Android / iOS dark-mode override for Sketchnote */
     @media (prefers-color-scheme: dark) {
@@ -135,7 +132,6 @@
         color: #3f4650 !important;
       }
     }
-
 
     /* === BULLETPROOF SKETCHNOTE LIGHT-MODE LOCK (ALL BROWSERS / FIREFOX MOBILE) === */
     html[data-view="sketchnote"],
@@ -272,7 +268,6 @@
       box-shadow: none;
     }
 
-
     /* Dedicated View Switcher Bar (sticky on mobile & desktop) */
     .header-sub {
       border-top: 1px solid var(--border);
@@ -342,6 +337,7 @@
     .cta-primary {
       background: var(--teal); color: #062229; font-weight: 700;
       padding: 12px 22px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px;
+      border: none; cursor: pointer; font-size: 0.95rem;
     }
     .cta-secondary {
       border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
@@ -486,7 +482,6 @@
       background: var(--navy); color: #ffffff; border: 2px solid var(--ink);
     }
 
-
     /* Compact Timeline — Executive horizontal rail / Sketchnote treasure map / Mobile vertical */
     .timeline-wrap { position: relative; padding-top: 28px; }
     .timeline-rail {
@@ -543,19 +538,10 @@
       line-height: 1; z-index: 3; pointer-events: none;
       text-shadow: 0 0 8px rgba(50, 188, 199, 0.8);
     }
-    /* Hide straight arrow in Sketchnote (replaced by sinuous dotted SVG path) */
+    /* Hide straight arrow in Sketchnote */
     html[data-view="sketchnote"] .tl-item::after { display: none !important; }
 
-    /* Option A: Straight dotted rail (sinuous SVG hidden) */
     .sketch-path-svg { display: none !important; }
-    .unused-sketch-path-svg {
-      display: none;
-      position: absolute;
-      top: -12px; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 3;
-      overflow: visible;
-    }
     html[data-view="sketchnote"] .timeline-rail { display: block !important; height: 0; border-top: 3.5px dashed var(--teal); background: transparent; opacity: 1; }
     @media (max-width: 768px) {
       html[data-view="sketchnote"] .sketch-path-svg { display: none !important; }
@@ -593,7 +579,6 @@
       .tl-item::before {
         top: 28px; left: -26px; transform: none;
       }
-
     }
 
     /* Projects */
@@ -634,8 +619,6 @@
       overflow: hidden; border: 1px solid rgba(50,188,199,0.35); display: none;
     }
     .modal-svg-wrap svg { width: 100%; height: auto; display: block; }
-
-    /* Compact 2x2 Why / What / How / Impact grid inside platform modal (zero scroll) */
 
     /* Compact zero-scroll carousel inside platform modal */
     .modal-carousel { display: none; position: relative; margin-bottom: 12px; }
@@ -688,25 +671,7 @@
       .wwhi-grid { grid-template-columns: 1fr; gap: 6px; }
       .wwhi-card { padding: 8px 10px; }
       .wwhi-text { font-size: 0.78rem; }
-  
-    /* Compact zero-scroll carousel inside platform modal */
-    .modal-carousel { display: none; position: relative; margin-bottom: 12px; }
-    .modal-carousel.open { display: block; }
-    .carousel-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--muted);
-    }
-    .carousel-btns { display: inline-flex; gap: 6px; }
-    .carousel-btn {
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      padding: 4px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
-    }
-    .carousel-btn:hover { border-color: var(--teal); color: var(--teal); }
-    html[data-view="sketchnote"] .carousel-btn {
-      border: 2px solid var(--ink); background: #fff; color: var(--ink);
-    }
-
-    .modal-preview.is-platform { max-height: 26vh; }
+      .modal-preview.is-platform { max-height: 26vh; }
     }
 
     .modal-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
@@ -842,11 +807,11 @@
           <span data-i18n="statusText">Disponible • Open to opportunities</span>
         </div>
       </div>
-      <h1 data-i18n="heroTitle">De la stratégie à la livraison concrète.</h1>
-      <p data-i18n="heroDesc">11+ ans en Product Management B2B SaaS &amp; IIoT, complétés par une formation intensive de Chef de projet. J'aide les équipes à transformer des enjeux complexes en plateformes livrées et adoptées.</p>
+      <h1 data-i18n="heroTitle">De la stratégie produit à l'impact mesurable.</h1>
+      <p data-i18n="heroDesc">11+ ans en Product Management B2B SaaS &amp; IIoT, renforcés par une spécialisation en gestion de projet Agile &amp; stratégique. Je transforme des enjeux techniques complexes en plateformes livrées, adoptées et rentables.</p>
       <div class="cta-row">
         <a href="#projets" class="cta-primary" data-i18n="ctaProjects">Voir mes 3 plateformes</a>
-        <a href="assets/cv/CV_Nicolas_Herssens_FR.pdf" target="_blank" class="cta-secondary js-cv-link" data-i18n="ctaCv">Télécharger mon CV (FR)</a>
+        <a href="#contact" class="cta-secondary" data-i18n="ctaContact">Me contacter</a>
       </div>
     </section>
 
@@ -898,7 +863,7 @@
       <p class="sec-sub" data-i18n="defiSub">Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.</p>
       <div class="tabs">
         <button class="tab-btn active" data-tab="mvp" data-i18n="tabMvp">Lancer un MVP</button>
-        <button class="tab-btn" data-tab="struct" data-i18n="tabStruct">Recadrer un projet bloat</button>
+        <button class="tab-btn" data-tab="struct" data-i18n="tabStruct">Recadrer un projet qui dérive</button>
         <button class="tab-btn" data-tab="adopt" data-i18n="tabAdopt">Conduite du changement &amp; Adoption</button>
       </div>
       <div class="grid-3" id="defiSteps"></div>
@@ -909,7 +874,7 @@
 
     <section id="parcours">
       <h2 class="sec-title" data-i18n="tlTitle">Trajectoire &amp; Temps forts</h2>
-      <p class="sec-sub" data-i18n="tlSub">3 chapitres clés illustrant plus de 17 ans d'évolution — le détail complet est dans mon CV.</p>
+      <p class="sec-sub" data-i18n="tlSub">3 chapitres clés retraçant 17+ ans d'évolution en tech et enablement, dont 11+ ans en Product &amp; Project Leadership.</p>
       <div class="timeline-wrap">
         <div class="timeline-rail" aria-hidden="true"></div>
         <svg class="sketch-path-svg" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
@@ -928,7 +893,7 @@
           <span class="tl-period" data-i18n="tl1Period">Foundation • 2009–2013</span>
           <h3 data-i18n="tl1Role">Technical Enablement Lead</h3>
           <div class="tl-org">Belgacom / Proximus Group</div>
-          <p class="kpi-lbl" data-i18n="tl1Desc">Montée en compétence de 1 300+ employés, Certified Trainer &amp; Management (BCU) et audits qualité 24/7.</p>
+          <p class="kpi-lbl" data-i18n="tl1Desc">Montée en compétence de 1 300+ collaborateurs sur les roadmaps produits et mise en place d'audits qualité 24/7 pour sécuriser l'exécution terrain.</p>
         </div>
         <div class="card tl-item has-spot">
           <img class="spot-illu" src="assets/images/spot-journey.webp" alt="Journey" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
@@ -936,7 +901,7 @@
           <span class="tl-period" data-i18n="tl2Period">Journey • 2014–2025</span>
           <h3 data-i18n="tl2Role">Product Leader — IIoT &amp; SaaS</h3>
           <div class="tl-org">HMS Networks / Ewon (2014–2025)</div>
-          <p class="kpi-lbl" data-i18n="tl2Desc">20 000+ clients dans 156 pays, HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pivot SaaS Ewon Cloud.</p>
+          <p class="kpi-lbl" data-i18n="tl2Desc">20 000+ clients dans 156 pays, déploiement de HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pilotage du pivot SaaS/HaaS Ewon Cloud.</p>
         </div>
         <div class="card tl-item has-spot">
           <img class="spot-illu" src="assets/images/spot-agile-pivot.webp" alt="Agile Pivot" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
@@ -944,7 +909,7 @@
           <span class="tl-period" data-i18n="tl3Period">Agile Pivot • 2026–2027</span>
           <h3 data-i18n="tl3Role">Chef de projet Agile &amp; Stratégique</h3>
           <div class="tl-org" data-i18n="tl3Org">Spécialisation &amp; EdTech</div>
-          <p class="kpi-lbl" data-i18n="tl3Desc">Gouvernance, gestion des risques, facilitation visuelle et création de la plateforme COMPASS CDP.</p>
+          <p class="kpi-lbl" data-i18n="tl3Desc">Gouvernance, gestion des risques, facilitation visuelle et conception de la plateforme COMPASS CDP.</p>
         </div>
         </div>
       </div>
@@ -963,7 +928,7 @@
           </svg>
           <span class="proj-tag">EdTech • Live</span>
           <h3>COMPASS CDP</h3>
-          <p class="kpi-lbl" data-i18n="p1Desc">Plateforme de révision web responsive pour la promotion Chef de projet : quiz, flashcards, lexique et sketchnotes.</p>
+          <p class="kpi-lbl" data-i18n="p1Desc">Plateforme de révision web responsive : 50+ modules, 400+ flashcards, 200+ questions de quiz, lexique et sketchnotes.</p>
         </div>
         <div class="card proj-card has-spot" data-proj="elearning">
           <img class="spot-illu" src="assets/images/spot-academy.webp" alt="HMS Academy" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
@@ -973,8 +938,8 @@
             <polygon points="27,24 41,31 27,38" fill="#32bcc7"/>
           </svg>
           <span class="proj-tag">Global • Production</span>
-          <h3 data-i18n="p2Title">Plateforme e-Learning globale</h3>
-          <p class="kpi-lbl" data-i18n="p2Desc">Écosystème de formation internationale toujours en production : 11 000+ utilisateurs dans 156 pays.</p>
+          <h3 data-i18n="p2Title">HMS Academy</h3>
+          <p class="kpi-lbl" data-i18n="p2Desc">Plateforme e-learning internationale toujours en production : 11 000+ utilisateurs dans 156 pays.</p>
         </div>
         <div class="card proj-card has-spot" data-proj="saas">
           <img class="spot-illu" src="assets/images/spot-cloud.webp" alt="Ewon Cloud" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
@@ -985,8 +950,8 @@
             <path d="M29 34h6"/>
           </svg>
           <span class="proj-tag">B2B SaaS • MVP</span>
-          <h3 data-i18n="p3Title">Nouveau SaaS Ewon</h3>
-          <p class="kpi-lbl" data-i18n="p3Desc">Pivot cloud d'une offre industrielle mature vers une plateforme SaaS API-first.</p>
+          <h3 data-i18n="p3Title">Ewon Cloud</h3>
+          <p class="kpi-lbl" data-i18n="p3Desc">Pivot cloud d'une offre industrielle mature vers une plateforme SaaS/HaaS API-first.</p>
         </div>
       </div>
     </section>
@@ -997,9 +962,8 @@
       <div class="footer-links">
         <a href="mailto:nicolas@herssens.eu">Email</a>
         <button class="copy-email-btn" id="copyEmailBtn" type="button" data-i18n="copyEmail">Copier l'email</button>
-        <a href="https://www.linkedin.com/in/nicolas-herssens/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="[suspicious link removed]" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://nicolas-h-cdp.github.io/RCDPLLV/" target="_blank" rel="noopener">COMPASS CDP</a>
-        <a href="assets/cv/CV_Nicolas_Herssens_FR.pdf" target="_blank" class="js-cv-link" data-i18n="footerCv">CV (FR)</a>
       </div>
       <p>© 2026 Nicolas Herssens — Le Rœulx, Belgique</p>
     </div>
@@ -1052,27 +1016,18 @@
   <script>
     const stepIcons = {
       mvp: [
-        // A: Scope / Target
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="4"/><path d="M46 18l8-8m0 0h-6m6 0v6"/></svg>',
-        // B: Mini-Gantt / Roadmap
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14v38h44"/><rect x="16" y="18" width="16" height="7" rx="2"/><rect x="26" y="30" width="20" height="7" rx="2"/><rect x="34" y="42" width="16" height="7" rx="2"/><path d="M32 21.5h2v8.5m12 3.5h2v8.5" stroke-dasharray="2 2"/></svg>',
-        // C: Ship & KPI growth
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 48h44"/><path d="M14 42l12-12 8 8 16-20"/><path d="M42 18h8v8"/></svg>'
       ],
       struct: [
-        // A: SWOT Matrix (2x2 grid)
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="44" height="44" rx="6"/><path d="M32 10v44M10 32h44"/><circle cx="21" cy="21" r="3"/><path d="M40 21h6m-28 22h6m16-3l3 3 5-6"/></svg>',
-        // B: Gantt / Prioritization
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14v38h44"/><line x1="32" y1="14" x2="32" y2="52" stroke-dasharray="3 3"/><rect x="16" y="18" width="22" height="6" rx="2"/><rect x="22" y="29" width="24" height="6" rx="2"/><rect x="16" y="40" width="14" height="6" rx="2"/><polygon points="32,10 36,14 32,18 28,14"/></svg>',
-        // C: Kanban / Flow
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="12" height="36" rx="3"/><rect x="26" y="14" width="12" height="36" rx="3"/><rect x="42" y="14" width="12" height="36" rx="3"/><path d="M14 22h4m-4 8h4m12-8h4m-4 14h4m12-10l2 2 4-4"/></svg>'
       ],
       adopt: [
-        // A: Visual Cards / Facilitation
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="26" height="34" rx="4"/><rect x="26" y="12" width="26" height="34" rx="4"/><path d="M32 22h14m-14 7h10m-10 7h14"/></svg>',
-        // B: PDCA Cycle (4 curved quadrant arrows)
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10a22 22 0 0 1 20 14"/><polyline points="46,22 52,24 54,18"/><path d="M54 32a22 22 0 0 1-14 20"/><polyline points="42,46 40,52 46,54"/><path d="M32 54a22 22 0 0 1-20-14"/><polyline points="18,42 12,40 10,46"/><path d="M10 32a22 22 0 0 1 14-20"/><polyline points="22,18 24,12 18,10"/><circle cx="32" cy="32" r="6"/></svg>',
-        // C: Adoption Gauge / Impact
         '<svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#32bcc7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44a20 20 0 1 1 36 0"/><line x1="32" y1="42" x2="43" y2="27"/><circle cx="32" cy="42" r="4"/><path d="M18 48h28"/></svg>'
       ]
     };
@@ -1081,65 +1036,132 @@
       fr: {
         mHome: "Accueil", navDefi: "Défi", navTl: "Parcours", navProj: "Plateformes", navContact: "Contact",
         viewExec: "Vue Executive", viewSketch: "Vue Sketchnote",
-        heroBadge: "Product & Project Leader • IIoT / SaaS / EdTech",
+        heroBadge: {
+          executive: "Product & Project Leader • IIoT / SaaS / EdTech",
+          sketchnote: "Product & Project Leader • Facilitation visuelle"
+        },
         statusText: "Disponible • Open to opportunities",
-        heroTitle: "De la stratégie à la livraison concrète.",
-        heroDesc: "11+ ans en Product Management B2B SaaS & IIoT, complétés par une formation intensive de Chef de projet. J'aide les équipes à transformer des enjeux complexes en plateformes livrées et adoptées.",
-        ctaProjects: "Voir mes 3 plateformes", viewDeliverableBtn: "Voir la planche livrable ↗", ctaCv: "Télécharger mon CV (FR)", footerCv: "CV (FR)",
-        copyEmail: "Copier l'email", copiedMsg: "Email copié : nicolas@herssens.eu",
-        cvFile: "assets/cv/CV_Nicolas_Herssens_FR.pdf",
+        heroTitle: {
+          executive: "De la stratégie produit à l'impact mesurable.",
+          sketchnote: "Rendre la complexité lisible. Livrer ce qui compte."
+        },
+        heroDesc: {
+          executive: "11+ ans en Product Management B2B SaaS & IIoT, renforcés par une spécialisation en gestion de projet Agile & stratégique. Je transforme des enjeux techniques complexes en plateformes livrées, adoptées et rentables.",
+          sketchnote: "Depuis 11+ ans dans l'IIoT et le SaaS, j'utilise la structuration produit et la facilitation visuelle pour aligner les équipes, clarifier les priorités et transformer des systèmes complexes en expériences adoptées."
+        },
+        ctaProjects: "Voir mes 3 plateformes",
+        ctaContact: "Me contacter",
+        viewDeliverableBtn: "Voir la planche livrable ↗",
+        copyEmail: "Copier l'email",
+        copiedMsg: "Email copié : nicolas@herssens.eu",
         kpi1: "en Tech, IIoT & SaaS", kpi2Val: "3 plateformes", kpi2: "conçues et livrées",
         kpi3: "utilisateurs dans 156 pays", kpi4: "Accélération du Time-to-Market",
-        defiTitle: "Quel est votre défi ?", defiSub: "Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.",
-        tabMvp: "Lancer un MVP", tabStruct: "Recadrer un projet bloat", tabAdopt: "Conduite du changement & Adoption",
-        tlTitle: "Trajectoire & Temps forts", tlSub: "3 chapitres clés illustrant plus de 17 ans d'évolution — le détail complet est dans mon CV.",
-        tl1Period: "Foundation • 2009–2013", tl1Role: "Technical Enablement Lead",
-        tl1Desc: "Montée en compétence de 1 300+ employés, Certified Trainer & Management (BCU) et audits qualité 24/7.",
-        tl2Period: "Journey • 2014–2025", tl2Role: "Product Leader — IIoT & SaaS",
-        tl2Desc: "20 000+ clients dans 156 pays, HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pivot SaaS Ewon Cloud.",
-        tl3Period: "Agile Pivot • 2026–2027", tl3Role: "Chef de projet Agile & Stratégique", tl3Org: "Spécialisation & EdTech",
-        tl3Desc: "Gouvernance, gestion des risques, facilitation visuelle et création de la plateforme COMPASS CDP.",
-        projTitle: "3 Plateformes phares", projSub: "Cliquez sur une carte pour ouvrir l'étude de cas détaillée.",
-        p1Desc: "Plateforme de révision web responsive pour la promotion Chef de projet : quiz, flashcards, lexique et sketchnotes.",
-        p2Title: "Plateforme e-Learning globale", p2Desc: "Écosystème de formation internationale toujours en production : 11 000+ utilisateurs dans 156 pays.",
-        p3Title: "Nouveau SaaS Ewon", p3Desc: "Pivot cloud d'une offre industrielle mature vers une plateforme SaaS API-first.",
+        defiTitle: "Quel est votre défi ?",
+        defiSub: {
+          executive: "Sélectionnez un contexte pour voir mon approche concrète en 3 étapes.",
+          sketchnote: "Choisissez une situation pour explorer comment je clarifie et débloque le terrain."
+        },
+        tabMvp: { executive: "Lancer un MVP", sketchnote: "Sortir du flou (MVP)" },
+        tabStruct: { executive: "Recadrer un projet qui dérive", sketchnote: "Désengorger un projet" },
+        tabAdopt: { executive: "Conduite du changement & Adoption", sketchnote: "Embarquer les utilisateurs" },
+        tlTitle: "Trajectoire & Temps forts",
+        tlSub: {
+          executive: "3 chapitres clés retraçant 17+ ans d'évolution en tech et enablement, dont 11+ ans en Product & Project Leadership.",
+          sketchnote: "Le fil rouge de 17+ ans sur le terrain : traduire la technique en clarté pour les équipes et les utilisateurs."
+        },
+        tl1Period: "Foundation • 2009–2013",
+        tl1Role: { executive: "Technical Enablement Lead", sketchnote: "L'école du terrain" },
+        tl1Desc: {
+          executive: "Montée en compétence de 1 300+ collaborateurs sur les roadmaps produits et mise en place d'audits qualité 24/7 pour sécuriser l'exécution terrain.",
+          sketchnote: "Traduire les roadmaps produits pour 1 300+ collaborateurs et structurer le suivi qualité 24/7 des partenaires."
+        },
+        tl2Period: "Journey • 2014–2025",
+        tl2Role: { executive: "Product Leader — IIoT & SaaS", sketchnote: "De la doc technique au SaaS global" },
+        tl2Desc: {
+          executive: "Adoption auprès de 20 000+ clients dans 156 pays, déploiement mondial de HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pilotage du pivot SaaS/HaaS Ewon Cloud.",
+          sketchnote: "Rendre l'IIoT accessible dans 156 pays (20 000+ clients), bâtir HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et orchestrer le passage au cloud avec Ewon Cloud."
+        },
+        tl3Period: "Agile Pivot • 2026–2027",
+        tl3Role: { executive: "Chef de projet Agile & Stratégique", sketchnote: "La synthèse visuelle & Agile" },
+        tl3Org: "Spécialisation & EdTech",
+        tl3Desc: {
+          executive: "Gouvernance, gestion des risques, facilitation visuelle et conception de la plateforme COMPASS CDP.",
+          sketchnote: "Structurer la gouvernance et les risques par le visuel et créer COMPASS CDP (quiz, flashcards, lexique et sketchnotes)."
+        },
+        projTitle: "3 Plateformes phares",
+        projSub: {
+          executive: "Cliquez sur une carte pour ouvrir l'étude de cas (WHAT / WHY / HOW / IMPACT).",
+          sketchnote: "Cliquez sur une carte pour explorer les coulisses de chaque plateforme."
+        },
+        p1Desc: {
+          executive: "Plateforme de révision web responsive : 50+ modules, 400+ flashcards, 200+ questions de quiz, lexique et sketchnotes.",
+          sketchnote: "Un compagnon d'apprentissage visuel : 50+ modules, 400+ flashcards, 200+ quiz et sketchnotes."
+        },
+        p2Title: "HMS Academy",
+        p2Desc: {
+          executive: "Plateforme e-learning internationale en production : 11 000+ utilisateurs dans 156 pays et +25 % de complétion.",
+          sketchnote: "Un hub d'apprentissage global qui rend l'IIoT accessible à 11 000+ apprenants dans 156 pays."
+        },
+        p3Title: "Ewon Cloud",
+        p3Desc: {
+          executive: "Pivot cloud SaaS/HaaS API-first : MVP accéléré de 20 %, 30+ essais entreprise et objectif +15 % ARR.",
+          sketchnote: "Le passage d'un produit industriel historique vers le cloud, livré 20 % plus vite."
+        },
         steps: {
-          mvp: [
-            ["Cadrage express", "Validation du problème utilisateur et définition d'un périmètre MVP réaliste."],
-            ["Itérations courtes", "Découpage agile, prototypage rapide et suivi clair des jalons."],
-            ["Mise en ligne & mesure", "Déploiement maîtrisé et suivi des indicateurs d'adoption réels."]
-          ],
-          struct: [
-            ["Diagnostic flash", "Cartographie des blocages, des parties prenantes et des risques critiques."],
-            ["Gouvernance claire", "Rôles, priorités, planification et rituels de suivi lisibles par tous."],
-            ["Reprise d'exécution", "Sécurisation des livrables clés et communication factuelle."]
-          ],
-          adopt: [
-            ["Vulgarisation visuelle", "Transformation de concepts complexes en supports clairs et mémorisables."],
-            ["Parcours engageant", "Onboarding progressif, modules courts et évaluation active."],
-            ["Mesure d'impact", "Suivi de la complétion, des retours terrain et amélioration continue."]
-          ]
+          mvp: {
+            executive: [
+              ["Cadrage valeur/effort", "Validation du besoin utilisateur et définition d'un périmètre MVP réaliste."],
+              ["Exécution Agile", "Itérations courtes, arbitrages roadmap et suivi rigoureux des jalons."],
+              ["Mise en ligne & KPI", "Déploiement contrôlé et suivi des indicateurs d'adoption réelle."]
+            ],
+            sketchnote: [
+              ["Cartographier l'essentiel", "Poser le problème à plat et isoler le cœur utile du MVP."],
+              ["Dessiner la trajectoire", "Itérations courtes, jalons visuels et feedback rapide sur le terrain."],
+              ["Mettre entre les mains", "Mise en ligne progressive et écoute des usages réels."]
+            ]
+          },
+          struct: {
+            executive: [
+              ["Diagnostic flash", "Cartographie des blocages, des parties prenantes et des risques critiques."],
+              ["Gouvernance claire", "Rôles, priorités, planification et rituels de suivi lisibles par tous."],
+              ["Reprise d'exécution", "Sécurisation des livrables clés et communication factuelle."]
+            ],
+            sketchnote: [
+              ["Remettre à plat", "Identifier visuellement ce qui bloque, pèse ou ralentit l'équipe."],
+              ["Couper le superflu", "Limiter le travail en cours et redonner du souffle aux priorités."],
+              ["Retrouver le rythme", "Avancer par petits livrables concrets avec une vue partagée."]
+            ]
+          },
+          adopt: {
+            executive: [
+              ["Vulgarisation visuelle", "Transformation de concepts complexes en supports clairs et mémorisables."],
+              ["Parcours engageant", "Onboarding progressif, modules courts et évaluation active."],
+              ["Mesure d'impact", "Suivi de la complétion, des retours terrain et amélioration continue."]
+            ],
+            sketchnote: [
+              ["Rendre évident", "Traduire la complexité technique en repères visuels simples."],
+              ["Accompagner pas à pas", "Lever les freins humains avec des formats courts et pratiques."],
+              ["Ancrer dans la durée", "Écouter les retours terrain et ajuster en continu."]
+            ]
+          }
         },
         modals: {
           compass: {
             img: "assets/images/compass-cdp.webp",
             t: "COMPASS CDP — Plateforme de révision",
-            b: "Conception, structuration et déploiement autonome d'une application web statique (GitHub Pages) pour ma promotion Chef de projet : modules interactifs, quiz, flashcards, lexique contextuel et sketchnotes WebP.",
-            m: "Livrable : site live + workflow IA industrialisé",
+            m: "EdTech • Live • 50+ modules | 400+ flashcards | 200+ quiz",
             cta: { label: "Voir la plateforme live ↗", href: "https://nicolas-h-cdp.github.io/RCDPLLV/" }
           },
           elearning: {
             img: "assets/images/hms-academy.webp",
             t: "HMS Academy — Plateforme e-Learning globale",
-            b: "Mise à l'échelle d'une plateforme mondiale toujours en production : 11 000+ utilisateurs, 27 000+ vues vidéo/an, +25 % de taux de complétion et -25 % de temps d'onboarding des nouveaux partenaires.",
-            m: "Impact : adoption mondiale & baisse des coûts de formation",
+            m: "Global • Production • 11 000+ utilisateurs | 156 pays",
             cta: { label: "Visiter HMS Academy ↗", href: "https://elearning.hms-networks.com/" }
           },
           saas: {
             img: "assets/images/ewon-cloud.webp",
-            t: "Ewon Cloud — Nouveau SaaS Ewon",
-            b: "Pivot d'une gamme industrielle legacy vers un modèle SaaS/HaaS API-first : alignement cross-fonctionnel (priorisation valeur-effort), accélération du time-to-market et lancement des lignes Edge & Cloud.",
-            m: "Rôle : Product Strategy, MVP & alignement équipes",
+            t: "Ewon Cloud — Plateforme SaaS/HaaS",
+            m: "B2B SaaS • MVP • -20 % Time-to-Market | 30+ essais entreprise",
             cta: { label: "Visiter Ewon Cloud ↗", href: "https://www.ewoncloud.com/" }
           }
         }
@@ -1147,65 +1169,132 @@
       en: {
         mHome: "Home", navDefi: "Challenge", navTl: "Journey", navProj: "Platforms", navContact: "Contact",
         viewExec: "Executive View", viewSketch: "Sketchnote View",
-        heroBadge: "Product & Project Leader • IIoT / SaaS / EdTech",
+        heroBadge: {
+          executive: "Product & Project Leader • IIoT / SaaS / EdTech",
+          sketchnote: "Product & Project Leader • Visual Facilitation"
+        },
         statusText: "Available • Open to opportunities",
-        heroTitle: "From strategy to tangible delivery.",
-        heroDesc: "11+ years in B2B SaaS & IIoT Product Management, paired with intensive Project Management training. I turn complex challenges into shipped, adopted platforms.",
-        ctaProjects: "Explore 3 platforms", viewDeliverableBtn: "View deliverable board ↗", ctaCv: "Download Resume (EN)", footerCv: "Resume (EN)",
-        copyEmail: "Copy email", copiedMsg: "Email copied: nicolas@herssens.eu",
-        cvFile: "assets/cv/CV_Nicolas_Herssens_EN.pdf",
+        heroTitle: {
+          executive: "From product strategy to measurable delivery.",
+          sketchnote: "Making complexity clear. Shipping what matters."
+        },
+        heroDesc: {
+          executive: "11+ years in B2B SaaS & IIoT Product Management, reinforced by an Agile & Strategic Project Management specialization. I bridge engineering and executive stakeholders to ship cloud-native platforms that accelerate time-to-value.",
+          sketchnote: "For 11+ years across IIoT and SaaS, I combine product structuring with visual facilitation to align teams, clarify priorities, and turn intricate tech into intuitive, adopted platforms."
+        },
+        ctaProjects: "Explore 3 platforms",
+        ctaContact: "Contact me",
+        viewDeliverableBtn: "View deliverable board ↗",
+        copyEmail: "Copy email",
+        copiedMsg: "Email copied: nicolas@herssens.eu",
         kpi1: "in Tech, IIoT & SaaS", kpi2Val: "3 platforms", kpi2: "designed & shipped",
         kpi3: "users across 156 countries", kpi4: "Accelerated Time-to-Market",
-        defiTitle: "What is your challenge?", defiSub: "Select a scenario to inspect my concrete 3-step approach.",
-        tabMvp: "Launch an MVP", tabStruct: "Rescuing a bloated project", tabAdopt: "Change Management & Adoption",
-        tlTitle: "Career Trajectory", tlSub: "3 key chapters covering 17+ years of evolution — full details available in my resume.",
-        tl1Period: "Foundation • 2009–2013", tl1Role: "Technical Enablement Lead",
-        tl1Desc: "Upskilled 1,300+ employees, Certified Trainer & Management (BCU) and safeguarded 24/7 service quality.",
-        tl2Period: "Journey • 2014–2025", tl2Role: "Product Leader — IIoT & SaaS",
-        tl2Desc: "20,000+ customers across 156 countries, HMS Academy (11,000+ users, 27,000+ annual views) and Ewon Cloud SaaS pivot.",
-        tl3Period: "Agile Pivot • 2026–2027", tl3Role: "Agile & Strategic Project Manager", tl3Org: "Specialization & EdTech",
-        tl3Desc: "Governance, risk management, visual facilitation and creation of the COMPASS CDP platform.",
-        projTitle: "3 Featured Platforms", projSub: "Click any card to open the case study summary.",
-        p1Desc: "Responsive web revision platform for the Project Management cohort: quizzes, flashcards, lexicon and sketchnotes.",
-        p2Title: "Global e-Learning Platform", p2Desc: "International training ecosystem still in production: 11,000+ users across 156 countries.",
-        p3Title: "New Ewon SaaS Platform", p3Desc: "Cloud pivot from a mature industrial line to an API-first SaaS platform.",
+        defiTitle: "What is your challenge?",
+        defiSub: {
+          executive: "Select a scenario to inspect my concrete 3-step approach.",
+          sketchnote: "Pick a situation to see how I bring clarity and momentum."
+        },
+        tabMvp: { executive: "Launch an MVP", sketchnote: "Cut through the fog (MVP)" },
+        tabStruct: { executive: "Refocus a drifting project", sketchnote: "Unblock an overloaded project" },
+        tabAdopt: { executive: "Change management & Adoption", sketchnote: "Bring users on board" },
+        tlTitle: "Career Trajectory",
+        tlSub: {
+          executive: "3 key chapters spanning 17+ years in tech and enablement, including 11+ years in Product & Project Leadership.",
+          sketchnote: "The common thread across 17+ years: turning technical depth into shared clarity for teams and users."
+        },
+        tl1Period: "Foundation • 2009–2013",
+        tl1Role: { executive: "Technical Enablement Lead", sketchnote: "Field enablement" },
+        tl1Desc: {
+          executive: "Upskilled 1,300+ employees on product roadmaps and implemented 24/7 subcontractor quality audits.",
+          sketchnote: "Translating product roadmaps for 1,300+ employees and structuring 24/7 partner quality standards."
+        },
+        tl2Period: "Journey • 2014–2025",
+        tl2Role: { executive: "Product Leader — IIoT & SaaS", sketchnote: "From technical clarity to global SaaS" },
+        tl2Desc: {
+          executive: "Drove adoption across 20,000+ customers in 156 countries, scaled HMS Academy (11,000+ users, 27,000+ annual views), and spearheaded the Ewon Cloud SaaS/HaaS transition.",
+          sketchnote: "Making IIoT intuitive across 156 countries (20,000+ customers), scaling HMS Academy (11,000+ users, 27,000+ annual views), and leading the Ewon Cloud SaaS pivot."
+        },
+        tl3Period: "Agile Pivot • 2026–2027",
+        tl3Role: { executive: "Agile & Strategic Project Manager", sketchnote: "Agile & Visual synthesis" },
+        tl3Org: "Specialization & EdTech",
+        tl3Desc: {
+          executive: "Governance, risk management, visual facilitation, and end-to-end delivery of COMPASS CDP.",
+          sketchnote: "Applying visual facilitation to Agile governance and risk management, and shipping COMPASS CDP (quizzes, flashcards, glossary, and sketchnotes)."
+        },
+        projTitle: "3 Featured Platforms",
+        projSub: {
+          executive: "Click any card to open the case study (WHAT / WHY / HOW / IMPACT).",
+          sketchnote: "Click any card to explore the story behind each platform."
+        },
+        p1Desc: {
+          executive: "Responsive web revision platform: 50+ modules, 400+ flashcards, 200+ quiz questions, lexicon and sketchnotes.",
+          sketchnote: "A visual learning companion: 50+ modules, 400+ flashcards, 200+ quiz questions, and sketchnotes."
+        },
+        p2Title: "HMS Academy",
+        p2Desc: {
+          executive: "Global e-learning platform in production: 11,000+ users across 156 countries and +25% completion.",
+          sketchnote: "A global learning hub making IIoT intuitive for 11,000+ learners in 156 countries."
+        },
+        p3Title: "Ewon Cloud",
+        p3Desc: {
+          executive: "API-first SaaS/HaaS cloud pivot: 20% faster MVP, 30+ enterprise trials, targeting 15% ARR growth.",
+          sketchnote: "Turning a mature industrial product into a modern cloud platform, shipped 20% faster."
+        },
         steps: {
-          mvp: [
-            ["Focused scoping", "Validate the core user problem and lock a realistic MVP scope."],
-            ["Short iterations", "Agile slicing, fast prototyping and visible milestones."],
-            ["Ship & measure", "Controlled rollout backed by real adoption metrics."]
-          ],
-          struct: [
-            ["Rapid audit", "Map bottlenecks, stakeholders and critical risks."],
-            ["Clear governance", "Roles, priorities, roadmap and lean sync rituals."],
-            ["Reliable delivery", "Secure key deliverables with factual reporting."]
-          ],
-          adopt: [
-            ["Visual clarity", "Turn technical complexity into crisp, memorable assets."],
-            ["Engaging journey", "Progressive onboarding, micro-modules and active recall."],
-            ["Continuous loop", "Track completion, field feedback and iterate."]
-          ]
+          mvp: {
+            executive: [
+              ["Value/Effort scoping", "Validate the core user problem and lock a lean MVP scope."],
+              ["Agile execution", "Short iterations, roadmap trade-offs, and visible milestones."],
+              ["Go-Live & KPIs", "Controlled rollout backed by real adoption metrics."]
+            ],
+            sketchnote: [
+              ["Map what matters", "Lay out the user problem and isolate the core MVP."],
+              ["Sketch the path", "Short iterations, visual milestones, and fast field feedback."],
+              ["Put it in users' hands", "Controlled release and real-usage observation."]
+            ]
+          },
+          struct: {
+            executive: [
+              ["Rapid audit", "Map bottlenecks, stakeholders, and critical risks."],
+              ["Clear governance", "Roles, priorities, roadmap, and lean sync rituals."],
+              ["Reliable delivery", "Secure key deliverables with factual reporting."]
+            ],
+            sketchnote: [
+              ["Reset the board", "Visually surface what blocks or slows down the team."],
+              ["Cut the noise", "Limit work in progress and restore sharp priorities."],
+              ["Regain flow", "Ship concrete increments with shared team visibility."]
+            ]
+          },
+          adopt: {
+            executive: [
+              ["Visual clarity", "Turn technical complexity into crisp, memorable assets."],
+              ["Engaging journey", "Progressive onboarding, micro-modules, and active recall."],
+              ["Continuous loop", "Track completion, field feedback, and iterate."]
+            ],
+            sketchnote: [
+              ["Make it obvious", "Translate technical depth into simple visual anchors."],
+              ["Guide step by step", "Ease human friction with short, practical formats."],
+              ["Sustain over time", "Listen to field feedback and keep improving."]
+            ]
+          }
         },
         modals: {
           compass: {
             img: "assets/images/compass-cdp.webp",
             t: "COMPASS CDP — Revision Platform",
-            b: "End-to-end design and deployment of a static web app (GitHub Pages) for my Project Management cohort: interactive modules, quizzes, flashcards, contextual lexicon and WebP sketchnotes.",
-            m: "Outcome: live platform + AI-assisted workflow",
+            m: "EdTech • Live • 50+ modules | 400+ flashcards | 200+ quiz questions",
             cta: { label: "Open live platform ↗", href: "https://nicolas-h-cdp.github.io/RCDPLLV/" }
           },
           elearning: {
             img: "assets/images/hms-academy.webp",
             t: "HMS Academy — Global e-Learning Platform",
-            b: "Global scaling of a live learning platform: 11,000+ users, 27,000+ annual training video views, +25% course completion rate and -25% partner onboarding time.",
-            m: "Impact: worldwide adoption & lower training cost",
+            m: "Global • Production • 11,000+ users | 156 countries",
             cta: { label: "Visit HMS Academy ↗", href: "https://elearning.hms-networks.com/" }
           },
           saas: {
             img: "assets/images/ewon-cloud.webp",
-            t: "Ewon Cloud — New Ewon SaaS Platform",
-            b: "Spearheaded the shift to a SaaS/HaaS API-first model: cross-functional value-effort roadmap alignment, accelerated MVP delivery and Edge & Cloud launch.",
-            m: "Role: Product Strategy, MVP & cross-functional alignment",
+            t: "Ewon Cloud — SaaS/HaaS Platform",
+            m: "B2B SaaS • MVP • 20% faster MVP | 30+ enterprise trials",
             cta: { label: "Visit Ewon Cloud ↗", href: "https://www.ewoncloud.com/" }
           }
         }
@@ -1225,7 +1314,10 @@
         adopt: ["spot-step-1.webp", "spot-step-2.webp", "spot-step-3.webp"]
       };
       const letters = ["A", "B", "C"];
-      container.innerHTML = i18n[lang].steps[tab].map((s, i) => `
+      const stepList = Array.isArray(i18n[lang].steps[tab])
+        ? i18n[lang].steps[tab]
+        : (i18n[lang].steps[tab][view] || i18n[lang].steps[tab].executive);
+      container.innerHTML = stepList.map((s, i) => `
         <div class="card step-card has-spot">
           <span class="step-badge" aria-label="Étape ${letters[i]}">${letters[i]}</span>
           <img class="spot-illu" src="assets/images/${stepSpots[tab][i]}" alt="${s[0]}" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
@@ -1240,10 +1332,10 @@
       document.documentElement.lang = lang;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
-        if (i18n[lang][k]) el.textContent = i18n[lang][k];
-      });
-      document.querySelectorAll(".js-cv-link").forEach(a => {
-        a.setAttribute("href", i18n[lang].cvFile);
+        const val = i18n[lang][k];
+        if (val) {
+          el.textContent = typeof val === "object" ? (val[view] || val.executive) : val;
+        }
       });
       renderSteps();
     }
@@ -1273,6 +1365,7 @@
       document.querySelectorAll("[data-set-view]").forEach(b => {
         b.classList.toggle("active", b.dataset.setView === mode);
       });
+      applyLang();
     }
 
     document.getElementById("langToggle").onclick = () => {
@@ -1293,8 +1386,6 @@
         renderSteps();
       };
     });
-
-
 
     const platformSlides = {
       compass: {
@@ -1332,30 +1423,90 @@
     const platformWwhi = {
       fr: {
         compass: {
-          exec: { why: "Notes denses et dispersées rendant les révisions de la promotion complexes.", what: "Web app de révision (quiz, flashcards, lexique, sketchnotes) sur GitHub Pages.", how: "Architecture JSON modulaire, workflow IA de synthèse et retours pairs.", impact: "Plateforme live adoptée par la promotion avant le jury." },
-          sketch: { why: "Des notes trop denses pour réviser sereinement avant le jury.", what: "Une boussole web interactive : quiz, flashcards, lexique et sketchnotes.", how: "Structure JSON modulaire + IA de synthèse + retours de la promo.", impact: "En ligne et utilisée au quotidien par la promotion !" }
+          exec: {
+            what: "Plateforme web responsive de révision pour la promotion Chef de projet.",
+            why: "Structurer l'appropriation des concepts clés de gouvernance, risques et Agile/Scrum.",
+            how: "Conception et déploiement complet intégrant quiz, flashcards, lexique contextuel et sketchnotes.",
+            impact: "50+ modules, 400+ flashcards et 200+ questions de quiz déployés en ligne pour toute la promotion."
+          },
+          sketch: {
+            what: "Un compagnon d'apprentissage visuel et interactif.",
+            why: "Transformer un programme dense en repères clairs et mémorisables.",
+            how: "Parcours modulaires combinant quiz rapides, flashcards, lexique contextuel et sketchnotes.",
+            impact: "Une boîte à outils complète (50+ modules, 400+ flashcards, 200+ quiz) prête à l'emploi pour réviser à son rythme."
+          }
         },
         elearning: {
-          exec: { why: "Former partenaires et clients à l'international sans exploser les coûts.", what: "Écosystème e-learning mondial en production (100+ cours).", how: "Parcours vidéo industrialisés, localisation et suivi des KPI.", impact: "11 000+ utilisateurs, 156 pays, +25 % complétion, -25 % onboarding." },
-          sketch: { why: "Former partout dans le monde sans multiplier les déplacements.", what: "Une académie e-learning toujours en production (100+ cours).", how: "Vidéos claires, traductions et amélioration continue par les données.", impact: "11 000+ utilisateurs dans 156 pays, +25 % de complétion !" }
+          exec: {
+            what: "Plateforme e-learning internationale pour l'écosystème IIoT HMS Networks.",
+            why: "Accélérer l'autonomie des partenaires et clients à l'échelle mondiale.",
+            how: "Refonte UX centrée utilisateur et déploiement d'un curriculum digital évolutif.",
+            impact: "11 000+ utilisateurs dans 156 pays, 27 000+ vues/an, +25 % de complétion et -25 % de temps d'onboarding partenaire."
+          },
+          sketch: {
+            what: "Un hub d'apprentissage global toujours en production.",
+            why: "Rendre des technologies IIoT complexes accessibles partout dans le monde.",
+            how: "Parcours simplifiés, refonte UX et contenus vidéo structurés.",
+            impact: "11 000+ apprenants dans 156 pays et un onboarding partenaire raccourci d'un quart."
+          }
         },
         saas: {
-          exec: { why: "Faire évoluer une gamme industrielle mature vers un modèle SaaS.", what: "Plateforme SaaS/HaaS API-first reliant l'Edge au Cloud.", how: "Alignement cross-fonctionnel, priorisation valeur–effort et MVP.", impact: "Accélération du time-to-market et lancement Edge & Cloud." },
-          sketch: { why: "Transformer un produit matériel historique en offre cloud moderne.", what: "Une plateforme SaaS API-first qui connecte les machines au cloud.", how: "Équipes alignées, priorités claires et livraisons par MVP.", impact: "Lancement accéléré des nouvelles offres Edge & Cloud !" }
+          exec: {
+            what: "Plateforme SaaS/HaaS API-first issue du pivot cloud d'une offre industrielle mature.",
+            why: "Ouvrir un nouveau levier de revenus récurrents sur les lignes Edge & Cloud.",
+            how: "Roadmap unifiée par matrice valeur/effort, arbitrages MVP et GTM piloté par la donnée.",
+            impact: "MVP accéléré de 20 %, 30+ essais entreprise en 6 mois et objectif de +15 % de croissance ARR."
+          },
+          sketch: {
+            what: "Le passage d'un produit industriel historique vers le cloud.",
+            why: "Aligner les équipes produit, tech et métier sur une vision SaaS commune.",
+            how: "Priorisation valeur/effort, recentrage sur l'essentiel du MVP et lancement Edge & Cloud.",
+            impact: "Un MVP livré 20 % plus vite et déjà testé par 30+ entreprises en 6 mois."
+          }
         }
       },
       en: {
         compass: {
-          exec: { why: "Dense, scattered course notes made cohort revision difficult.", what: "Interactive revision web app (quizzes, flashcards, lexicon, sketchnotes).", how: "Modular JSON architecture, AI synthesis workflow and peer feedback.", impact: "Live platform adopted by the cohort ahead of the final jury." },
-          sketch: { why: "Course notes were too dense for smooth revision before the jury.", what: "An interactive web compass with quizzes, flashcards & sketchnotes.", how: "Modular JSON + AI synthesis workflow + peer iterations.", impact: "Live and used daily by the cohort!" }
+          exec: {
+            what: "Responsive web revision platform for the Project Management cohort.",
+            why: "Structure mastery of Agile/Scrum, governance, and risk management.",
+            how: "End-to-end delivery combining quizzes, flashcards, a contextual glossary, and sketchnotes.",
+            impact: "50+ modules, 400+ flashcards, and 200+ quiz questions shipped live for the full cohort."
+          },
+          sketch: {
+            what: "A visual, interactive learning companion.",
+            why: "Turn dense project theory into clear, memorable takeaways.",
+            how: "Modular paths combining bite-sized quizzes, flashcards, contextual glossary, and sketchnotes.",
+            impact: "A complete toolkit (50+ modules, 400+ flashcards, 200+ quiz questions) ready to learn and review at your own pace."
+          }
         },
         elearning: {
-          exec: { why: "Scale partner and customer training globally without rising costs.", what: "Global e-learning ecosystem in production (100+ courses).", how: "Standardized video paths, localization and completion KPIs.", impact: "11,000+ users, 156 countries, +25% completion, -25% onboarding." },
-          sketch: { why: "Train teams worldwide without multiplying travel costs.", what: "A global e-learning academy still live today (100+ courses).", how: "Clear videos, localization and continuous feedback loops.", impact: "11,000+ users across 156 countries, +25% completion!" }
+          exec: {
+            what: "Global e-learning platform for the HMS Networks IIoT ecosystem.",
+            why: "Accelerate partner and customer enablement worldwide.",
+            how: "User-centric UX redesign and scalable digital curriculum rollout.",
+            impact: "11,000+ users across 156 countries, 27,000+ annual views, +25% completion rate, and -25% partner onboarding time."
+          },
+          sketch: {
+            what: "A global learning hub still running in production.",
+            why: "Make complex IIoT technologies intuitive across the globe.",
+            how: "Redesigned user journeys and structured video learning paths.",
+            impact: "11,000+ learners in 156 countries with 25% faster partner onboarding."
+          }
         },
         saas: {
-          exec: { why: "Shift a mature industrial hardware line toward recurring SaaS.", what: "API-first SaaS/HaaS platform bridging Edge devices to the Cloud.", how: "Cross-functional alignment, value–effort prioritization and MVPs.", impact: "Accelerated time-to-market and successful Edge & Cloud launch." },
-          sketch: { why: "Turn a legacy hardware product into a modern cloud platform.", what: "An API-first SaaS connecting industrial machines to the cloud.", how: "Aligned teams, sharp priorities and iterative MVP releases.", impact: "Faster launch of the new Edge & Cloud offerings!" }
+          exec: {
+            what: "API-first SaaS/HaaS platform born from the cloud pivot of a mature industrial offering.",
+            why: "Unlock a scalable recurring revenue stream across Edge & Cloud lines.",
+            how: "Value/effort roadmap alignment, strategic MVP trade-offs, and data-driven GTM.",
+            impact: "20% faster MVP launch, 30+ enterprise trials in 6 months, targeting 15% ARR growth."
+          },
+          sketch: {
+            what: "Turning a mature industrial product into a modern cloud platform.",
+            why: "Align product, engineering, and business teams around one shared SaaS vision.",
+            how: "Value/effort prioritization, lean MVP scoping, and coordinated Edge & Cloud launch.",
+            impact: "MVP shipped 20% faster, with 30+ enterprise trials in the first 6 months."
+          }
         }
       }
     };
@@ -1396,11 +1547,11 @@
         mBody.style.display = "none";
         const w = platformWwhi[lang][card.dataset.proj][isSketch ? "sketch" : "exec"];
         const labels = isSketch
-          ? (lang === "fr" ? ["Pourquoi ?", "Quoi ?", "Comment ?", "L'impact"] : ["Why?", "What?", "How?", "Impact"])
-          : ["WHY", "WHAT", "HOW", "IMPACT"];
+          ? (lang === "fr" ? ["Quoi ?", "Pourquoi ?", "Comment ?", "L'impact"] : ["What?", "Why?", "How?", "Impact"])
+          : ["WHAT", "WHY", "HOW", "IMPACT"];
         mWwhi.innerHTML = [
-          [labels[0], w.why],
-          [labels[1], w.what],
+          [labels[0], w.what],
+          [labels[1], w.why],
           [labels[2], w.how],
           [labels[3], w.impact]
         ].map(item => `<div class="wwhi-card"><div class="wwhi-label">${item[0]}</div><div class="wwhi-text">${item[1]}</div></div>`).join("");
@@ -1416,51 +1567,50 @@
     document.getElementById("modalClose").onclick = () => backdrop.classList.remove("open");
     backdrop.onclick = (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); };
 
-
-const DELIVERABLES = {
-  change: {
-    title: {
-      fr: { exec: 'Conduite du changement & Adoption (PDCA)', sketch: 'Embarquer les humains — Planche narrative' },
-      en: { exec: 'Change Management & Adoption (PDCA)', sketch: 'Bringing people on board — Sketchnote' }
-    },
-    sketchnote: {
-      fr: 'assets/images/sketchnote-change-fr.webp',
-      en: 'assets/images/sketchnote-change-en.webp'
-    },
-    svg: {
-      fr: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gp1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><circle cx="230" cy="125" r="78" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 6" opacity="0.2"/><path d="M 230 47 A 78 78 0 0 1 308 125" fill="none" stroke="#5ce1e6" stroke-width="3.4" filter="url(#gp1)"/><path d="M 308 125 A 78 78 0 0 1 230 203" fill="none" stroke="#4d88ff" stroke-width="3.4" filter="url(#gp1)"/><path d="M 230 203 A 78 78 0 0 1 152 125" fill="none" stroke="#f43f8e" stroke-width="3.4" filter="url(#gp1)"/><path d="M 152 125 A 78 78 0 0 1 230 47" fill="none" stroke="#facc15" stroke-width="3.4" filter="url(#gp1)"/><circle cx="230" cy="125" r="40" fill="#13223d" stroke="#32bcc7" stroke-width="1.5"/><text x="230" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">KAIZEN</text><text x="230" y="136" text-anchor="middle" font-size="9" fill="#5ce1e6">ADOPTION</text><rect x="160" y="12" width="140" height="30" rx="8" fill="#162a4a" stroke="#5ce1e6"/><text x="230" y="31" text-anchor="middle" font-size="11" fill="#e2e8f0">P · Cadrer le standard</text><rect x="318" y="110" width="130" height="30" rx="8" fill="#162a4a" stroke="#4d88ff"/><text x="383" y="129" text-anchor="middle" font-size="11" fill="#e2e8f0">D · Déployer</text><rect x="160" y="208" width="140" height="30" rx="8" fill="#162a4a" stroke="#f43f8e"/><text x="230" y="227" text-anchor="middle" font-size="11" fill="#e2e8f0">C · Mesurer l'usage</text><rect x="12" y="110" width="130" height="30" rx="8" fill="#162a4a" stroke="#facc15"/><text x="77" y="129" text-anchor="middle" font-size="11" fill="#e2e8f0">A · Ancrer &amp; ajuster</text></svg>`,
-      en: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gp2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><circle cx="230" cy="125" r="78" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 6" opacity="0.2"/><path d="M 230 47 A 78 78 0 0 1 308 125" fill="none" stroke="#5ce1e6" stroke-width="3.4" filter="url(#gp2)"/><path d="M 308 125 A 78 78 0 0 1 230 203" fill="none" stroke="#4d88ff" stroke-width="3.4" filter="url(#gp2)"/><path d="M 230 203 A 78 78 0 0 1 152 125" fill="none" stroke="#f43f8e" stroke-width="3.4" filter="url(#gp2)"/><path d="M 152 125 A 78 78 0 0 1 230 47" fill="none" stroke="#facc15" stroke-width="3.4" filter="url(#gp2)"/><circle cx="230" cy="125" r="40" fill="#13223d" stroke="#32bcc7" stroke-width="1.5"/><text x="230" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">KAIZEN</text><text x="230" y="136" text-anchor="middle" font-size="9" fill="#5ce1e6">ADOPTION</text><rect x="160" y="12" width="140" height="30" rx="8" fill="#162a4a" stroke="#5ce1e6"/><text x="230" y="31" text-anchor="middle" font-size="11" fill="#e2e8f0">P · Define standard</text><rect x="318" y="110" width="130" height="30" rx="8" fill="#162a4a" stroke="#4d88ff"/><text x="383" y="129" text-anchor="middle" font-size="11" fill="#e2e8f0">D · Deploy &amp; test</text><rect x="160" y="208" width="140" height="30" rx="8" fill="#162a4a" stroke="#f43f8e"/><text x="230" y="227" text-anchor="middle" font-size="11" fill="#e2e8f0">C · Measure usage</text><rect x="12" y="110" width="130" height="30" rx="8" fill="#162a4a" stroke="#facc15"/><text x="77" y="129" text-anchor="middle" font-size="11" fill="#e2e8f0">A · Standardize</text></svg>`
-    }
-  },
-  mvp: {
-    title: {
-      fr: { exec: 'Lancer un MVP — Validation par la valeur', sketch: 'Lancer un MVP — Planche narrative' },
-      en: { exec: 'Launching an MVP — Value Validation', sketch: 'Launching an MVP — Sketchnote' }
-    },
-    sketchnote: {
-      fr: 'assets/images/sketchnote-mvp-fr.webp',
-      en: 'assets/images/sketchnote-mvp-en.webp'
-    },
-    svg: {
-      fr: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gm1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><polygon points="230,52 365,192 95,192" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 6" opacity="0.2"/><path d="M 272 68 L 352 152" fill="none" stroke="#4d88ff" stroke-width="3.2" filter="url(#gm1)"/><path d="M 310 198 L 154 198" fill="none" stroke="#f43f8e" stroke-width="3.2" filter="url(#gm1)"/><path d="M 108 152 L 188 68" fill="none" stroke="#facc15" stroke-width="3.2" filter="url(#gm1)"/><circle cx="230" cy="144" r="36" fill="#13223d" stroke="#5ce1e6" stroke-width="1.5"/><text x="230" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">MVP</text><text x="230" y="155" text-anchor="middle" font-size="8.5" fill="#5ce1e6">LEAN</text><rect x="158" y="20" width="144" height="32" rx="8" fill="#162a4a" stroke="#4d88ff"/><text x="230" y="40" text-anchor="middle" font-size="11" fill="#e2e8f0">1. Build · Valeur cœur</text><rect x="304" y="168" width="140" height="32" rx="8" fill="#162a4a" stroke="#f43f8e"/><text x="374" y="188" text-anchor="middle" font-size="11" fill="#e2e8f0">2. Measure · Usage</text><rect x="16" y="168" width="140" height="32" rx="8" fill="#162a4a" stroke="#facc15"/><text x="86" y="188" text-anchor="middle" font-size="11" fill="#e2e8f0">3. Learn · Valider ROI</text></svg>`,
-      en: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gm2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><polygon points="230,52 365,192 95,192" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 6" opacity="0.2"/><path d="M 272 68 L 352 152" fill="none" stroke="#4d88ff" stroke-width="3.2" filter="url(#gm2)"/><path d="M 310 198 L 154 198" fill="none" stroke="#f43f8e" stroke-width="3.2" filter="url(#gm2)"/><path d="M 108 152 L 188 68" fill="none" stroke="#facc15" stroke-width="3.2" filter="url(#gm2)"/><circle cx="230" cy="144" r="36" fill="#13223d" stroke="#5ce1e6" stroke-width="1.5"/><text x="230" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">MVP</text><text x="230" y="155" text-anchor="middle" font-size="8.5" fill="#5ce1e6">LEAN</text><rect x="158" y="20" width="144" height="32" rx="8" fill="#162a4a" stroke="#4d88ff"/><text x="230" y="40" text-anchor="middle" font-size="11" fill="#e2e8f0">1. Build · Core value</text><rect x="304" y="168" width="140" height="32" rx="8" fill="#162a4a" stroke="#f43f8e"/><text x="374" y="188" text-anchor="middle" font-size="11" fill="#e2e8f0">2. Measure · Usage</text><rect x="16" y="168" width="140" height="32" rx="8" fill="#162a4a" stroke="#facc15"/><text x="86" y="188" text-anchor="middle" font-size="11" fill="#e2e8f0">3. Learn · Validate ROI</text></svg>`
-    }
-  },
-  bloat: {
-    title: {
-      fr: { exec: 'Recadrer un projet bloat — Élimination des gaspillages (Muda)', sketch: 'Recadrer un projet bloat — Planche narrative' },
-      en: { exec: 'Rescuing a bloated project — Waste Elimination (Muda)', sketch: 'Rescuing a bloated project — Sketchnote' }
-    },
-    sketchnote: {
-      fr: 'assets/images/sketchnote-bloat-fr.webp',
-      en: 'assets/images/sketchnote-bloat-en.webp'
-    },
-    svg: {
-      fr: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gb1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><polygon points="36,52 178,94 178,156 36,198" fill="#13223d" stroke="#f43f8e" stroke-width="1.8" filter="url(#gb1)"/><polygon points="190,94 310,108 310,142 190,156" fill="#13223d" stroke="#5ce1e6" stroke-width="2" filter="url(#gb1)"/><line x1="316" y1="125" x2="362" y2="125" stroke="#facc15" stroke-width="3.5" filter="url(#gb1)"/><circle cx="402" cy="125" r="30" fill="#13223d" stroke="#facc15" stroke-width="2" filter="url(#gb1)"/><text x="402" y="122" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">VALEUR</text><text x="402" y="135" text-anchor="middle" font-size="8.5" fill="#facc15">FLUX</text><rect x="24" y="210" width="152" height="24" rx="6" fill="#162a4a" stroke="#f43f8e"/><text x="100" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">1. Gaspillage (Muda)</text><rect x="184" y="210" width="132" height="24" rx="6" fill="#162a4a" stroke="#5ce1e6"/><text x="250" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">2. Réduire le WIP</text><rect x="330" y="210" width="114" height="24" rx="6" fill="#162a4a" stroke="#facc15"/><text x="387" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">3. Flux tendu</text></svg>`,
-      en: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><polygon points="36,52 178,94 178,156 36,198" fill="#13223d" stroke="#f43f8e" stroke-width="1.8" filter="url(#gb2)"/><polygon points="190,94 310,108 310,142 190,156" fill="#13223d" stroke="#5ce1e6" stroke-width="2" filter="url(#gb2)"/><line x1="316" y1="125" x2="362" y2="125" stroke="#facc15" stroke-width="3.5" filter="url(#gb2)"/><circle cx="402" cy="125" r="30" fill="#13223d" stroke="#facc15" stroke-width="2" filter="url(#gb2)"/><text x="402" y="122" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">VALUE</text><text x="402" y="135" text-anchor="middle" font-size="8.5" fill="#facc15">FLOW</text><rect x="24" y="210" width="152" height="24" rx="6" fill="#162a4a" stroke="#f43f8e"/><text x="100" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">1. Cut waste (Muda)</text><rect x="184" y="210" width="132" height="24" rx="6" fill="#162a4a" stroke="#5ce1e6"/><text x="250" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">2. Limit WIP</text><rect x="330" y="210" width="114" height="24" rx="6" fill="#162a4a" stroke="#facc15"/><text x="387" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">3. Smooth flow</text></svg>`
-    }
-  }
-};
+    const DELIVERABLES = {
+      change: {
+        title: {
+          fr: { exec: 'Conduite du changement & Adoption (PDCA)', sketch: 'Embarquer les humains — Planche narrative' },
+          en: { exec: 'Change Management & Adoption (PDCA)', sketch: 'Bringing people on board — Sketchnote' }
+        },
+        sketchnote: {
+          fr: 'assets/images/sketchnote-change-fr.webp',
+          en: 'assets/images/sketchnote-change-en.webp'
+        },
+        svg: {
+          fr: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gp1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><circle cx="230" cy="125" r="78" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 6" opacity="0.2"/><path d="M 230 47 A 78 78 0 0 1 308 125" fill="none" stroke="#5ce1e6" stroke-width="3.4" filter="url(#gp1)"/><path d="M 308 125 A 78 78 0 0 1 230 203" fill="none" stroke="#4d88ff" stroke-width="3.4" filter="url(#gp1)"/><path d="M 230 203 A 78 78 0 0 1 152 125" fill="none" stroke="#f43f8e" stroke-width="3.4" filter="url(#gp1)"/><path d="M 152 125 A 78 78 0 0 1 230 47" fill="none" stroke="#facc15" stroke-width="3.4" filter="url(#gp1)"/><circle cx="230" cy="125" r="40" fill="#13223d" stroke="#32bcc7" stroke-width="1.5"/><text x="230" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">KAIZEN</text><text x="230" y="136" text-anchor="middle" font-size="9" fill="#5ce1e6">ADOPTION</text><rect x="160" y="12" width="140" height="30" rx="8" fill="#162a4a" stroke="#5ce1e6"/><text x="230" y="31" text-anchor="middle" font-size="11" fill="#e2e8f0">P · Cadrer le standard</text><rect x="318" y="110" width="130" height="30" rx="8" fill="#162a4a" stroke="#4d88ff"/><text x="383" y="129" text-anchor="middle" font-size="11" fill="#e2e8f0">D · Déployer</text><rect x="160" y="208" width="140" height="30" rx="8" fill="#162a4a" stroke="#f43f8e"/><text x="230" y="227" text-anchor="middle" font-size="11" fill="#e2e8f0">C · Mesurer l'usage</text><rect x="12" y="110" width="130" height="30" rx="8" fill="#162a4a" stroke="#facc15"/><text x="77" y="129" text-anchor="middle" font-size="11" fill="#e2e8f0">A · Ancrer &amp; ajuster</text></svg>`,
+          en: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gp2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><circle cx="230" cy="125" r="78" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 6" opacity="0.2"/><path d="M 230 47 A 78 78 0 0 1 308 125" fill="none" stroke="#5ce1e6" stroke-width="3.4" filter="url(#gp2)"/><path d="M 308 125 A 78 78 0 0 1 230 203" fill="none" stroke="#4d88ff" stroke-width="3.4" filter="url(#gp2)"/><path d="M 230 203 A 78 78 0 0 1 152 125" fill="none" stroke="#f43f8e" stroke-width="3.4" filter="url(#gp2)"/><path d="M 152 125 A 78 78 0 0 1 230 47" fill="none" stroke="#facc15" stroke-width="3.4" filter="url(#gp2)"/><circle cx="230" cy="125" r="40" fill="#13223d" stroke="#32bcc7" stroke-width="1.5"/><text x="230" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">KAIZEN</text><text x="230" y="136" text-anchor="middle" font-size="9" fill="#5ce1e6">ADOPTION</text><rect x="160" y="12" width="140" height="30" rx="8" fill="#162a4a" stroke="#5ce1e6"/><text x="230" y="31" text-anchor="middle" font-size="11" fill="#e2e8f0">P · Define standard</text><rect x="318" y="110" width="130" height="30" rx="8" fill="#162a4a" stroke="#4d88ff"/><text x="383" y="129" text-anchor="middle" font-size="11" fill="#e2e8f0">D · Deploy &amp; test</text><rect x="160" y="208" width="140" height="30" rx="8" fill="#162a4a" stroke="#f43f8e"/><text x="230" y="227" text-anchor="middle" font-size="11" fill="#e2e8f0">C · Measure usage</text><rect x="12" y="110" width="130" height="30" rx="8" fill="#162a4a" stroke="#facc15"/><text x="77" y="129" text-anchor="middle" font-size="11" fill="#e2e8f0">A · Standardize</text></svg>`
+        }
+      },
+      mvp: {
+        title: {
+          fr: { exec: 'Lancer un MVP — Validation par la valeur', sketch: 'Lancer un MVP — Planche narrative' },
+          en: { exec: 'Launching an MVP — Value Validation', sketch: 'Launching an MVP — Sketchnote' }
+        },
+        sketchnote: {
+          fr: 'assets/images/sketchnote-mvp-fr.webp',
+          en: 'assets/images/sketchnote-mvp-en.webp'
+        },
+        svg: {
+          fr: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gm1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><polygon points="230,52 365,192 95,192" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 6" opacity="0.2"/><path d="M 272 68 L 352 152" fill="none" stroke="#4d88ff" stroke-width="3.2" filter="url(#gm1)"/><path d="M 310 198 L 154 198" fill="none" stroke="#f43f8e" stroke-width="3.2" filter="url(#gm1)"/><path d="M 108 152 L 188 68" fill="none" stroke="#facc15" stroke-width="3.2" filter="url(#gm1)"/><circle cx="230" cy="144" r="36" fill="#13223d" stroke="#5ce1e6" stroke-width="1.5"/><text x="230" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">MVP</text><text x="230" y="155" text-anchor="middle" font-size="8.5" fill="#5ce1e6">LEAN</text><rect x="158" y="20" width="144" height="32" rx="8" fill="#162a4a" stroke="#4d88ff"/><text x="230" y="40" text-anchor="middle" font-size="11" fill="#e2e8f0">1. Build · Valeur cœur</text><rect x="304" y="168" width="140" height="32" rx="8" fill="#162a4a" stroke="#f43f8e"/><text x="374" y="188" text-anchor="middle" font-size="11" fill="#e2e8f0">2. Measure · Usage</text><rect x="16" y="168" width="140" height="32" rx="8" fill="#162a4a" stroke="#facc15"/><text x="86" y="188" text-anchor="middle" font-size="11" fill="#e2e8f0">3. Learn · Valider ROI</text></svg>`,
+          en: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gm2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><polygon points="230,52 365,192 95,192" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 6" opacity="0.2"/><path d="M 272 68 L 352 152" fill="none" stroke="#4d88ff" stroke-width="3.2" filter="url(#gm2)"/><path d="M 310 198 L 154 198" fill="none" stroke="#f43f8e" stroke-width="3.2" filter="url(#gm2)"/><path d="M 108 152 L 188 68" fill="none" stroke="#facc15" stroke-width="3.2" filter="url(#gm2)"/><circle cx="230" cy="144" r="36" fill="#13223d" stroke="#5ce1e6" stroke-width="1.5"/><text x="230" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">MVP</text><text x="230" y="155" text-anchor="middle" font-size="8.5" fill="#5ce1e6">LEAN</text><rect x="158" y="20" width="144" height="32" rx="8" fill="#162a4a" stroke="#4d88ff"/><text x="230" y="40" text-anchor="middle" font-size="11" fill="#e2e8f0">1. Build · Core value</text><rect x="304" y="168" width="140" height="32" rx="8" fill="#162a4a" stroke="#f43f8e"/><text x="374" y="188" text-anchor="middle" font-size="11" fill="#e2e8f0">2. Measure · Usage</text><rect x="16" y="168" width="140" height="32" rx="8" fill="#162a4a" stroke="#facc15"/><text x="86" y="188" text-anchor="middle" font-size="11" fill="#e2e8f0">3. Learn · Validate ROI</text></svg>`
+        }
+      },
+      bloat: {
+        title: {
+          fr: { exec: 'Recadrer un projet qui dérive — Élimination des gaspillages (Muda)', sketch: 'Désengorger un projet — Planche narrative' },
+          en: { exec: 'Refocus a drifting project — Waste Elimination (Muda)', sketch: 'Unblock an overloaded project — Sketchnote' }
+        },
+        sketchnote: {
+          fr: 'assets/images/sketchnote-bloat-fr.webp',
+          en: 'assets/images/sketchnote-bloat-en.webp'
+        },
+        svg: {
+          fr: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gb1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><polygon points="36,52 178,94 178,156 36,198" fill="#13223d" stroke="#f43f8e" stroke-width="1.8" filter="url(#gb1)"/><polygon points="190,94 310,108 310,142 190,156" fill="#13223d" stroke="#5ce1e6" stroke-width="2" filter="url(#gb1)"/><line x1="316" y1="125" x2="362" y2="125" stroke="#facc15" stroke-width="3.5" filter="url(#gb1)"/><circle cx="402" cy="125" r="30" fill="#13223d" stroke="#facc15" stroke-width="2" filter="url(#gb1)"/><text x="402" y="122" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">VALEUR</text><text x="402" y="135" text-anchor="middle" font-size="8.5" fill="#facc15">FLUX</text><rect x="24" y="210" width="152" height="24" rx="6" fill="#162a4a" stroke="#f43f8e"/><text x="100" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">1. Gaspillage (Muda)</text><rect x="184" y="210" width="132" height="24" rx="6" fill="#162a4a" stroke="#5ce1e6"/><text x="250" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">2. Réduire le WIP</text><rect x="330" y="210" width="114" height="24" rx="6" fill="#162a4a" stroke="#facc15"/><text x="387" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">3. Flux tendu</text></svg>`,
+          en: `<svg viewBox="0 0 460 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"><defs><filter id="gb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="460" height="250" rx="16" fill="#0f172a"/><polygon points="36,52 178,94 178,156 36,198" fill="#13223d" stroke="#f43f8e" stroke-width="1.8" filter="url(#gb2)"/><polygon points="190,94 310,108 310,142 190,156" fill="#13223d" stroke="#5ce1e6" stroke-width="2" filter="url(#gb2)"/><line x1="316" y1="125" x2="362" y2="125" stroke="#facc15" stroke-width="3.5" filter="url(#gb2)"/><circle cx="402" cy="125" r="30" fill="#13223d" stroke="#facc15" stroke-width="2" filter="url(#gb2)"/><text x="402" y="122" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">VALUE</text><text x="402" y="135" text-anchor="middle" font-size="8.5" fill="#facc15">FLOW</text><rect x="24" y="210" width="152" height="24" rx="6" fill="#162a4a" stroke="#f43f8e"/><text x="100" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">1. Cut waste (Muda)</text><rect x="184" y="210" width="132" height="24" rx="6" fill="#162a4a" stroke="#5ce1e6"/><text x="250" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">2. Limit WIP</text><rect x="330" y="210" width="114" height="24" rx="6" fill="#162a4a" stroke="#facc15"/><text x="387" y="226" text-anchor="middle" font-size="10" fill="#e2e8f0">3. Smooth flow</text></svg>`
+        }
+      }
+    };
 
     const tabToDelivKey = { mvp: 'mvp', struct: 'bloat', adopt: 'change' };
     const challengeMeta = {
@@ -1582,7 +1732,6 @@ const DELIVERABLES = {
 
     // Initialize saved preferences
     setView(view);
-    applyLang();
   </script>
 </body>
 </html>

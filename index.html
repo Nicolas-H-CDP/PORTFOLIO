@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="only light" id="colorSchemeMeta" />
   <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#132238" id="themeColorMeta" />
-  <title>Nicolas Herssens — Product &amp; Project Leader (v7.0)</title>
+  <title>Nicolas Herssens — Product &amp; Project Leader (v7.1)</title>
   <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, renforcés par une spécialisation en gestion de projet Agile &amp; stratégique. De la stratégie produit à l'impact mesurable." />
 
   <!-- Custom NH SVG Favicon -->
@@ -15,11 +15,11 @@
   <!-- Open Graph / LinkedIn / Messaging Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://herssens.eu/" />
-  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.0)" />
+  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.1)" />
   <meta property="og:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Découvrez mes 3 plateformes phares en Vue Executive ou en Vue Sketchnote." />
   <meta property="og:image" content="https://herssens.eu/assets/images/logo-nh.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.0)" />
+  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.1)" />
   <meta name="twitter:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Vue Executive vs Vue Sketchnote." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -697,26 +697,36 @@
     }
     .modal-svg-wrap svg { width: 100%; height: auto; display: block; }
 
-    .modal-info { display: flex; flex-direction: column; gap: 10px; padding-right: 28px; }
+    .modal-info { display: flex; flex-direction: column; gap: 12px; padding-right: 44px; }
+    #modalTitle { padding-right: 40px; line-height: 1.25; }
     .wwhi-grid {
-      display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 4px 0;
+      display: none; flex-direction: column; gap: 0; margin: 4px 0;
+      border-left: 2px solid rgba(50, 188, 199, 0.45);
+      padding-left: 14px;
     }
-    .wwhi-grid.open { display: grid; }
+    .wwhi-grid.open { display: flex; }
     .wwhi-card {
-      background: rgba(19, 34, 56, 0.72); border: 1px solid rgba(50, 188, 199, 0.28);
-      border-radius: 10px; padding: 9px 11px; text-align: left;
+      background: transparent; border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0; padding: 8px 0; text-align: left;
+      display: flex; flex-direction: column; gap: 2px;
     }
+    .wwhi-card:last-child { border-bottom: none; }
     .wwhi-label {
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--teal); margin-bottom: 2px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--teal);
     }
-    .wwhi-text { font-size: 0.8rem; line-height: 1.35; color: var(--text); }
+    .wwhi-text { font-size: 0.88rem; line-height: 1.4; color: var(--text); }
+    html[data-view="sketchnote"] .wwhi-grid {
+      border-left: 3.5px solid var(--navy);
+      padding-left: 14px;
+    }
     html[data-view="sketchnote"] .wwhi-card {
-      background: #f8fcfd; border: 2px solid var(--ink); border-radius: 8px;
-      box-shadow: 3px 3px 0 var(--gray-stroke);
+      background: transparent; border: none; border-bottom: 1.5px dashed var(--gray-stroke);
+      border-radius: 0; box-shadow: none; padding: 8px 0;
     }
+    html[data-view="sketchnote"] .wwhi-card:last-child { border-bottom: none; }
     html[data-view="sketchnote"] .wwhi-label {
-      color: var(--navy); font-family: 'Comic Neue', 'Patrick Hand', cursive; font-size: 0.92rem; font-weight: 700;
+      color: var(--navy); font-family: 'Comic Neue', 'Patrick Hand', cursive; font-size: 0.96rem; font-weight: 700;
     }
     html[data-view="sketchnote"] .wwhi-text { color: #1A1A1A; }
     @media (max-width: 600px) {
@@ -1457,16 +1467,16 @@
       },
       elearning: {
         fr: [
-          { src: "assets/images/hms-academy-1.webp", fallback: "assets/images/hms-academy.webp", cap: "HMS Academy — Portail e-learning mondial" },
-          { src: "assets/images/hms-academy-2.webp", fallback: "assets/images/hms-academy.webp", cap: "Catalogue de formations IIoT" },
-          { src: "assets/images/hms-academy-3.webp", fallback: "assets/images/hms-academy.webp", cap: "Parcours guidés & vidéos" },
-          { src: "assets/images/hms-academy-4.webp", fallback: "assets/images/hms-academy.webp", cap: "Suivi & certification partenaire" }
+          { src: "assets/images/HMS-Academy-1.webp", fallback: "assets/images/hms-academy.webp", cap: "Portail HMS Academy & gammes (Anybus, Ewon, Ixxat, Intesis)" },
+          { src: "assets/images/HMS-Academy-2.webp", fallback: "assets/images/hms-academy.webp", cap: "Catalogue Anybus (Embedded, Gateways, Wireless, Diagnostics)" },
+          { src: "assets/images/HMS-Academy-3.webp", fallback: "assets/images/hms-academy.webp", cap: "Cours vidéo guidé — Intesis MAPS" },
+          { src: "assets/images/HMS-Academy-4.webp", fallback: "assets/images/hms-academy.webp", cap: "Solutions Ewon — Connectivité & supervision IIoT" }
         ],
         en: [
-          { src: "assets/images/hms-academy-1.webp", fallback: "assets/images/hms-academy.webp", cap: "HMS Academy — Global e-learning portal" },
-          { src: "assets/images/hms-academy-2.webp", fallback: "assets/images/hms-academy.webp", cap: "IIoT training catalog" },
-          { src: "assets/images/hms-academy-3.webp", fallback: "assets/images/hms-academy.webp", cap: "Guided paths & video labs" },
-          { src: "assets/images/hms-academy-4.webp", fallback: "assets/images/hms-academy.webp", cap: "Progress & partner certification" }
+          { src: "assets/images/HMS-Academy-1.webp", fallback: "assets/images/hms-academy.webp", cap: "HMS Academy portal & brands (Anybus, Ewon, Ixxat, Intesis)" },
+          { src: "assets/images/HMS-Academy-2.webp", fallback: "assets/images/hms-academy.webp", cap: "Anybus catalog (Embedded, Gateways, Wireless, Diagnostics)" },
+          { src: "assets/images/HMS-Academy-3.webp", fallback: "assets/images/hms-academy.webp", cap: "Guided video course — Intesis MAPS" },
+          { src: "assets/images/HMS-Academy-4.webp", fallback: "assets/images/hms-academy.webp", cap: "Ewon solutions — IIoT connectivity & monitoring" }
         ]
       },
       saas: {
@@ -1489,88 +1499,88 @@
       fr: {
         compass: {
           exec: {
-            what: "Plateforme web responsive de révision pour la promotion Chef de projet.",
-            why: "Structurer l'appropriation des concepts clés de gouvernance, risques et Agile/Scrum.",
-            how: "Conception et déploiement complet intégrant quiz, flashcards, lexique contextuel et sketchnotes.",
-            impact: "50+ modules, 400+ flashcards et 200+ questions de quiz déployés en ligne pour toute la promotion."
+            what: "Plateforme web de révision pour la promotion CDP",
+            why: "Structurer la maîtrise de la gouvernance et de l'Agile",
+            how: "Quiz, flashcards, lexique et sketchnotes intégrés",
+            impact: "50+ modules · 400+ flashcards · 200+ quiz live"
           },
           sketch: {
-            what: "Un compagnon d'apprentissage visuel et interactif.",
-            why: "Transformer un programme dense en repères clairs et mémorisables.",
-            how: "Parcours modulaires combinant quiz rapides, flashcards, lexique contextuel et sketchnotes.",
-            impact: "Une boîte à outils complète (50+ modules, 400+ flashcards, 200+ quiz) prête à l'emploi pour réviser à son rythme."
+            what: "Un compagnon d'apprentissage visuel et interactif",
+            why: "Transformer un programme dense en repères clairs",
+            how: "Quiz rapides, flashcards, lexique et sketchnotes",
+            impact: "50+ modules · 400+ flashcards · 200+ quiz prêts à l'emploi"
           }
         },
         elearning: {
           exec: {
-            what: "Plateforme e-learning internationale pour l'écosystème IIoT HMS Networks.",
-            why: "Accélérer l'autonomie des partenaires et clients à l'échelle mondiale.",
-            how: "Refonte UX centrée utilisateur et déploiement d'un curriculum digital évolutif.",
-            impact: "11 000+ utilisateurs dans 156 pays, 27 000+ vues/an, +25 % de complétion et -25 % de temps d'onboarding partenaire."
+            what: "Plateforme e-learning mondiale pour l'écosystème IIoT HMS",
+            why: "Accélérer l'autonomie des partenaires à l'international",
+            how: "Refonte UX et curriculum digital évolutif",
+            impact: "11 000+ apprenants · 156 pays · +25 % complétion · -25 % onboarding"
           },
           sketch: {
-            what: "Un hub d'apprentissage global toujours en production.",
-            why: "Rendre des technologies IIoT complexes accessibles partout dans le monde.",
-            how: "Parcours simplifiés, refonte UX et contenus vidéo structurés.",
-            impact: "11 000+ apprenants dans 156 pays et un onboarding partenaire raccourci d'un quart."
+            what: "Un hub d'apprentissage global toujours en production",
+            why: "Rendre des technologies IIoT complexes accessibles partout",
+            how: "Parcours simplifiés et contenus vidéo structurés",
+            impact: "11 000+ apprenants · 156 pays · onboarding raccourci de 25 %"
           }
         },
         saas: {
           exec: {
-            what: "Plateforme SaaS/HaaS API-first issue du pivot cloud d'une offre industrielle mature.",
-            why: "Ouvrir un nouveau levier de revenus récurrents sur les lignes Edge & Cloud.",
-            how: "Roadmap unifiée par matrice valeur/effort, arbitrages MVP et GTM piloté par la donnée.",
-            impact: "MVP accéléré de 20 %, 30+ essais entreprise en 6 mois et objectif de +15 % de croissance ARR."
+            what: "Plateforme SaaS/HaaS API-first issue d'un pivot cloud",
+            why: "Ouvrir des revenus récurrents sur les lignes Edge & Cloud",
+            how: "Priorisation valeur/effort, MVP lean et GTM data-driven",
+            impact: "-20 % TTM MVP · 30+ essais entreprise · objectif +15 % ARR"
           },
           sketch: {
-            what: "Le passage d'un produit industriel historique vers le cloud.",
-            why: "Aligner les équipes produit, tech et métier sur une vision SaaS commune.",
-            how: "Priorisation valeur/effort, recentrage sur l'essentiel du MVP et lancement Edge & Cloud.",
-            impact: "Un MVP livré 20 % plus vite et déjà testé par 30+ entreprises en 6 mois."
+            what: "Le passage d'un produit industriel historique vers le cloud",
+            why: "Aligner produit, tech et métier sur une vision SaaS commune",
+            how: "Recentrer le MVP et livrer par incréments rapides",
+            impact: "MVP livré 20 % plus vite · 30+ entreprises en test"
           }
         }
       },
       en: {
         compass: {
           exec: {
-            what: "Responsive web revision platform for the Project Management cohort.",
-            why: "Structure mastery of Agile/Scrum, governance, and risk management.",
-            how: "End-to-end delivery combining quizzes, flashcards, a contextual glossary, and sketchnotes.",
-            impact: "50+ modules, 400+ flashcards, and 200+ quiz questions shipped live for the full cohort."
+            what: "Responsive revision web app for the PM cohort",
+            why: "Structure mastery of governance and Agile/Scrum",
+            how: "Quizzes, flashcards, glossary, and sketchnotes",
+            impact: "50+ modules · 400+ flashcards · 200+ live quizzes"
           },
           sketch: {
-            what: "A visual, interactive learning companion.",
-            why: "Turn dense project theory into clear, memorable takeaways.",
-            how: "Modular paths combining bite-sized quizzes, flashcards, contextual glossary, and sketchnotes.",
-            impact: "A complete toolkit (50+ modules, 400+ flashcards, 200+ quiz questions) ready to learn and review at your own pace."
+            what: "A visual, interactive learning companion",
+            why: "Turn dense theory into clear, memorable takeaways",
+            how: "Quick quizzes, flashcards, glossary, and sketchnotes",
+            impact: "50+ modules · 400+ flashcards · 200+ quizzes ready to use"
           }
         },
         elearning: {
           exec: {
-            what: "Global e-learning platform for the HMS Networks IIoT ecosystem.",
-            why: "Accelerate partner and customer enablement worldwide.",
-            how: "User-centric UX redesign and scalable digital curriculum rollout.",
-            impact: "11,000+ users across 156 countries, 27,000+ annual views, +25% completion rate, and -25% partner onboarding time."
+            what: "Global e-learning platform for the HMS IIoT ecosystem",
+            why: "Scale partner enablement worldwide",
+            how: "UX redesign and scalable digital curriculum",
+            impact: "11,000+ users · 156 countries · +25% completion · -25% onboarding"
           },
           sketch: {
-            what: "A global learning hub still running in production.",
-            why: "Make complex IIoT technologies intuitive across the globe.",
-            how: "Redesigned user journeys and structured video learning paths.",
-            impact: "11,000+ learners in 156 countries with 25% faster partner onboarding."
+            what: "A global learning hub running in production",
+            why: "Make complex IIoT intuitive across the globe",
+            how: "Simplified journeys and structured video courses",
+            impact: "11,000+ learners · 156 countries · 25% faster onboarding"
           }
         },
         saas: {
           exec: {
-            what: "API-first SaaS/HaaS platform born from the cloud pivot of a mature industrial offering.",
-            why: "Unlock a scalable recurring revenue stream across Edge & Cloud lines.",
-            how: "Value/effort roadmap alignment, strategic MVP trade-offs, and data-driven GTM.",
-            impact: "20% faster MVP launch, 30+ enterprise trials in 6 months, targeting 15% ARR growth."
+            what: "API-first SaaS/HaaS platform from a cloud pivot",
+            why: "Unlock recurring revenue across Edge & Cloud",
+            how: "Value/effort roadmap, lean MVP, and data-driven GTM",
+            impact: "20% faster MVP · 30+ enterprise trials · +15% ARR target"
           },
           sketch: {
-            what: "Turning a mature industrial product into a modern cloud platform.",
-            why: "Align product, engineering, and business teams around one shared SaaS vision.",
-            how: "Value/effort prioritization, lean MVP scoping, and coordinated Edge & Cloud launch.",
-            impact: "MVP shipped 20% faster, with 30+ enterprise trials in the first 6 months."
+            what: "Turning a legacy industrial product into cloud SaaS",
+            why: "Align product, tech, and business around one vision",
+            how: "Sharp MVP scoping and iterative Edge & Cloud delivery",
+            impact: "MVP shipped 20% faster · 30+ enterprise trials"
           }
         }
       }
@@ -1656,7 +1666,7 @@
           [labels[3], w.impact]
         ].map(item => `<div class="wwhi-card"><div class="wwhi-label">${item[0]}</div><div class="wwhi-text">${item[1]}</div></div>`).join("");
         mWwhi.classList.add("open");
-        document.getElementById("modalMeta").textContent = m.m;
+        document.getElementById("modalMeta").textContent = "";
         const actions = document.getElementById("modalActions");
         actions.innerHTML = m.cta
           ? `<a class="modal-btn" href="${m.cta.href}" target="_blank" rel="noopener">${m.cta.label}</a>`

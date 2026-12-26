@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="only light" id="colorSchemeMeta" />
   <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#132238" id="themeColorMeta" />
-  <title>Nicolas Herssens — Product &amp; Project Leader (v7.6)</title>
+  <title>Nicolas Herssens — Product &amp; Project Leader (v7.7)</title>
   <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, renforcés par une spécialisation en gestion de projet Agile &amp; stratégique. De la stratégie produit à l'impact mesurable." />
 
   <!-- Custom NH SVG Favicon -->
@@ -15,11 +15,11 @@
   <!-- Open Graph / LinkedIn / Messaging Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://herssens.eu/" />
-  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.6)" />
+  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.7)" />
   <meta property="og:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Découvrez mes 3 plateformes phares en Vue Executive ou en Vue Sketchnote." />
   <meta property="og:image" content="https://herssens.eu/assets/images/logo-nh.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.6)" />
+  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.7)" />
   <meta name="twitter:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Vue Executive vs Vue Sketchnote." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -502,9 +502,53 @@
       background: var(--teal);
       box-shadow: 0 0 0 4px rgba(50, 188, 199, 0.18);
     }
+    .tl-dot--spec {
+      background: transparent;
+      border: 2.5px solid var(--teal);
+      box-shadow: 0 0 0 4px rgba(50, 188, 199, 0.12);
+    }
     html[data-view="sketchnote"] .tl-dot {
       width: 13px; height: 13px; background: var(--navy);
       border: 2px solid var(--ink); box-shadow: none;
+    }
+    html[data-view="sketchnote"] .tl-dot--spec {
+      background: #ffffff;
+      border: 2.5px solid var(--navy);
+    }
+    .tl-item--spec {
+      border-style: dashed !important;
+      border-color: rgba(50, 188, 199, 0.5) !important;
+    }
+    html[data-view="sketchnote"] .tl-item--spec {
+      border-style: dashed !important;
+      border-color: var(--ink) !important;
+    }
+    .tl-spec-tag {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 8px;
+      color: var(--teal);
+      border: 1px dashed rgba(50, 188, 199, 0.6);
+      background: rgba(50, 188, 199, 0.08);
+    }
+    html[data-view="sketchnote"] .tl-spec-tag {
+      color: var(--navy);
+      background: #e6f7f9;
+      border: 2px dashed var(--ink);
+      font-family: 'Comic Neue', 'Patrick Hand', cursive;
+      font-size: 0.82rem; letter-spacing: 0.02em;
+      transform: rotate(-1.5deg);
+    }
+    @media (max-width: 768px) {
+      .tl-item--spec::before {
+        background: var(--bg) !important;
+        border: 2.5px solid var(--teal) !important;
+      }
+      html[data-view="sketchnote"] .tl-item--spec::before {
+        background: #ffffff !important;
+        border: 2.5px solid var(--navy) !important;
+      }
     }
     .tl-seg {
       flex: 1; display: flex; align-items: center; height: 12px; margin: 0 6px;
@@ -1044,7 +1088,7 @@
           <div class="tl-seg"><span class="tl-seg-line"></span><span class="tl-seg-chev"></span></div>
           <span class="tl-dot"></span>
           <div class="tl-seg"><span class="tl-seg-line"></span><span class="tl-seg-chev"></span></div>
-          <span class="tl-dot"></span>
+          <span class="tl-dot tl-dot--spec"></span>
         </div>
         <svg class="tl-rail-svg" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true">
           <line class="rail-dash" x1="166" y1="14" x2="482" y2="14" />
@@ -1074,11 +1118,12 @@
           <div class="tl-org">HMS Networks / Ewon (2014–2025)</div>
           <p class="kpi-lbl" data-i18n="tl2Desc">20 000+ clients dans 156 pays, déploiement de HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et pilotage du pivot SaaS/HaaS Ewon Cloud.</p>
         </div>
-        <div class="card tl-item has-spot">
+        <div class="card tl-item tl-item--spec has-spot">
           <img class="spot-illu" src="assets/images/spot-agile-pivot.webp" alt="Agile Pivot" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
           <svg class="svg-illu" viewBox="0 0 64 64" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44 L32 18 L50 44" fill="#32bcc7" fill-opacity="0.25"/><path d="M24 34h16" stroke="#204273" stroke-width="4"/></svg>
           <span class="tl-period" data-i18n="tl3Period">Agile Pivot • 2026–2027</span>
-          <h3 data-i18n="tl3Role">Chef de projet Agile &amp; Stratégique</h3>
+          <span class="tl-spec-tag" data-i18n="tl3Tag">Spécialisation</span>
+          <h3 data-i18n="tl3Role">Spécialisation Agile &amp; Gouvernance</h3>
           <div class="tl-org" data-i18n="tl3Org">Spécialisation &amp; EdTech</div>
           <p class="kpi-lbl" data-i18n="tl3Desc">Gouvernance, gestion des risques, facilitation visuelle et conception de la plateforme COMPASS CDP.</p>
         </div>
@@ -1222,7 +1267,7 @@
           sketchnote: "Rendre la complexité lisible. Livrer ce qui compte."
         },
         heroDesc: {
-          executive: "Product & Project Leader (11+ ans B2B SaaS & IIoT). Je pilote roadmaps, arbitrages MVP et exécution Agile pour livrer des plateformes adoptées et rentables.",
+          executive: "Product & Project Leader (11+ ans B2B SaaS & IIoT). Je pilote vos roadmaps, arbitrages MVP et exécution Agile pour livrer des plateformes adoptées et rentables.",
           sketchnote: "Ce qui me motive, c'est l'humain derrière la technique : aligner les équipes, lever les zones d'ombre — parfois par le croquis — pour que nos produits soient vraiment adoptés."
         },
         ctaProjects: "Voir mes 3 plateformes",
@@ -1261,7 +1306,8 @@
           sketchnote: "Rendre l'IIoT accessible dans 156 pays (20 000+ clients), bâtir HMS Academy (11 000+ utilisateurs, 27 000+ vues/an) et orchestrer le passage au cloud avec Ewon Cloud."
         },
         tl3Period: "Agile Pivot • 2026–2027",
-        tl3Role: { executive: "Chef de projet Agile & Stratégique", sketchnote: "La synthèse visuelle & Agile" },
+        tl3Tag: "Spécialisation",
+        tl3Role: { executive: "Spécialisation Agile & Gouvernance", sketchnote: "La synthèse visuelle & Agile" },
         tl3Org: "Spécialisation & EdTech",
         tl3Desc: {
           executive: "Gouvernance, gestion des risques, facilitation visuelle et conception de la plateforme COMPASS CDP.",
@@ -1358,7 +1404,7 @@
           sketchnote: "Making complexity clear. Shipping what matters."
         },
         heroDesc: {
-          executive: "Product & Project Leader (11+ years B2B SaaS & IIoT). I drive roadmaps, MVP trade-offs, and Agile execution to ship adopted, revenue-ready platforms.",
+          executive: "Product & Project Leader (11+ years B2B SaaS & IIoT). I drive your roadmaps, MVP trade-offs, and Agile execution to ship adopted, revenue-ready platforms.",
           sketchnote: "What drives me is the human side of tech: aligning teams, clearing ambiguity — sketches included when useful — so our products actually get adopted."
         },
         ctaProjects: "Explore 3 platforms",
@@ -1397,7 +1443,8 @@
           sketchnote: "Making IIoT intuitive across 156 countries (20,000+ customers), scaling HMS Academy (11,000+ users, 27,000+ annual views), and leading the Ewon Cloud SaaS pivot."
         },
         tl3Period: "Agile Pivot • 2026–2027",
-        tl3Role: { executive: "Agile & Strategic Project Manager", sketchnote: "Agile & Visual synthesis" },
+        tl3Tag: "Specialization",
+        tl3Role: { executive: "Agile & Governance Specialization", sketchnote: "Agile & Visual synthesis" },
         tl3Org: "Specialization & EdTech",
         tl3Desc: {
           executive: "Governance, risk management, visual facilitation, and end-to-end delivery of COMPASS CDP.",

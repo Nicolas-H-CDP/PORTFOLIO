@@ -869,6 +869,55 @@
       .view-btn { padding: 6px 12px; font-size: 0.78rem; }
       section { scroll-margin-top: 108px; }
     }
+
+    /* === PATCH v7.4 — Verrou surface claire Sketchnote (Firefox iOS / Night Mode) === */
+    html[data-view="sketchnote"],
+    html[data-view="sketchnote"] body,
+    html[data-view="sketchnote"] main,
+    html[data-view="sketchnote"] section,
+    html[data-view="sketchnote"] footer {
+      background-color: #ffffff !important;
+      background-image: radial-gradient(#d5dae0 1.2px, transparent 1.2px) !important;
+      background-size: 22px 22px !important;
+      mix-blend-mode: normal !important;
+      filter: none !important;
+      -webkit-filter: none !important;
+    }
+
+    html[data-view="sketchnote"] header,
+    html[data-view="sketchnote"] .header-sub,
+    html[data-view="sketchnote"] .bottom-nav,
+    html[data-view="sketchnote"] .card,
+    html[data-view="sketchnote"] .modal,
+    html[data-view="sketchnote"] .view-switcher,
+    html[data-view="sketchnote"] .cta-secondary,
+    html[data-view="sketchnote"] .btn-pill {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      mix-blend-mode: normal !important;
+      filter: none !important;
+      -webkit-filter: none !important;
+    }
+
+    html[data-view="sketchnote"] header,
+    html[data-view="sketchnote"] .bottom-nav {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+    }
+
+    html[data-view="sketchnote"] .header-sub {
+      background: #f8faf8 !important;
+      background-color: #f8faf8 !important;
+    }
+
+    html[data-view="sketchnote"] .card,
+    html[data-view="sketchnote"] .modal,
+    html[data-view="sketchnote"] .view-switcher,
+    html[data-view="sketchnote"] .cta-secondary,
+    html[data-view="sketchnote"] .btn-pill {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+    }
   </style>
 </head>
 <body>

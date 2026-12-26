@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="only light" id="colorSchemeMeta" />
   <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#132238" id="themeColorMeta" />
-  <title>Nicolas Herssens — Product &amp; Project Leader (v7.11)</title>
+  <title>Nicolas Herssens — Product &amp; Project Leader (v7.12)</title>
   <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, renforcés par une spécialisation en gestion de projet Agile &amp; stratégique. De la stratégie produit à l'impact mesurable." />
 
   <!-- Custom NH SVG Favicon -->
@@ -15,11 +15,11 @@
   <!-- Open Graph / LinkedIn / Messaging Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://herssens.eu/" />
-  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.11)" />
+  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.12)" />
   <meta property="og:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Découvrez mes 3 plateformes phares en Vue Executive ou en Vue Sketchnote." />
   <meta property="og:image" content="https://herssens.eu/assets/images/logo-nh.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.11)" />
+  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.12)" />
   <meta name="twitter:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Vue Executive vs Vue Sketchnote." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,23 +102,27 @@
       color-scheme: light only !important;
     }
 
-    /* === PATCH v7.11 — Mode sombre Sketchnote assumé (fallback Night Mode mobile) === */
+    /* === PATCH v7.12 — Mode sombre Sketchnote épuré (ardoise profonde #0d1624 + encre claire/cyan) === */
     html[data-view="sketchnote"].sketch-dark,
     html[data-view="sketchnote"].sketch-dark body {
       color-scheme: dark !important;
-      background-color: #0f1b2d !important;
-      background-image: radial-gradient(rgba(182, 199, 220, 0.22) 1.2px, transparent 1.2px) !important;
+      background-color: #0d1624 !important;
+      background-image: radial-gradient(rgba(124, 232, 240, 0.16) 1.1px, transparent 1.1px) !important;
       background-size: 22px 22px !important;
-      color: #eef4fa !important;
+      color: #f1f6fc !important;
     }
     html[data-view="sketchnote"].sketch-dark header,
     html[data-view="sketchnote"].sketch-dark .header-sub,
     html[data-view="sketchnote"].sketch-dark .bottom-nav,
     html[data-view="sketchnote"].sketch-dark footer {
-      background: #0f1b2d !important;
-      background-color: #0f1b2d !important;
-      color: #eef4fa !important;
-      border-color: #32bcc7 !important;
+      background: #0d1624 !important;
+      background-color: #0d1624 !important;
+      color: #f1f6fc !important;
+      border-color: rgba(50, 188, 199, 0.45) !important;
+      background-image: none !important;
+    }
+    html[data-view="sketchnote"].sketch-dark .header-sub {
+      border-top: 1.5px dashed rgba(50, 188, 199, 0.4) !important;
     }
     html[data-view="sketchnote"].sketch-dark .card,
     html[data-view="sketchnote"].sketch-dark .modal,
@@ -126,12 +130,23 @@
     html[data-view="sketchnote"].sketch-dark .tab-btn:not(.active),
     html[data-view="sketchnote"].sketch-dark .btn-pill,
     html[data-view="sketchnote"].sketch-dark .cta-secondary,
-    html[data-view="sketchnote"].sketch-dark .wwhi-card {
-      background: #172840 !important;
-      background-color: #172840 !important;
-      color: #eef4fa !important;
-      border-color: #7ce8f0 !important;
-      box-shadow: 5px 5px 0 rgba(6, 15, 29, 0.85) !important;
+    html[data-view="sketchnote"].sketch-dark .wwhi-card,
+    html[data-view="sketchnote"].sketch-dark .hero-badge,
+    html[data-view="sketchnote"].sketch-dark .status-badge,
+    html[data-view="sketchnote"].sketch-dark .lang-toggle {
+      background: #132238 !important;
+      background-color: #132238 !important;
+      color: #f1f6fc !important;
+      border: 1.5px solid rgba(50, 188, 199, 0.65) !important;
+      box-shadow: 3px 3px 0 #060d18 !important;
+    }
+    html[data-view="sketchnote"].sketch-dark .view-btn {
+      color: #c7d6e8 !important;
+    }
+    html[data-view="sketchnote"].sketch-dark .view-btn.active {
+      background: var(--teal) !important;
+      color: #062229 !important;
+      border: 1.5px solid #060d18 !important;
     }
     html[data-view="sketchnote"].sketch-dark h1,
     html[data-view="sketchnote"].sketch-dark h2,
@@ -147,8 +162,18 @@
     html[data-view="sketchnote"].sketch-dark .hero h1 {
       background: var(--teal) !important;
       color: #062229 !important;
-      border-color: #eef4fa !important;
-      box-shadow: 5px 5px 0 rgba(6, 15, 29, 0.9) !important;
+      border: 2.5px solid #f1f6fc !important;
+      box-shadow: 4px 4px 0 #060d18 !important;
+      -webkit-text-stroke: 0 !important;
+    }
+    html[data-view="sketchnote"].sketch-dark .cta-primary {
+      background: var(--teal) !important;
+      color: #062229 !important;
+      border: 2px solid #f1f6fc !important;
+      box-shadow: 3px 3px 0 #060d18 !important;
+    }
+    html[data-view="sketchnote"].sketch-dark .kpi-val {
+      color: #7ce8f0 !important;
     }
     html[data-view="sketchnote"].sketch-dark .kpi-lbl,
     html[data-view="sketchnote"].sketch-dark .sec-sub,
@@ -160,7 +185,7 @@
     html[data-view="sketchnote"].sketch-dark .bottom-nav a.active {
       background: var(--teal) !important;
       color: #062229 !important;
-      border-color: #eef4fa !important;
+      border: 1.5px solid #f1f6fc !important;
     }
 
     /* === BULLETPROOF SKETCHNOTE LIGHT-MODE LOCK (ALL BROWSERS / FIREFOX MOBILE) === */
@@ -1009,15 +1034,19 @@
     html[data-view="sketchnote"].sketch-dark,
     html[data-view="sketchnote"].sketch-dark body,
     html[data-view="sketchnote"].sketch-dark main,
-    html[data-view="sketchnote"].sketch-dark section,
-    html[data-view="sketchnote"].sketch-dark footer,
+    html[data-view="sketchnote"].sketch-dark section {
+      background-color: #0d1624 !important;
+      background-image: radial-gradient(rgba(124, 232, 240, 0.16) 1.1px, transparent 1.1px) !important;
+      background-size: 22px 22px !important;
+      color: #f1f6fc !important;
+    }
     html[data-view="sketchnote"].sketch-dark header,
     html[data-view="sketchnote"].sketch-dark .header-sub,
+    html[data-view="sketchnote"].sketch-dark footer,
     html[data-view="sketchnote"].sketch-dark .bottom-nav {
-      background-color: #0f1b2d !important;
-      background-image: radial-gradient(rgba(182, 199, 220, 0.22) 1.2px, transparent 1.2px) !important;
-      background-size: 22px 22px !important;
-      color: #eef4fa !important;
+      background-color: #0d1624 !important;
+      background-image: none !important;
+      color: #f1f6fc !important;
     }
   </style>
 </head>
@@ -1637,8 +1666,8 @@
         const isMobileFx = /Firefox/i.test(navigator.userAgent) && /(iPhone|iPad|iPod|Android)/i.test(navigator.userAgent);
         const useSketchDark = prefersDark && isMobileFx;
         document.documentElement.classList.toggle("sketch-dark", useSketchDark);
-        const bgHex = useSketchDark ? "#0f1b2d" : "#ffffff";
-        const fgHex = useSketchDark ? "#eef4fa" : "#1A1A1A";
+        const bgHex = useSketchDark ? "#0d1624" : "#ffffff";
+        const fgHex = useSketchDark ? "#f1f6fc" : "#1A1A1A";
         document.documentElement.style.setProperty("background-color", bgHex, "important");
         document.documentElement.style.setProperty("color", fgHex, "important");
         document.body.style.setProperty("background-color", bgHex, "important");

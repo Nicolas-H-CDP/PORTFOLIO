@@ -17,14 +17,14 @@
   <meta property="og:url" content="https://herssens.eu/" />
   <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader" />
   <meta property="og:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Découvrez mes 3 plateformes phares en Vue Executive ou en Vue Sketchnote." />
-  <meta property="og:image" content="[suspicious link removed]" />
+  <meta property="og:image" content="https://herssens.eu/assets/images/logo-nh.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader" />
   <meta name="twitter:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Vue Executive vs Vue Sketchnote." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="[suspicious link removed]" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #204273;
@@ -217,7 +217,7 @@
       width: 44px; height: 44px; border-radius: 8px;
       background: var(--teal); color: var(--ink);
       border: 2.5px solid var(--ink);
-      font-family: 'Patrick Hand', cursive; font-size: 1.35rem; font-weight: 800;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive; font-size: 1.35rem; font-weight: 700;
       transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--gray-stroke);
       flex-shrink: 0;
     }
@@ -344,11 +344,15 @@
       font-weight: 600; padding: 12px 22px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px;
     }
 
-    /* Neuland Brut Typography & Accents */
+    /* Neuland Brut Typography & Accents — Comic Neue 700 pour tous les titres sketchnote */
     html[data-view="sketchnote"] h1,
     html[data-view="sketchnote"] h2,
-    html[data-view="sketchnote"] h3 {
-      font-family: 'Patrick Hand', cursive;
+    html[data-view="sketchnote"] h3,
+    html[data-view="sketchnote"] .sec-title,
+    html[data-view="sketchnote"] .card h3,
+    html[data-view="sketchnote"] #modalTitle {
+      font-family: 'Comic Neue', 'Patrick Hand', cursive !important;
+      font-weight: 700;
       letter-spacing: 0.01em;
     }
     html[data-view="sketchnote"] .hero h1 {
@@ -358,6 +362,7 @@
       padding: 10px 24px;
       box-shadow: 6px 6px 0 var(--gray-stroke);
       transform: rotate(-1deg);
+      -webkit-text-stroke: 0.5px var(--ink);
     }
     html[data-view="sketchnote"] .cta-primary {
       background: var(--navy); color: #ffffff; border: 2.5px solid var(--ink);
@@ -386,7 +391,6 @@
       background: #ffffff;
     }
     html[data-view="sketchnote"] .kpi-val { color: var(--ink); }
-    /* Harmonized centered layout across BOTH Executive & Sketchnote views */
     .card { text-align: center; display: flex; flex-direction: column; align-items: center; }
     .svg-illu {
       display: block; margin: 0 auto 12px;
@@ -394,7 +398,6 @@
       opacity: 0.9;
       transition: all .25s ease;
     }
-    /* Minimalist monoline teal aesthetic in Executive mode */
     html[data-view="executive"] .svg-illu {
       stroke: var(--teal) !important;
       stroke-width: 2 !important;
@@ -405,7 +408,6 @@
       stroke: var(--teal) !important;
       stroke-width: 2 !important;
     }
-    /* Full-width Bento WebP thumbnails shown only in Sketchnote mode */
     .spot-illu {
       display: none;
       width: 100%;
@@ -418,7 +420,6 @@
     }
     html[data-view="sketchnote"] .spot-illu { display: block; }
     html[data-view="sketchnote"] .has-spot .svg-illu { display: none !important; }
-    /* Bold hand-drawn Neuland Brut aesthetic in Sketchnote mode */
     html[data-view="sketchnote"] .svg-illu {
       width: 72px; height: 72px;
       opacity: 1;
@@ -440,7 +441,6 @@
 
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 
-    /* Challenge step cards: A / B / C badge in top-right corner */
     .step-card { position: relative; }
     .step-badge {
       position: absolute; top: 14px; right: 14px;
@@ -451,7 +451,6 @@
       border: 1px solid rgba(50, 188, 199, 0.35);
       z-index: 2;
     }
-    /* Sketchnote: tilted mini post-it note with subtle tape accent */
     html[data-view="sketchnote"] .step-badge {
       top: -10px; right: 12px;
       min-width: 34px; height: 34px;
@@ -459,8 +458,8 @@
       background: #e6f7f9;
       color: var(--navy);
       border: 2px solid var(--ink);
-      font-family: 'Patrick Hand', cursive;
-      font-size: 1.05rem; font-weight: 800;
+      font-family: 'Comic Neue', 'Patrick Hand', cursive;
+      font-size: 1.05rem; font-weight: 700;
       transform: rotate(3deg);
       box-shadow: 3px 3px 0 var(--gray-stroke);
     }
@@ -608,7 +607,6 @@
     }
     .modal-svg-wrap svg { width: 100%; height: auto; display: block; }
 
-    /* Compact zero-scroll carousel inside platform modal */
     .modal-carousel { display: none; position: relative; margin-bottom: 12px; }
     .modal-carousel.open { display: block; }
     .carousel-bar {
@@ -652,7 +650,7 @@
       box-shadow: 3px 3px 0 var(--gray-stroke);
     }
     html[data-view="sketchnote"] .wwhi-label {
-      color: var(--navy); font-family: 'Patrick Hand', cursive; font-size: 0.88rem; letter-spacing: 0.02em;
+      color: var(--navy); font-family: 'Comic Neue', 'Patrick Hand', cursive; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.02em;
     }
     html[data-view="sketchnote"] .wwhi-text { color: #1A1A1A; }
     @media (max-width: 600px) {
@@ -688,7 +686,6 @@
     .copy-email-btn:hover { border-color: var(--teal); color: var(--teal); }
     html[data-view="sketchnote"] .copy-email-btn { border: 2px solid var(--ink); color: var(--ink); background: var(--teal); }
 
-    /* Toast Notification */
     .toast {
       position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(16px);
       background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
@@ -701,7 +698,6 @@
       box-shadow: 4px 4px 0 var(--gray-stroke);
     }
 
-    /* Mobile Thumb Bottom Navigation — 4 Sections + Active Scroll Indicator */
     .bottom-nav {
       display: none;
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
@@ -950,7 +946,7 @@
       <div class="footer-links">
         <a href="mailto:nicolas@herssens.eu">Email</a>
         <button class="copy-email-btn" id="copyEmailBtn" type="button" data-i18n="copyEmail">Copier l'email</button>
-        <a href="[suspicious link removed]" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/nicolas-herssens/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://nicolas-h-cdp.github.io/RCDPLLV/" target="_blank" rel="noopener">COMPASS CDP</a>
       </div>
       <p>© 2026 Nicolas Herssens — Le Rœulx, Belgique</p>
@@ -959,7 +955,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite">Copié !</div>
 
-  <!-- Mobile Bottom Thumb Navigation (4 sections + active scroll highlight) -->
   <nav class="bottom-nav" aria-label="Navigation mobile">
     <a href="#top" data-nav="top" class="active">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
@@ -1289,7 +1284,6 @@
       }
     };
 
-    // Persist preferences in localStorage
     let lang = localStorage.getItem("nh_lang") || "fr";
     let view = localStorage.getItem("nh_view") || "executive";
     let tab = "mvp";
@@ -1676,7 +1670,6 @@
       };
     }
 
-    // Copy email in 1 click with toast
     const toast = document.getElementById("toast");
     document.getElementById("copyEmailBtn").onclick = () => {
       const email = "nicolas@herssens.eu";
@@ -1692,7 +1685,6 @@
       }
     };
 
-    // Reading progress bar
     const progressBar = document.getElementById("progressBar");
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -1701,7 +1693,6 @@
       progressBar.style.width = pct + "%";
     }, { passive: true });
 
-    // Active section scroll indicator for mobile bottom nav
     const navLinks = document.querySelectorAll(".bottom-nav a[data-nav]");
     const sections = document.querySelectorAll("[data-section]");
     if ("IntersectionObserver" in window) {
@@ -1718,7 +1709,6 @@
       sections.forEach(sec => observer.observe(sec));
     }
 
-    // Initialize saved preferences
     setView(view);
   </script>
 </body>

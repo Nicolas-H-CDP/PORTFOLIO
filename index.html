@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="only light" id="colorSchemeMeta" />
   <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#132238" id="themeColorMeta" />
-  <title>Nicolas Herssens — Product &amp; Project Leader</title>
+  <title>Nicolas Herssens — Product &amp; Project Leader (v7.0)</title>
   <meta name="description" content="11+ ans en Product Management B2B SaaS &amp; IIoT, renforcés par une spécialisation en gestion de projet Agile &amp; stratégique. De la stratégie produit à l'impact mesurable." />
 
   <!-- Custom NH SVG Favicon -->
@@ -15,11 +15,11 @@
   <!-- Open Graph / LinkedIn / Messaging Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://herssens.eu/" />
-  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader" />
+  <meta property="og:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.0)" />
   <meta property="og:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Découvrez mes 3 plateformes phares en Vue Executive ou en Vue Sketchnote." />
   <meta property="og:image" content="https://herssens.eu/assets/images/logo-nh.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader" />
+  <meta name="twitter:title" content="Nicolas Herssens — Product &amp; Project Leader (v7.0)" />
   <meta name="twitter:description" content="11+ ans en Product Management B2B SaaS &amp; IIoT. Vue Executive vs Vue Sketchnote." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -587,77 +587,142 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 16px; max-width: 920px; width: 100%; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column;
-      padding: 28px; position: relative;
+      border-radius: 18px; max-width: 1040px; width: 100%; max-height: 92vh; overflow-y: auto;
+      padding: 24px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
-    html[data-view="sketchnote"] .modal { border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--gray-stroke); background: #ffffff; color: #1A1A1A; }
+    html[data-view="sketchnote"] .modal {
+      border: 3px solid var(--ink); border-radius: 12px;
+      box-shadow: 8px 8px 0 var(--gray-stroke); background: #ffffff; color: #1A1A1A;
+    }
     .modal-close {
-      position: absolute; top: 14px; right: 16px; background: transparent; border: none;
-      color: var(--text); font-size: 1.65rem; cursor: pointer; line-height: 1;
+      position: absolute; top: 14px; right: 16px; width: 36px; height: 36px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 1.35rem; cursor: pointer; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center; z-index: 10;
+    }
+    .modal-close:hover { border-color: var(--teal); color: var(--teal); }
+    html[data-view="sketchnote"] .modal-close {
+      border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      box-shadow: 2px 2px 0 var(--gray-stroke);
+    }
+
+    .modal-layout { display: flex; flex-direction: column; gap: 18px; }
+    @media (min-width: 820px) {
+      html[data-view="executive"] .modal-layout.is-platform-modal {
+        display: grid; grid-template-columns: 1.28fr 0.92fr; gap: 22px; align-items: start;
+      }
+    }
+
+    .modal-carousel { display: none; position: relative; }
+    .modal-carousel.open { display: block; }
+    .modal-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 220px; max-height: 44vh;
+      border-radius: 12px; overflow: hidden;
+      background: #0d192c; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    html[data-view="sketchnote"] .modal-stage {
+      background: #f4f7f9; border: 2.5px solid var(--ink); border-radius: 10px;
     }
     .modal-preview {
-      width: 100%; height: auto; max-height: 54vh; object-fit: contain;
-      background: #ffffff; border-radius: 12px;
-      margin-bottom: 16px; border: 1px solid var(--border); display: none;
+      width: 100%; height: 100%; object-fit: contain; padding: 10px; display: none;
     }
-    html[data-view="sketchnote"] .modal-preview { border: 2.5px solid var(--ink); }
+    .modal-stage-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 38px; height: 38px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(13,25,44,0.76);
+      color: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all .18s ease;
+    }
+    .modal-stage-nav:hover { background: var(--teal); color: #062229; border-color: var(--teal); }
+    .modal-stage-nav.prev { left: 10px; }
+    .modal-stage-nav.next { right: 10px; }
+    html[data-view="sketchnote"] .modal-stage-nav {
+      background: #ffffff; color: var(--ink); border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--gray-stroke);
+    }
+    html[data-view="sketchnote"] .modal-stage-nav:hover { background: var(--teal); }
+
+    .carousel-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 10px; font-size: 0.82rem; font-weight: 700; color: var(--muted);
+    }
+    html[data-view="sketchnote"] .carousel-bar { color: var(--ink); }
+    .carousel-counter {
+      padding: 2px 9px; border-radius: 999px;
+      background: rgba(50,188,199,0.14); color: var(--teal); border: 1px solid rgba(50,188,199,0.3);
+      white-space: nowrap;
+    }
+    html[data-view="sketchnote"] .carousel-counter {
+      background: var(--navy); color: #fff; border: 2px solid var(--ink);
+      font-family: 'Comic Neue', 'Patrick Hand', cursive; font-size: 0.9rem;
+    }
+
+    .filmstrip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+    }
+    .film-thumb {
+      position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden;
+      border: 1.5px solid var(--border); background: #0d192c; padding: 0; cursor: pointer;
+      opacity: 0.68; transition: all .18s ease;
+    }
+    .film-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .film-thumb:hover { opacity: 1; border-color: var(--teal); }
+    .film-thumb.active {
+      opacity: 1; border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(50,188,199,0.35);
+    }
+    .film-num {
+      position: absolute; top: 4px; left: 4px; min-width: 20px; height: 20px;
+      border-radius: 6px; font-size: 0.72rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(13,25,44,0.85); color: #fff;
+    }
+    html[data-view="sketchnote"] .film-thumb {
+      border: 2px solid var(--ink); background: #fff; border-radius: 6px; opacity: 0.75;
+    }
+    html[data-view="sketchnote"] .film-thumb.active {
+      opacity: 1; transform: translateY(-2px); box-shadow: 3px 3px 0 var(--gray-stroke);
+      border-color: var(--navy);
+    }
+    html[data-view="sketchnote"] .film-num {
+      background: var(--teal); color: var(--ink); border: 1.5px solid var(--ink);
+      font-family: 'Comic Neue', 'Patrick Hand', cursive; font-size: 0.85rem;
+    }
+
     .modal-svg-wrap {
-      width: 100%; margin-bottom: 16px; border-radius: 12px;
+      width: 100%; margin-bottom: 12px; border-radius: 12px;
       overflow: hidden; border: 1px solid rgba(50,188,199,0.35); display: none;
     }
     .modal-svg-wrap svg { width: 100%; height: auto; display: block; }
 
-    .modal-carousel { display: none; position: relative; margin-bottom: 12px; }
-    .modal-carousel.open { display: block; }
-    .carousel-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--muted);
-    }
-    .carousel-btns { display: inline-flex; gap: 6px; }
-    .carousel-btn {
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      padding: 4px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
-    }
-    .carousel-btn:hover { border-color: var(--teal); color: var(--teal); }
-    html[data-view="sketchnote"] .carousel-btn {
-      border: 2px solid var(--ink); background: #fff; color: var(--ink);
-    }
-
-    .modal-preview.is-platform { max-height: 36vh; }
+    .modal-info { display: flex; flex-direction: column; gap: 10px; padding-right: 28px; }
     .wwhi-grid {
-      display: none;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 10px 0 6px;
+      display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 4px 0;
     }
     .wwhi-grid.open { display: grid; }
     .wwhi-card {
-      background: rgba(19, 34, 56, 0.72);
-      border: 1px solid rgba(50, 188, 199, 0.28);
-      border-radius: 10px;
-      padding: 10px 12px;
-      text-align: left;
+      background: rgba(19, 34, 56, 0.72); border: 1px solid rgba(50, 188, 199, 0.28);
+      border-radius: 10px; padding: 9px 11px; text-align: left;
     }
     .wwhi-label {
       font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--teal); margin-bottom: 3px;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 2px;
     }
-    .wwhi-text { font-size: 0.82rem; line-height: 1.35; color: var(--text); }
+    .wwhi-text { font-size: 0.8rem; line-height: 1.35; color: var(--text); }
     html[data-view="sketchnote"] .wwhi-card {
-      background: #f8fcfd;
-      border: 2px solid var(--ink);
-      border-radius: 8px;
+      background: #f8fcfd; border: 2px solid var(--ink); border-radius: 8px;
       box-shadow: 3px 3px 0 var(--gray-stroke);
     }
     html[data-view="sketchnote"] .wwhi-label {
-      color: var(--navy); font-family: 'Comic Neue', 'Patrick Hand', cursive; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--navy); font-family: 'Comic Neue', 'Patrick Hand', cursive; font-size: 0.92rem; font-weight: 700;
     }
     html[data-view="sketchnote"] .wwhi-text { color: #1A1A1A; }
     @media (max-width: 600px) {
+      .modal { padding: 18px; }
+      .filmstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .wwhi-grid { grid-template-columns: 1fr; gap: 6px; }
-      .wwhi-card { padding: 8px 10px; }
-      .wwhi-text { font-size: 0.78rem; }
-      .modal-preview.is-platform { max-height: 26vh; }
     }
 
     .modal-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
@@ -976,23 +1041,29 @@
 
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <div id="modalCarousel" class="modal-carousel">
-        <img id="modalImg" class="modal-preview" alt="Aperçu" onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}else{this.style.display='none';}" />
-        <div class="carousel-bar" id="carouselBar" style="display:none;">
-          <span id="carouselCaption"></span>
-          <div class="carousel-btns">
-            <button type="button" class="carousel-btn" id="prevSlide">‹</button>
-            <button type="button" class="carousel-btn" id="nextSlide">›</button>
+      <button class="modal-close" id="modalClose" aria-label="Fermer">&times;</button>
+      <div class="modal-layout" id="modalLayout">
+        <div id="modalCarousel" class="modal-carousel">
+          <div class="modal-stage">
+            <img id="modalImg" class="modal-preview" alt="Aperçu" onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}else{this.style.display='none';}" />
+            <button type="button" class="modal-stage-nav prev" id="prevSlide" aria-label="Précédent">‹</button>
+            <button type="button" class="modal-stage-nav next" id="nextSlide" aria-label="Suivant">›</button>
           </div>
+          <div class="carousel-bar" id="carouselBar" style="display:none;">
+            <span id="carouselCaption"></span>
+            <span class="carousel-counter" id="carouselCounter">1/4</span>
+          </div>
+          <div class="filmstrip" id="modalFilmstrip" style="display:none;"></div>
+        </div>
+        <div class="modal-info">
+          <div id="modalSvgWrap" class="modal-svg-wrap"></div>
+          <h2 id="modalTitle" style="margin-bottom:4px;"></h2>
+          <p id="modalBody" style="color:var(--muted); margin-bottom:8px;"></p>
+          <div id="modalWwhi" class="wwhi-grid"></div>
+          <div id="modalMeta" style="font-size:0.9rem; font-weight:600; color:var(--teal);"></div>
+          <div class="modal-actions" id="modalActions"></div>
         </div>
       </div>
-      <div id="modalSvgWrap" class="modal-svg-wrap"></div>
-      <h2 id="modalTitle" style="margin-bottom:10px;"></h2>
-      <p id="modalBody" style="color:var(--muted); margin-bottom:14px;"></p>
-      <div id="modalWwhi" class="wwhi-grid"></div>
-      <div id="modalMeta" style="font-size:0.9rem; font-weight:600; color:var(--teal);"></div>
-      <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
 
@@ -1372,32 +1443,44 @@
     const platformSlides = {
       compass: {
         fr: [
-          { src: "assets/images/compass-cdp.webp", cap: "COMPASS CDP — Hub de révision & thématiques" }
+          { src: "assets/images/compass-cdp-1.webp", fallback: "assets/images/compass-cdp.webp", cap: "COMPASS CDP — Hub de révision & thématiques" },
+          { src: "assets/images/compass-cdp-2.webp", fallback: "assets/images/compass-cdp.webp", cap: "Modules structurés & synthèses" },
+          { src: "assets/images/compass-cdp-3.webp", fallback: "assets/images/compass-cdp.webp", cap: "Flashcards & rappel actif" },
+          { src: "assets/images/compass-cdp-4.webp", fallback: "assets/images/compass-cdp.webp", cap: "Quiz & lexique contextuel" }
         ],
         en: [
-          { src: "assets/images/compass-cdp.webp", cap: "COMPASS CDP — Revision hub & topics" }
+          { src: "assets/images/compass-cdp-1.webp", fallback: "assets/images/compass-cdp.webp", cap: "COMPASS CDP — Revision hub & topics" },
+          { src: "assets/images/compass-cdp-2.webp", fallback: "assets/images/compass-cdp.webp", cap: "Structured modules & summaries" },
+          { src: "assets/images/compass-cdp-3.webp", fallback: "assets/images/compass-cdp.webp", cap: "Flashcards & active recall" },
+          { src: "assets/images/compass-cdp-4.webp", fallback: "assets/images/compass-cdp.webp", cap: "Quizzes & contextual glossary" }
         ]
       },
       elearning: {
         fr: [
-          { src: "assets/images/hms-academy.webp", cap: "HMS Academy — Portail e-learning mondial" }
+          { src: "assets/images/hms-academy-1.webp", fallback: "assets/images/hms-academy.webp", cap: "HMS Academy — Portail e-learning mondial" },
+          { src: "assets/images/hms-academy-2.webp", fallback: "assets/images/hms-academy.webp", cap: "Catalogue de formations IIoT" },
+          { src: "assets/images/hms-academy-3.webp", fallback: "assets/images/hms-academy.webp", cap: "Parcours guidés & vidéos" },
+          { src: "assets/images/hms-academy-4.webp", fallback: "assets/images/hms-academy.webp", cap: "Suivi & certification partenaire" }
         ],
         en: [
-          { src: "assets/images/hms-academy.webp", cap: "HMS Academy — Global e-learning portal" }
+          { src: "assets/images/hms-academy-1.webp", fallback: "assets/images/hms-academy.webp", cap: "HMS Academy — Global e-learning portal" },
+          { src: "assets/images/hms-academy-2.webp", fallback: "assets/images/hms-academy.webp", cap: "IIoT training catalog" },
+          { src: "assets/images/hms-academy-3.webp", fallback: "assets/images/hms-academy.webp", cap: "Guided paths & video labs" },
+          { src: "assets/images/hms-academy-4.webp", fallback: "assets/images/hms-academy.webp", cap: "Progress & partner certification" }
         ]
       },
       saas: {
         fr: [
-          { src: "assets/images/ewon-cloud-1.webp", cap: "Onboarding — Création d'espace" },
-          { src: "assets/images/ewon-cloud-2.webp", cap: "Onboarding — Création utilisateur" },
-          { src: "assets/images/ewon-cloud-3.webp", cap: "Sécurité — MFA Authenticator" },
-          { src: "assets/images/ewon-cloud-4.webp", cap: "Machines & Remote Access (UI)" }
+          { src: "assets/images/ewon-cloud-1.webp", fallback: "assets/images/ewon-cloud.webp", cap: "Onboarding — Création d'espace" },
+          { src: "assets/images/ewon-cloud-2.webp", fallback: "assets/images/ewon-cloud.webp", cap: "Onboarding — Création utilisateur" },
+          { src: "assets/images/ewon-cloud-3.webp", fallback: "assets/images/ewon-cloud.webp", cap: "Sécurité — MFA Authenticator" },
+          { src: "assets/images/ewon-cloud-4.webp", fallback: "assets/images/ewon-cloud.webp", cap: "Machines & Remote Access (UI)" }
         ],
         en: [
-          { src: "assets/images/ewon-cloud-1.webp", cap: "Onboarding — Space setup" },
-          { src: "assets/images/ewon-cloud-2.webp", cap: "Onboarding — User creation" },
-          { src: "assets/images/ewon-cloud-3.webp", cap: "Security — MFA Authenticator" },
-          { src: "assets/images/ewon-cloud-4.webp", cap: "Machines & Remote Access (UI)" }
+          { src: "assets/images/ewon-cloud-1.webp", fallback: "assets/images/ewon-cloud.webp", cap: "Onboarding — Space setup" },
+          { src: "assets/images/ewon-cloud-2.webp", fallback: "assets/images/ewon-cloud.webp", cap: "Onboarding — User creation" },
+          { src: "assets/images/ewon-cloud-3.webp", fallback: "assets/images/ewon-cloud.webp", cap: "Security — MFA Authenticator" },
+          { src: "assets/images/ewon-cloud-4.webp", fallback: "assets/images/ewon-cloud.webp", cap: "Machines & Remote Access (UI)" }
         ]
       }
     };
@@ -1494,40 +1577,75 @@
     };
 
     const backdrop = document.getElementById("modalBackdrop");
+    const modalLayout = document.getElementById("modalLayout");
+    const filmstrip = document.getElementById("modalFilmstrip");
+    let activeSlides = [];
+    let slideIdx = 0;
+
+    function renderSlide() {
+      const mCarousel = document.getElementById("modalCarousel");
+      const mImg = document.getElementById("modalImg");
+      const mBar = document.getElementById("carouselBar");
+      const mCap = document.getElementById("carouselCaption");
+      const mCounter = document.getElementById("carouselCounter");
+      const prevBtn = document.getElementById("prevSlide");
+      const nextBtn = document.getElementById("nextSlide");
+      if (!activeSlides.length) { mCarousel.classList.remove("open"); return; }
+      const s = activeSlides[slideIdx];
+      mCarousel.classList.add("open");
+      mImg.dataset.fallback = s.fallback || "";
+      mImg.src = s.src;
+      mImg.style.display = "block";
+      const multi = activeSlides.length > 1;
+      prevBtn.style.display = multi ? "inline-flex" : "none";
+      nextBtn.style.display = multi ? "inline-flex" : "none";
+      if (multi) {
+        mBar.style.display = "flex";
+        mCap.textContent = s.cap;
+        mCounter.textContent = `${slideIdx + 1}/${activeSlides.length}`;
+        filmstrip.style.display = "grid";
+        filmstrip.innerHTML = activeSlides.map((item, idx) => `
+          <button type="button" class="film-thumb ${idx === slideIdx ? "active" : ""}" data-slide="${idx}" aria-label="${item.cap}">
+            <span class="film-num">${idx + 1}</span>
+            <img src="${item.src}" alt="${item.cap}" loading="lazy" onerror="if(this.dataset.fb && this.src.indexOf(this.dataset.fb)===-1){this.src=this.dataset.fb;}" data-fb="${item.fallback || ""}" />
+          </button>
+        `).join("");
+        filmstrip.querySelectorAll("[data-slide]").forEach(btn => {
+          btn.onclick = () => { slideIdx = Number(btn.dataset.slide); renderSlide(); };
+        });
+      } else {
+        mBar.style.display = "none";
+        filmstrip.style.display = "none";
+      }
+    }
+
+    document.getElementById("prevSlide").onclick = () => {
+      if (!activeSlides.length) return;
+      slideIdx = (slideIdx - 1 + activeSlides.length) % activeSlides.length;
+      renderSlide();
+    };
+    document.getElementById("nextSlide").onclick = () => {
+      if (!activeSlides.length) return;
+      slideIdx = (slideIdx + 1) % activeSlides.length;
+      renderSlide();
+    };
+
     document.querySelectorAll("[data-proj]").forEach(card => {
       card.onclick = () => {
-        const m = i18n[lang].modals[card.dataset.proj];
-        const mCarousel = document.getElementById("modalCarousel");
-        const mImg = document.getElementById("modalImg");
-        const mBar = document.getElementById("carouselBar");
-        const mCap = document.getElementById("carouselCaption");
+        const key = card.dataset.proj;
+        const m = i18n[lang].modals[key];
         const mSvg = document.getElementById("modalSvgWrap");
         const mBody = document.getElementById("modalBody");
         const mWwhi = document.getElementById("modalWwhi");
         const isSketch = document.documentElement.getAttribute("data-view") === "sketchnote";
+        modalLayout.classList.add("is-platform-modal");
         mSvg.style.display = "none"; mSvg.innerHTML = "";
-        mImg.classList.add("is-platform");
-        const slides = platformSlides[card.dataset.proj]?.[lang] || (m.img ? [{ src: m.img, cap: m.t }] : []);
-        let slideIdx = 0;
-        const renderSlide = () => {
-          if (!slides.length) { mCarousel.classList.remove("open"); return; }
-          mCarousel.classList.add("open");
-          mImg.dataset.fallback = m.img || "";
-          mImg.src = slides[slideIdx].src;
-          mImg.style.display = "block";
-          if (slides.length > 1) {
-            mBar.style.display = "flex";
-            mCap.textContent = `${slideIdx + 1}/${slides.length} — ${slides[slideIdx].cap}`;
-          } else {
-            mBar.style.display = "none";
-          }
-        };
+        activeSlides = platformSlides[key]?.[lang] || (m.img ? [{ src: m.img, fallback: m.img, cap: m.t }] : []);
+        slideIdx = 0;
         renderSlide();
-        document.getElementById("prevSlide").onclick = () => { slideIdx = (slideIdx - 1 + slides.length) % slides.length; renderSlide(); };
-        document.getElementById("nextSlide").onclick = () => { slideIdx = (slideIdx + 1) % slides.length; renderSlide(); };
         document.getElementById("modalTitle").textContent = m.t;
         mBody.style.display = "none";
-        const w = platformWwhi[lang][card.dataset.proj][isSketch ? "sketch" : "exec"];
+        const w = platformWwhi[lang][key][isSketch ? "sketch" : "exec"];
         const labels = isSketch
           ? (lang === "fr" ? ["Quoi ?", "Pourquoi ?", "Comment ?", "L'impact"] : ["What?", "Why?", "How?", "Impact"])
           : ["WHAT", "WHY", "HOW", "IMPACT"];
@@ -1546,8 +1664,22 @@
         backdrop.classList.add("open");
       };
     });
-    document.getElementById("modalClose").onclick = () => backdrop.classList.remove("open");
-    backdrop.onclick = (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); };
+
+    const closeModal = () => { backdrop.classList.remove("open"); activeSlides = []; };
+    document.getElementById("modalClose").onclick = closeModal;
+    backdrop.onclick = (e) => { if (e.target === backdrop) closeModal(); };
+    document.addEventListener("keydown", (e) => {
+      if (!backdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft" && activeSlides.length > 1) {
+        slideIdx = (slideIdx - 1 + activeSlides.length) % activeSlides.length;
+        renderSlide();
+      }
+      if (e.key === "ArrowRight" && activeSlides.length > 1) {
+        slideIdx = (slideIdx + 1) % activeSlides.length;
+        renderSlide();
+      }
+    });
 
     const DELIVERABLES = {
       change: {
@@ -1650,7 +1782,7 @@
         document.getElementById("carouselBar").style.display = "none";
         document.getElementById("modalCarousel").classList.add("open");
         document.getElementById("modalWwhi").classList.remove("open");
-        document.getElementById("modalBody").style.display = "block";
+        modalLayout.classList.remove("is-platform-modal"); filmstrip.style.display = "none"; activeSlides = []; document.getElementById("modalBody").style.display = "block";
         mImg.classList.remove("is-platform");
         if (isSketch) {
           mSvg.style.display = "none";

@@ -109,12 +109,14 @@
       background-color: #0d1624 !important;
       background-image: radial-gradient(rgba(124, 232, 240, 0.16) 1.1px, transparent 1.1px) !important;
       background-size: 22px 22px !important;
+      background-attachment: scroll !important;
       color: #f1f6fc !important;
     }
     html[data-view="sketchnote"].sketch-dark header,
     html[data-view="sketchnote"].sketch-dark .header-sub,
     html[data-view="sketchnote"].sketch-dark .bottom-nav,
-    html[data-view="sketchnote"].sketch-dark footer {
+    html[data-view="sketchnote"].sketch-dark footer,
+    html[data-view="sketchnote"].sketch-dark footer .container {
       background: #0d1624 !important;
       background-color: #0d1624 !important;
       color: #f1f6fc !important;
@@ -282,9 +284,18 @@
     .brand-name span { color: var(--teal); }
     html[data-view="sketchnote"] .brand-name span { color: var(--navy); text-decoration: underline wavy var(--teal); }
 
-    nav.desktop-nav { display: flex; gap: 20px; font-size: 0.9rem; color: var(--muted); }
+    nav.desktop-nav { display: flex; gap: 20px; font-size: 0.9rem; color: var(--muted); align-items: center; }
     nav.desktop-nav a:hover { color: var(--teal); }
+    nav.desktop-nav a.nav-cv {
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(50, 188, 199, 0.35);
+      color: var(--text); font-weight: 600; font-size: 0.82rem;
+    }
+    nav.desktop-nav a.nav-cv:hover { border-color: var(--teal); color: var(--teal); }
     html[data-view="sketchnote"] nav.desktop-nav a:hover { color: var(--ink); font-weight: 700; }
+    html[data-view="sketchnote"] nav.desktop-nav a.nav-cv {
+      border: 2px solid var(--ink); background: #fff; color: var(--ink);
+    }
 
     .controls { display: flex; gap: 8px; align-items: center; }
     .btn-pill {
@@ -907,19 +918,16 @@
       #modalTitle { padding-right: 40px; font-size: 1.25rem; }
       .modal-stage { min-height: 185px; max-height: 36dvh; }
       html[data-view="sketchnote"] .modal-stage { min-height: 175px; max-height: 34dvh; }
-      /* Hide thumbnails & Screen selector pills in BOTH views on mobile */
       .filmstrip,
       .filmstrip.open,
       html[data-view="sketchnote"] .filmstrip.open {
         display: none !important;
       }
-      /* Force left-aligned dynamic caption next to counter */
       .carousel-bar {
         align-items: flex-start;
         text-align: left;
         margin-top: 10px;
       }
-      /* Stack WHAT / WHY / HOW / IMPACT tiles vertically (1 column) in Sketchnote mobile */
       html[data-view="sketchnote"] .wwhi-grid.open {
         grid-template-columns: 1fr !important;
         gap: 10px !important;
@@ -1064,22 +1072,31 @@
       background-color: #ffffff !important;
     }
 
+    /* Fix bandes blanches autour du footer en mode sketch-dark (Firefox mobile) */
     html[data-view="sketchnote"].sketch-dark,
     html[data-view="sketchnote"].sketch-dark body,
     html[data-view="sketchnote"].sketch-dark main,
-    html[data-view="sketchnote"].sketch-dark section {
+    html[data-view="sketchnote"].sketch-dark section,
+    html[data-view="sketchnote"].sketch-dark footer,
+    html[data-view="sketchnote"].sketch-dark footer .container {
       background-color: #0d1624 !important;
       background-image: radial-gradient(rgba(124, 232, 240, 0.16) 1.1px, transparent 1.1px) !important;
       background-size: 22px 22px !important;
+      background-attachment: scroll !important;
       color: #f1f6fc !important;
     }
     html[data-view="sketchnote"].sketch-dark header,
     html[data-view="sketchnote"].sketch-dark .header-sub,
-    html[data-view="sketchnote"].sketch-dark footer,
     html[data-view="sketchnote"].sketch-dark .bottom-nav {
       background-color: #0d1624 !important;
       background-image: none !important;
       color: #f1f6fc !important;
+    }
+    html[data-view="sketchnote"].sketch-dark footer {
+      margin-top: 0 !important;
+      padding-top: 32px !important;
+      padding-bottom: 96px !important;
+      border-top: 1px solid rgba(50, 188, 199, 0.35) !important;
     }
   </style>
 </head>
@@ -1100,6 +1117,7 @@
         <a href="#parcours" data-i18n="navTl">Parcours</a>
         <a href="#projets" data-i18n="navProj">Plateformes</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="assets/cv/CV%20Nicolas%20Herssens%20%E2%80%94%20Product%20%26%20Project%20Leader%20(FR).pdf" target="_blank" rel="noopener" download="CV Nicolas Herssens — Product &amp; Project Leader (FR).pdf" class="nav-cv js-cv-link" data-i18n="footerCv">CV (FR)</a>
       </nav>
       <div class="controls">
         <button class="lang-toggle" id="langToggle" type="button" aria-label="Changer la langue">
@@ -1295,9 +1313,8 @@
     <div class="container">
       <div class="footer-links">
         <a href="mailto:nicolas@herssens.eu">Email</a>
-        <a href="assets/cv/CV%20Nicolas%20Herssens%20%E2%80%94%20Product%20%26%20Project%20Leader%20(FR).pdf" target="_blank" rel="noopener" download="CV Nicolas Herssens — Product &amp; Project Leader (FR).pdf" class="js-cv-link" data-i18n="footerCv">CV (FR)</a>
         <a href="https://www.linkedin.com/in/nicolas-herssens/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://nicolas-h-cdp.github.io/RCDPLLV/" target="_blank" rel="noopener">COMPASS CDP</a>
+        <a href="assets/cv/CV%20Nicolas%20Herssens%20%E2%80%94%20Product%20%26%20Project%20Leader%20(FR).pdf" target="_blank" rel="noopener" download="CV Nicolas Herssens — Product &amp; Project Leader (FR).pdf" class="js-cv-link" data-i18n="footerCv">CV (FR)</a>
       </div>
       <p>© 2026 Nicolas Herssens — Le Rœulx, Belgique</p>
     </div>

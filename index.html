@@ -1103,7 +1103,7 @@
       <div class="cta-row">
         <a href="#projets" class="cta-primary" data-i18n="ctaProjects">Voir mes 3 plateformes</a>
         <a href="mailto:nicolas@herssens.eu" class="cta-secondary" data-i18n="ctaContact">Me contacter</a>
-        <a href="assets/cv/CV_Nicolas_Herssens_FR.pdf" target="_blank" rel="noopener" class="cta-secondary js-cv-link" data-i18n="ctaCv">Télécharger CV (FR)</a>
+        <a href="assets/cv/CV%20Nicolas%20Herssens%20%E2%80%94%20Product%20%26%20Project%20Leader%20(FR).pdf" target="_blank" rel="noopener" download="CV Nicolas Herssens — Product &amp; Project Leader (FR).pdf" class="cta-secondary js-cv-link" data-i18n="ctaCv">Télécharger CV (FR)</a>
       </div>
     </section>
 
@@ -1262,7 +1262,7 @@
     <div class="container">
       <div class="footer-links">
         <a href="mailto:nicolas@herssens.eu">Email</a>
-        <a href="assets/cv/CV_Nicolas_Herssens_FR.pdf" target="_blank" rel="noopener" class="js-cv-link" data-i18n="footerCv">CV (FR)</a>
+        <a href="assets/cv/CV%20Nicolas%20Herssens%20%E2%80%94%20Product%20%26%20Project%20Leader%20(FR).pdf" target="_blank" rel="noopener" download="CV Nicolas Herssens — Product &amp; Project Leader (FR).pdf" class="js-cv-link" data-i18n="footerCv">CV (FR)</a>
         <a href="https://www.linkedin.com/in/nicolas-herssens/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://nicolas-h-cdp.github.io/RCDPLLV/" target="_blank" rel="noopener">COMPASS CDP</a>
       </div>
@@ -1359,7 +1359,7 @@
         ctaContact: "Me contacter",
         ctaCv: "Télécharger CV (FR)",
         footerCv: "CV (FR)",
-        cvFile: "assets/cv/CV_Nicolas_Herssens_FR.pdf",
+        cvFile: "assets/cv/CV%20Nicolas%20Herssens%20%E2%80%94%20Product%20%26%20Project%20Leader%20(FR).pdf",
         viewDeliverableBtn: "Voir la planche livrable ↗",
         copyEmail: "Copier l'email",
         copiedMsg: "Email copié : nicolas@herssens.eu",
@@ -1495,7 +1495,7 @@
         ctaContact: "Contact me",
         ctaCv: "Download CV (EN)",
         footerCv: "CV (EN)",
-        cvFile: "assets/cv/CV_Nicolas_Herssens_EN.pdf",
+        cvFile: "assets/cv/CV%20Nicolas%20Herssens%20%E2%80%94%20Product%20%26%20Project%20Leader%20(EN).pdf",
         viewDeliverableBtn: "View deliverable board ↗",
         copyEmail: "Copy email",
         copiedMsg: "Email copied: nicolas@herssens.eu",
@@ -1649,7 +1649,15 @@
         }
       });
       document.querySelectorAll(".js-cv-link").forEach(a => {
-        if (i18n[lang].cvFile) a.setAttribute("href", i18n[lang].cvFile);
+        if (i18n[lang].cvFile) {
+          a.setAttribute("href", i18n[lang].cvFile);
+          a.setAttribute(
+            "download",
+            lang === "en"
+              ? "CV Nicolas Herssens — Product & Project Leader (EN).pdf"
+              : "CV Nicolas Herssens — Product & Project Leader (FR).pdf"
+          );
+        }
       });
       renderSteps();
     }

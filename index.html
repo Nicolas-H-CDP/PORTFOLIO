@@ -618,6 +618,15 @@
       font-size: 0.82rem; letter-spacing: 0.02em;
       transform: rotate(-1.5deg);
     }
+    .tl-parallel {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(50, 188, 199, 0.28);
+      width: 100%;
+    }
+    html[data-view="sketchnote"] .tl-parallel {
+      border-top: 1.5px dashed var(--gray-stroke);
+    }
     @media (max-width: 768px) {
       .tl-item--spec::before {
         background: var(--bg) !important;
@@ -1275,7 +1284,8 @@
           <span class="tl-period" data-i18n="tl3Period">Agile Pivot • 2026–2027</span>
           <h3 data-i18n="tl3Role">Agile &amp; Gouvernance</h3>
           <span class="tl-spec-tag" data-i18n="tl3Tag">Spécialisation</span>
-          <p class="kpi-lbl" data-i18n="tl3Desc">Gouvernance projet, gestion des risques, facilitation visuelle et workflows IA appliqués à la synthèse, la structuration et l'aide à la décision.</p>
+          <p class="kpi-lbl" data-i18n="tl3Desc">Gouvernance projet, gestion des risques, facilitation visuelle et workflows IA.</p>
+          <p class="kpi-lbl tl-parallel" data-i18n="tl3Parallel">En parallèle : création de COMPASS CDP, plateforme conçue comme mon laboratoire produit.</p>
         </div>
         </div>
       </div>
@@ -1294,7 +1304,7 @@
           </svg>
           <span class="proj-tag" data-i18n="p1Tag">Laboratoire produit • Live</span>
           <h3>COMPASS CDP</h3>
-          <p class="kpi-lbl" data-i18n="p1Desc">Projet indépendant conçu en parallèle de ma spécialisation — une plateforme de révision conçue comme mon laboratoire produit (50+ modules, 400+ flashcards, 200+ quiz, sketchnotes).</p>
+          <p class="kpi-lbl" data-i18n="p1Desc">Projet indépendant conçu en parallèle de ma spécialisation — une plateforme de révision pensée comme mon laboratoire produit.</p>
         </div>
         <div class="card proj-card has-spot" data-proj="elearning">
           <img class="spot-illu" src="assets/images/spot-academy.webp" alt="HMS Academy" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.remove('has-spot');" />
@@ -1458,8 +1468,12 @@
         tl3Tag: "Spécialisation",
         tl3Role: { executive: "Agile & Gouvernance", sketchnote: "La synthèse visuelle & Agile" },
         tl3Desc: {
-          executive: "Gouvernance projet, gestion des risques, facilitation visuelle et workflows IA appliqués à la synthèse, la structuration et l'aide à la décision.",
-          sketchnote: "Gouvernance projet, gestion des risques, facilitation par le croquis et workflows IA dédiés à la synthèse et à la structuration."
+          executive: "Gouvernance projet, gestion des risques, facilitation visuelle et workflows IA.",
+          sketchnote: "Gouvernance projet, gestion des risques, croquis et workflows IA."
+        },
+        tl3Parallel: {
+          executive: "En parallèle : création de COMPASS CDP, plateforme conçue comme mon laboratoire produit.",
+          sketchnote: "En parallèle : COMPASS CDP, une plateforme conçue comme mon laboratoire produit."
         },
         projTitle: "3 Plateformes phares",
         projSub: {
@@ -1468,8 +1482,8 @@
         },
         p1Tag: "Laboratoire produit • Live",
         p1Desc: {
-          executive: "Projet indépendant développé en parallèle de ma spécialisation — une plateforme de révision conçue comme mon laboratoire produit (50+ modules, 400+ flashcards, 200+ quiz, lexique et sketchnotes).",
-          sketchnote: "Projet indépendant conçu en parallèle de ma spécialisation : une plateforme de révision pensée comme mon laboratoire produit (50+ modules, 400+ flashcards, 200+ quiz et sketchnotes)."
+          executive: "Projet indépendant conçu en parallèle de ma spécialisation — une plateforme de révision pensée comme mon laboratoire produit.",
+          sketchnote: "Projet indépendant mené en parallèle de ma spécialisation : une plateforme de révision conçue comme mon laboratoire produit."
         },
         p2Title: "HMS Academy",
         p2Desc: {
@@ -1595,8 +1609,12 @@
         tl3Tag: "Specialization",
         tl3Role: { executive: "Agile & Governance", sketchnote: "Agile & Visual synthesis" },
         tl3Desc: {
-          executive: "Project governance, risk management, visual facilitation, and practical AI workflows applied to synthesis, structuring, and decision support.",
-          sketchnote: "Project governance, risk management, visual sketching, and practical AI workflows for synthesis and structuring."
+          executive: "Project governance, risk management, visual facilitation, and practical AI workflows.",
+          sketchnote: "Project governance, risk management, visual sketching, and practical AI workflows."
+        },
+        tl3Parallel: {
+          executive: "In parallel: building COMPASS CDP, a revision platform designed as a personal product lab.",
+          sketchnote: "In parallel: COMPASS CDP, a revision platform built as a personal product lab."
         },
         projTitle: "3 Featured Platforms",
         projSub: {
@@ -1605,8 +1623,8 @@
         },
         p1Tag: "Product Lab • Live",
         p1Desc: {
-          executive: "Independent project built alongside my specialization — a revision platform designed as my product lab (50+ modules, 400+ flashcards, 200+ quiz questions, glossary and sketchnotes).",
-          sketchnote: "Independent project built alongside my specialization: a revision platform designed as my product lab (50+ modules, 400+ flashcards, 200+ quiz questions, and sketchnotes)."
+          executive: "Independent project built alongside my specialization — a revision platform designed as a personal product lab.",
+          sketchnote: "Independent project built alongside my specialization: a revision platform designed as a personal product lab."
         },
         p2Title: "HMS Academy",
         p2Desc: {
